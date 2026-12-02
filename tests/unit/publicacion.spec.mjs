@@ -127,3 +127,22 @@ test('accesorios y ropa de Mondo, Marben, Leon Pet y Buen Amigo: solo con foto o
   expect(accesorioOculto(p({ categoria: 'salud-higiene', nombre: 'Calming Collar', marca: 'Marben Pets' }))).toBeNull() // salud no cuenta
   expect(accesorioOculto(p({ marca: 'Bioline', fabricante: 'Bioline' }))).toBeNull() // otras marcas: se publican igual
 })
+
+test('códigos de barras inventados (9999990…): no se publican, salvo el granel', async () => {
+  const { codigoInventado, publicarCatalogo } = await import('../../tools/catalogo/publicar.mjs')
+  expect(codigoInventado({ codigo: '9999990000051', categoria: 'perros' })).toBe(true)
+  expect(codigoInventado({ codigo: '9999990000015', categoria: 'granel', granel: true })).toBe(false)
+  expect(codigoInventado({ codigo: '7804100000686', categoria: 'gatos' })).toBe(false)
+  expect(codigoInventado({ categoria: 'gatos', tallas: [{ codigo: '9999990000074' }, { codigo: '9999990000075' }] })).toBe(true)
+  expect(codigoInventado({ categoria: 'gatos', tallas: [{ codigo: '9999990000074' }, { codigo: '7804100000686' }] })).toBe(false)
+  expect(codigoInventado({ codigo: null, categoria: 'gatos' })).toBe(false) // productos nuevos sin código: se publican
+  const r = publicarCatalogo({ productos: [
+    { id: 'x', sku: 'X-1', nombre: 'Sobre Inventado', marca: 'Wanpy', categoria: 'perros', subcategoria: 'Snacks', precio: 900, codigo: '9999990000051' },
+    { id: 'g', sku: 'G-1', nombre: 'Granel Inventado', marca: 'Fit', categoria: 'granel', subcategoria: 'Perro', precio: 2800, granel: true, codigo: '9999990000015' }
+  ], unidades: {} })
+  expect(r.todos.find(p => p.sku === 'X-1')).toMatchObject({ publicado: false, motivo: 'codigo-inventado' })
+  expect(r.todos.find(p => p.sku === 'G-1').publicado).toBe(true)
+  // "Eliminar de la web" solo oculta: el producto sigue en el catálogo base (no se borra)
+  const r2 = publicarCatalogo({ productos: [{ id: 'y', sku: 'Y-1', nombre: 'Y', marca: 'Z', categoria: 'perros', subcategoria: 'S', precio: 1000, codigo: '780' }], unidades: {} }, { excluidos: { 'Y-1': { motivo: 'sin stock' } } })
+  expect(r2.todos.find(p => p.sku === 'Y-1')).toMatchObject({ publicado: false, motivo: 'eliminado' })
+})

@@ -106,6 +106,7 @@ function pintarContadores() {
     'Publicados': v.filter(p => p.publicado).length,
     'No publicados por falta de foto': v.filter(p => p.motivo === 'falta-foto').length,
     'Accesorios y ropa ocultos': v.filter(p => p.motivo === 'accesorio-sin-foto-oficial').length,
+    'Con código inventado (ocultos)': v.filter(p => p.motivo === 'codigo-inventado').length,
     'Fotos nuevas sacadas': v.filter(tieneFotoNueva).length,
     'Precios cambiados': v.filter(precioCambiado).length,
     'Revisados': v.filter(p => valor(p, 'revisado')).length,
@@ -348,7 +349,7 @@ function tarjeta(p) {
   const li = h('li', { class: `rev-item${valor(p, 'eliminar') ? ' rev-item--eliminar' : ''}${marcas.length ? ' rev-item--marcado' : ''}`, dataset: { sku: p.sku } })
   const propuesta = Object.values(p.cambios).some(c => c?.dispositivo === 'Propuesta')
   const etiquetas = h('div', { class: 'rev-marcas' }, ...(propuesta ? ['Propuesta: confirmar', ...marcas] : marcas).map(etiquetaMarca))
-  if (!p.publicado) etiquetas.append(h('span', { class: 'rev-marca rev-marca--oculto', text: p.motivo === 'falta-foto' ? 'No se ve en la web: falta foto' : p.motivo === 'accesorio-sin-foto-oficial' ? 'No se ve en la web: accesorio sin foto oficial' : 'No se ve en la web: eliminado' }))
+  if (!p.publicado) etiquetas.append(h('span', { class: 'rev-marca rev-marca--oculto', text: p.motivo === 'falta-foto' ? 'No se ve en la web: falta foto' : p.motivo === 'accesorio-sin-foto-oficial' ? 'No se ve en la web: accesorio sin foto oficial' : p.motivo === 'codigo-inventado' ? 'No se ve en la web: código de barras inventado' : 'No se ve en la web: eliminado' }))
   const panel = h('div', { class: 'rev-panel' },
     h('p', { class: 'rev-dato' }, 'Código de barras: ', h('strong', { text: p.codigo || 'sin código' })),
     h('p', { class: 'rev-dato', text: [nombreCategoria(p.categoria), p.subcategoria].filter(Boolean).join(' · ') }),
