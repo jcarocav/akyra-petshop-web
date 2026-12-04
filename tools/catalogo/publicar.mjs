@@ -51,6 +51,13 @@ export function codigoInventado(producto) {
   return conCodigo.length > 0 && conCodigo.every(c => CODIGO_INVENTADO.test(c))
 }
 
+// Alimentos: el peso en gramos siempre como "Gr" ("85 g", "90gr", "100g", "40 grs" → "85 Gr", "90 Gr"…). Pedido de la dueña.
+const CATEGORIAS_ALIMENTO = new Set(['perros', 'gatos', 'otras-mascotas', 'granel'])
+export function nombreConGramos(nombre, categoria) {
+  if (!CATEGORIAS_ALIMENTO.has(categoria) || !nombre) return nombre
+  return nombre.replace(/(\d)\s*(?:gramos|grs|gr|g)\b\.?/gi, '$1 Gr')
+}
+
 // Devuelve el nombre de la marca ("Mondo Mascota", "Marben Pets", "Leon Pet") o null.
 export function marcaConFotoObligatoria(producto) {
   const texto = ' ' + sinTildes([producto.fabricante, producto.marca, producto.nombreExcel, producto.nombre].filter(Boolean).join(' | ')).toLowerCase() + ' '
@@ -149,6 +156,7 @@ export function publicarCatalogo(base, ajustes = ajustesVacios(), { existeImagen
       }
       if (m.imagen && existeImagen(m.imagen)) { p.imagen = m.imagen; p.imagenTipo = m.imagenTipo === 'referencial' ? 'referencial' : 'exacta' }
     }
+    p.nombre = nombreConGramos(p.nombre, p.categoria)
     const excluido = aj.excluidos?.[p.sku]
     const marca = marcaConFotoObligatoria(p)
     p.marcaFotoObligatoria = marca

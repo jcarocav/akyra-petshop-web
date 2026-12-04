@@ -1042,3 +1042,11 @@ main:focus { outline: none; }
 @media (min-width: 900px) { .instagram__marco { min-height: 850px; } }
 .carrusel__item .tarjeta__foto { padding-bottom: 18px; }
 .carrusel__item .tarjeta__foto .nota-referencial { position: absolute; left: 0; right: 0; bottom: 0; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Contacto: recomendar un producto para traer a la tienda */
+.recomendar { margin-top: 40px; padding-top: 28px; border-top: 2px solid var(--borde); }
+.recomendar h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); }
+
+/* Columnas del pie: pueden achicarse y cortar palabras largas (pantallas de 320 px) */
+.pie__col { min-width: 0; }
+.pie__col a { overflow-wrap: anywhere; }

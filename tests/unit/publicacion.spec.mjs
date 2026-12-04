@@ -146,3 +146,12 @@ test('códigos de barras inventados (9999990…): no se publican, salvo el grane
   const r2 = publicarCatalogo({ productos: [{ id: 'y', sku: 'Y-1', nombre: 'Y', marca: 'Z', categoria: 'perros', subcategoria: 'S', precio: 1000, codigo: '780' }], unidades: {} }, { excluidos: { 'Y-1': { motivo: 'sin stock' } } })
   expect(r2.todos.find(p => p.sku === 'Y-1')).toMatchObject({ publicado: false, motivo: 'eliminado' })
 })
+
+test('alimentos: el peso en gramos siempre como "Gr"', async () => {
+  const { nombreConGramos } = await import('../../tools/catalogo/publicar.mjs')
+  expect(nombreConGramos('Sobre Felix, Sabor Atún 85 g', 'gatos')).toBe('Sobre Felix, Sabor Atún 85 Gr')
+  expect(nombreConGramos('Compota Wanpy 90gr', 'gatos')).toBe('Compota Wanpy 90 Gr')
+  expect(nombreConGramos('Snack Jerky 100g', 'perros')).toBe('Snack Jerky 100 Gr')
+  expect(nombreConGramos('Alimento X 1,5 Kg', 'perros')).toBe('Alimento X 1,5 Kg') // los kilos no cambian
+  expect(nombreConGramos('Shampoo 250 g', 'salud-higiene')).toBe('Shampoo 250 g') // solo alimentos
+})

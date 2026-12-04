@@ -8,10 +8,9 @@
  "excepcionesCodigoInventado": [
   "GAT-VETL-007",
   "GAT-VETL-008",
-  "PER-WANP-001",
   "GAT-GATI-001",
-  "PER-FITF-025",
-  "GAT-CHUR-027"
+  "GAT-CHUR-027",
+  "GAT-CATC-008"
  ],
  "excluidos": {
   "ACC-FELI-001": {
@@ -43,6 +42,9 @@
   },
   "ACC-PETB-011": {
    "motivo": ""
+  },
+  "ACC-TOPK-009": {
+   "motivo": "Repetido de «Arena Sanitaria Aglutinante Top-K9 Aroma Natural, 2 Kg» (sin precio)"
   },
   "ACC-TOPK-017": {
    "motivo": ""
@@ -82,9 +84,6 @@
   },
   "GAT-CATC-001": {
    "motivo": "no hay"
-  },
-  "GAT-CATC-008": {
-   "motivo": "duplicado"
   },
   "GAT-CATC-014": {
    "motivo": "no hay"
@@ -203,8 +202,23 @@
   "GAT-INAB-002": {
    "motivo": ""
   },
+  "GAT-LEON-006": {
+   "motivo": "Lista de la dueña: retirar los alimentos Leonardo en bolsitas"
+  },
+  "GAT-LEON-007": {
+   "motivo": "Lista de la dueña: retirar los alimentos Leonardo en bolsitas"
+  },
+  "GAT-LEON-008": {
+   "motivo": "Lista de la dueña: retirar los alimentos Leonardo en bolsitas"
+  },
   "GAT-LEON-009": {
    "motivo": "ya no hay"
+  },
+  "GAT-LEON-010": {
+   "motivo": "Lista de la dueña: retirar los alimentos Leonardo en bolsitas"
+  },
+  "GAT-LEON-011": {
+   "motivo": "Lista de la dueña: retirar los alimentos Leonardo en bolsitas"
   },
   "GAT-LEON-012": {
    "motivo": "Repetido de «Sobre Leonardo Drink Gato, Sabor Pollo 40 Gr» (otro código de barras). Confirmar."
@@ -383,6 +397,12 @@
   "PER-FITF-013": {
    "motivo": "Repetido de «Alimento Fit Formula Perro Cachorro 10 Kg» (otro código de barras). Confirmar."
   },
+  "PER-FITF-025": {
+   "motivo": "Repetido de «Sobre Fit Formula Todas las Edades, Sabor Cordero 85 Gr» (código inventado)"
+  },
+  "PER-FITF-026": {
+   "motivo": "Repetido de «Sobre Fit Formula Todas las Edades, Sabor Pollo 85 Gr» (código inventado)"
+  },
   "PER-FORA-002": {
    "motivo": "Repetido de «Alimento Forastero Adulto, Saco 20 Kg» (código 22, sin stock). Confirmar."
   },
@@ -452,6 +472,9 @@
   "PER-VITF-002": {
    "motivo": "ya no hay"
   },
+  "PER-WANP-001": {
+   "motivo": "Repetido de «Snack Wanpy, Beef Jerky Slices» (la foto sacada era ese producto)"
+  },
   "SAL-BIOL-008": {
    "motivo": ""
   },
@@ -502,6 +525,29 @@
   }
  },
  "modificados": {
+  "ACC-AMER-001": {
+   "nombre": "Arena Sanitaria Americalitter Clean Paw, 15 Kg",
+   "precio": 22900
+  },
+  "ACC-AMER-002": {
+   "nombre": "Arena Sanitaria Americalitter Clean Paw, 7 Kg",
+   "precio": 11900
+  },
+  "ACC-AMER-003": {
+   "precio": 28000
+  },
+  "ACC-AMLI-001": {
+   "precio": 26900
+  },
+  "ACC-AMLI-002": {
+   "precio": 14500
+  },
+  "ACC-BENG-001": {
+   "precio": 5100
+  },
+  "ACC-BENG-002": {
+   "precio": 22500
+  },
   "ACC-BIOL-009": {
    "precio": 3300
   },
@@ -519,6 +565,59 @@
   "ACC-CANI-001": {
    "precio": 5200
   },
+  "ACC-CLEA-001": {
+   "precio": 4900
+  },
+  "ACC-CLEA-002": {
+   "precio": 4900
+  },
+  "ACC-CLEA-003": {
+   "precio": 4900
+  },
+  "ACC-CLEA-004": {
+   "precio": 4900
+  },
+  "ACC-CRYS-001": {
+   "precio": 9500
+  },
+  "ACC-CRYS-002": {
+   "precio": 4900
+  },
+  "ACC-EASY-001": {
+   "precio": 6400
+  },
+  "ACC-EASY-002": {
+   "precio": 6400
+  },
+  "ACC-EASY-004": {
+   "precio": 6400
+  },
+  "ACC-EASY-006": {
+   "precio": 6400
+  },
+  "ACC-EASY-007": {
+   "precio": 6400
+  },
+  "ACC-FIT-001": {
+   "precio": 2950
+  },
+  "ACC-FIT-002": {
+   "precio": 15000
+  },
+  "ACC-FITF-001": {
+   "precio": 13300
+  },
+  "ACC-FITF-002": {
+   "precio": 12900
+  },
+  "ACC-GEN-006": {
+   "nombre": "Arena Sanitaria Vip Cat Aroma Lavanda 10 Kg",
+   "marca": "Vip Cat",
+   "precio": 12500
+  },
+  "ACC-GEN-013": {
+   "precio": 4400
+  },
   "ACC-MOND-064": {
    "precio": 4200
   },
@@ -527,6 +626,9 @@
    "subcategoria": "Pañales, sabanillas y toallitas",
    "imagen": "assets/productos/ACC-MOND-149.webp",
    "imagenTipo": "exacta"
+  },
+  "ACC-NEOC-001": {
+   "precio": 22500
   },
   "ACC-PETB-003": {
    "precio": 3400
@@ -547,14 +649,66 @@
     }
    }
   },
+  "ACC-TOPK-002": {
+   "precio": 3200
+  },
+  "ACC-TOPK-003": {
+   "precio": 3200
+  },
+  "ACC-TOPK-004": {
+   "precio": 3900
+  },
   "ACC-TOPK-005": {
    "precio": 1600
+  },
+  "ACC-TOPK-006": {
+   "nombre": "Arena Sanitaria Top-K9 Cristal Fresh 1,6 Kg",
+   "precio": 5400
   },
   "ACC-TOPK-007": {
    "precio": 11900
   },
+  "ACC-TOPK-008": {
+   "precio": 2700
+  },
+  "ACC-TOPK-010": {
+   "precio": 6100
+  },
+  "ACC-TOPK-014": {
+   "precio": 2700
+  },
   "ACC-TOPK-016": {
    "nombre": "Sabanillas Entrenamiento Perros 30und 60x60"
+  },
+  "ACC-TURB-002": {
+   "precio": 13400
+  },
+  "ACC-TURB-003": {
+   "precio": 13400
+  },
+  "ACC-TURB-005": {
+   "precio": 13400
+  },
+  "ACC-ULTR-001": {
+   "precio": 7500
+  },
+  "ACC-VIPC-001": {
+   "precio": 6700
+  },
+  "ACC-VIPC-002": {
+   "precio": 4400
+  },
+  "ACC-VIPC-003": {
+   "precio": 12500
+  },
+  "ACC-VIPC-004": {
+   "precio": 4400
+  },
+  "ACC-VIPC-005": {
+   "precio": 6700
+  },
+  "ACC-VIPC-006": {
+   "precio": 4400
   },
   "GAT-AGIL-003": {
    "precio": 10300
@@ -567,7 +721,11 @@
    "nombre": "Alimento Amity Kitten Salmón 2 Kg"
   },
   "GAT-AMIT-005": {
-   "disponibilidad": "con-stock"
+   "disponibilidad": "con-stock",
+   "precio": 19200
+  },
+  "GAT-AMLI-001": {
+   "precio": 13900
   },
   "GAT-APPE-001": {
    "nombre": "Alimento Appetit Gato Carne y Avena, 10 Kg"
@@ -611,6 +769,9 @@
   },
   "GAT-CATC-002": {
    "nombre": "Sobre Cat Chow Esterilizados Sabor Carne 85 g"
+  },
+  "GAT-CATC-008": {
+   "nombre": "Sobre Cat Chow Esterilizados Sabor Pescado 85 Gr"
   },
   "GAT-CATC-013": {
    "nombre": "Alimento Cat Chow Gatito 19,5 Kg",
@@ -709,6 +870,14 @@
   },
   "GAT-FANC-006": {
    "disponibilidad": "con-stock"
+  },
+  "GAT-FELI-010": {
+   "nombre": "Snack Felix Travesuras Bocaditos de Pollo 40 Gr",
+   "precio": 890
+  },
+  "GAT-FELI-011": {
+   "nombre": "Snack Felix Travesuras Bocaditos de Salmón 40 Gr",
+   "precio": 890
   },
   "GAT-FELN-001": {
    "precio": 49000
@@ -848,6 +1017,21 @@
   },
   "GAT-PROP-005": {
    "precio": 51900
+  },
+  "GAT-PURI-004": {
+   "nombre": "Sobre Fancy Feast Casserole con Atún y Salmón 85 Gr"
+  },
+  "GAT-PURI-013": {
+   "nombre": "Sobre Fancy Feast Goulash con Pavo 85 Gr"
+  },
+  "GAT-PURI-014": {
+   "nombre": "Sobre Fancy Feast Demi Glace con Carne 85 Gr"
+  },
+  "GAT-PURI-015": {
+   "nombre": "Sobre Fancy Feast Casserole con Pollo y Pavo 85 Gr"
+  },
+  "GAT-PURI-016": {
+   "nombre": "Sobre Fancy Feast Goulash con Atún 85 Gr"
   },
   "GAT-ROYA-001": {
    "precio": 20500
@@ -1007,6 +1191,12 @@
   "PER-BEST-001": {
    "precio": 1950
   },
+  "PER-BEST-003": {
+   "precio": 1950
+  },
+  "PER-BEST-004": {
+   "precio": 1950
+  },
   "PER-CACH-002": {
    "precio": 36000
   },
@@ -1039,6 +1229,18 @@
   },
   "PER-FITF-017": {
    "precio": 27500
+  },
+  "PER-FITF-021": {
+   "nombre": "Sobre Fit Formula Todas las Edades, Sabor Carne 85 Gr",
+   "precio": 870
+  },
+  "PER-FITF-022": {
+   "nombre": "Sobre Fit Formula Todas las Edades, Sabor Pollo 85 Gr",
+   "precio": 870
+  },
+  "PER-FITF-023": {
+   "nombre": "Sobre Fit Formula Todas las Edades, Sabor Cordero 85 Gr",
+   "precio": 870
   },
   "PER-FITF-025": {
    "precio": 870
@@ -1082,6 +1284,12 @@
    "precio": 3600
   },
   "PER-MAST-004": {
+   "precio": 700
+  },
+  "PER-MAST-005": {
+   "precio": 700
+  },
+  "PER-MAST-006": {
    "precio": 700
   },
   "PER-MAST-008": {
@@ -1292,6 +1500,79 @@
    "granel": true,
    "precio": 2300,
    "skuRevision": "NUEVO-PROP-SUPE-GATO"
+  },
+  {
+   "nombre": "Arena Sanitaria Cool & Clean 17,2 Kg",
+   "marca": "Cool & Clean",
+   "categoria": "arena",
+   "subcategoria": "Aglutinante",
+   "precio": 26000,
+   "disponibilidad": "con-stock"
+  },
+  {
+   "nombre": "Arena Sanitaria Turkat 8,6 Kg",
+   "marca": "Turkat",
+   "categoria": "arena",
+   "subcategoria": "Aglutinante",
+   "precio": 13900,
+   "disponibilidad": "con-stock"
+  },
+  {
+   "nombre": "Alimento Bravery Perro Adulto Raza Pequeña Sabor Salmón 2 Kg",
+   "marca": "Bravery",
+   "categoria": "perros",
+   "subcategoria": "Alimento seco",
+   "precio": null,
+   "disponibilidad": "consultar",
+   "nota": "Monto a confirmar por la dueña"
+  },
+  {
+   "nombre": "Snack Fit Formula Tiritas de Pollo 100 Gr",
+   "marca": "Fit Formula",
+   "categoria": "perros",
+   "subcategoria": "Snacks y premios",
+   "precio": 2400,
+   "disponibilidad": "consultar"
+  },
+  {
+   "nombre": "Snack Fit Formula Trutro de Pollo 100 Gr",
+   "marca": "Fit Formula",
+   "categoria": "perros",
+   "subcategoria": "Snacks y premios",
+   "precio": 2400,
+   "disponibilidad": "consultar"
+  },
+  {
+   "nombre": "Sobre Felix Megamix Gatitos 85 Gr",
+   "marca": "Felix",
+   "categoria": "gatos",
+   "subcategoria": "Alimento húmedo",
+   "precio": null,
+   "disponibilidad": "consultar"
+  },
+  {
+   "nombre": "Sobre Felix Megamix Adulto 85 Gr",
+   "marca": "Felix",
+   "categoria": "gatos",
+   "subcategoria": "Alimento húmedo",
+   "precio": null,
+   "disponibilidad": "consultar"
+  },
+  {
+   "nombre": "Sobre Fit Formula Gato Sabor Pollo 85 Gr",
+   "marca": "Fit Formula",
+   "categoria": "gatos",
+   "subcategoria": "Alimento húmedo",
+   "precio": 870,
+   "disponibilidad": "consultar"
+  },
+  {
+   "nombre": "Sobre Churu Stew, Receta Pollo y Atún 40 Gr",
+   "marca": "Inaba",
+   "categoria": "gatos",
+   "subcategoria": "Snacks y premios",
+   "precio": 1300,
+   "disponibilidad": "consultar"
   }
  ]
 }

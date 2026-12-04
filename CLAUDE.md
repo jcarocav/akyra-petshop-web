@@ -72,6 +72,10 @@ Publicado en GitHub Pages: https://jcarocav.github.io/akyra-petshop-web/ (repo p
   elegirla. Carrito sin tope por stock (máximo por pedido: 99 unidades / 50 kg, solo contra errores de tipeo); las líneas
   "consultar" se compran igual y en WhatsApp terminan en "(consultar disponibilidad)".
 - Tallas: variantes que solo difieren en la talla son una card con selector; cada talla tiene su SKU, precio y disponibilidad.
+- Nombres de alimentos (Perros, Gatos, Otras mascotas, Granel): el peso en gramos siempre como "Gr" (`nombreConGramos` en
+  `publicar.mjs`: "85 g", "90gr" → "85 Gr", "90 Gr").
+- Contacto: además del formulario de correo, `contactenos.html#recomendar` ("¿No encontraste un producto? Recomiéndanos
+  traerlo") arma un mensaje de WhatsApp a la tienda (`js/pagina-contacto.mjs`). Se enlaza desde el catálogo sin resultados y el pie.
 - Precio 1 o vacío = sin precio → "Consultar precio" + botón de WhatsApp. `descripcion` (opcional, desde los ajustes)
   se muestra en la ficha y en la card.
 - Partes comunes de las páginas en `tools/parciales/` (se copian con `npm run paginas`). JS en `js/*.mjs` (módulos).
@@ -123,7 +127,9 @@ cada ronda de revisión. Después de `npm run catalogo` o `node tools/catalogo/a
   Los productos nuevos reciben un SKU normal (CATEGORIA-MARCA-NNN).
 - **Foco de la ronda**: `revision-catalogo/ronda.json` (`{ titulo, foco, texto }`) hace que la herramienta abra en esa
   categoría con un aviso arriba (ronda 2: Arenas). Botón destacado "+ Agregar producto nuevo (llegó a la tienda)".
-- Lista de productos sin imagen para sacar fotos: `revision-catalogo/productos-sin-imagen.xlsx` (y la pestaña
+- Listas de la dueña fuera de la herramienta (precios por foto, pendientes): se cargan directo en los ajustes con un script
+  fechado (`tools/revision/cargar-lista-duena-2026-12-05.mjs`), sin tocar revision.json.
+- Lista de productos sin imagen para sacar fotos (`node tools/revision/lista-sin-imagen.mjs`): `revision-catalogo/productos-sin-imagen.xlsx` (y la pestaña
   "Fotos por sacar", que ya no incluye eliminados, categorías ocultas ni códigos inventados).
 - Pruebas: `npx playwright test --project=revision` (catálogo de prueba `tests/fixtures/revision/`) y
   `tests/unit/revision.spec.mjs`. En CI la prueba de rembg se salta (no se instala); el código de barras sí corre.
