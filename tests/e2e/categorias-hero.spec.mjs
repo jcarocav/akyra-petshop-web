@@ -44,7 +44,7 @@ test.describe('cards de categorías con foto', () => {
         for (const c of document.querySelectorAll('#categorias .categoria')) {
           const foto = c.querySelector('img').getBoundingClientRect()
           const caja = c.getBoundingClientRect()
-          for (const t of c.querySelectorAll('.categoria__nombre, .categoria__detalle, .categoria__conteo')) {
+          for (const t of c.querySelectorAll('.categoria__nombre, .categoria__detalle')) {
             const r = document.createRange(); r.selectNodeContents(t)
             for (const l of r.getClientRects()) {
               const se_cruzan = l.left < foto.right - 1 && l.right > foto.left + 1 && l.top < foto.bottom - 1 && l.bottom > foto.top + 1

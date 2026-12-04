@@ -645,7 +645,7 @@ main:focus { outline: none; }
 .categorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
 .categoria {
   /* En celular el ícono va arriba del nombre (2 columnas angostas); desde 560 px, al lado */
-  height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "icono" "nombre" "detalle" "conteo";
+  height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "icono" "nombre" "detalle";
   align-items: center; justify-items: start; column-gap: 12px; row-gap: 6px; padding: 14px;
   background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); color: var(--tinta); text-decoration: none;
   transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
@@ -669,11 +669,10 @@ main:focus { outline: none; }
 @media (min-width: 560px) {
   .categoria { column-gap: 20px; }
   .categoria__icono img { max-width: 66px; max-height: 76px; }
-  .categoria { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icono nombre" "detalle detalle" "conteo conteo"; justify-items: stretch; padding: 16px; }
+  .categoria { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icono nombre" "detalle detalle"; justify-items: stretch; padding: 16px; }
   .categoria__nombre { font-size: 1.2rem; }
 }
 .categoria__detalle { grid-area: detalle; font-size: .875rem; color: var(--gris); line-height: 1.4; }
-.categoria__conteo { grid-area: conteo; align-self: end; padding-top: 2px; font-size: .875rem; font-weight: 800; color: var(--turquesa-texto); }
 @media (min-width: 860px) { .categorias { grid-template-columns: repeat(3, 1fr); gap: 18px; } .categoria { padding: 20px; } }
 
 /* Granel */
