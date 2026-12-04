@@ -46,7 +46,7 @@
     <a href="index.html" class="cabecera__logo"><img src="assets/logo/logo-akyra-recortado.svg" alt="Maskotería Akyra, ir al inicio" width="976" height="330"></a>
     <form id="buscador" class="buscador" action="catalogo.html" method="get" role="search" aria-label="Buscar productos">
       <label for="buscador-campo" class="visualmente-oculto">Buscar por producto, marca o código</label>
-      <input id="buscador-campo" type="search" name="buscar" placeholder="Busca por producto, marca o código" maxlength="80" autocomplete="off" enterkeyhint="search">
+      <input id="buscador-campo" type="search" name="buscar" placeholder="Busca por producto o marca" maxlength="80" autocomplete="off" enterkeyhint="search">
       <button type="submit" class="buscador__boton"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#search"></use></svg><span class="buscador__texto">Buscar</span></button>
     </form>
     <div class="cabecera__acciones">
@@ -61,9 +61,7 @@
       <li><a href="catalogo.html?categoria=gatos" data-categoria="gatos">Gatos</a></li>
       <li><a href="catalogo.html?categoria=otras-mascotas" data-categoria="otras-mascotas">Otras mascotas</a></li>
       <li><a href="catalogo.html?categoria=granel" data-categoria="granel">Granel</a></li>
-      <li><a href="catalogo.html?categoria=accesorios" data-categoria="accesorios">Accesorios</a></li>
       <li><a href="catalogo.html?categoria=arena" data-categoria="arena">Arena</a></li>
-      <li><a href="catalogo.html?categoria=ropa" data-categoria="ropa">Ropa</a></li>
       <li><a href="catalogo.html?categoria=salud-higiene" data-categoria="salud-higiene">Salud/Higiene</a></li>
       <li><a href="index.html#sucursales">Sucursales</a></li>
       <li><a href="contactenos.html">Contacto</a></li>
@@ -132,9 +130,8 @@
           <label for="pedido-sucursal">Sucursal de retiro *</label>
           <select id="pedido-sucursal" name="sucursal" required aria-describedby="pedido-sucursal-error">
             <option value="">Elige una sucursal</option>
-            <option value="casa-matriz">Casa Matriz: Av. José Martínez de Aldunate 1431</option>
-            <option value="hornillas">Hornillas: Hornillas 080</option>
-            <option value="las-lengas">Las Lengas: Av. Circunvalación Ramón Cañas 340</option>
+            <option value="casa-matriz">Casa Matriz: Av. José Martínez de Aldunate 1431, Local A</option>
+            <option value="hornillas">Hornillas: Hornillas 080, Local A</option>
           </select>
           <p id="pedido-sucursal-error" class="campo__error" hidden></p>
         </div>
@@ -224,7 +221,7 @@
       <p>En Maskotería Akyra queremos que tu compra sea 100% satisfactoria. Si necesitas hacer un cambio o una devolución, este es el proceso.</p>
 
       <h2>Cambios de producto</h2>
-      <p>Si coordinaste tu compra por WhatsApp o la hiciste en alguna de nuestras sucursales, puedes gestionar el cambio directamente en cualquiera de nuestras 3 tiendas en Punta Arenas, sujeto a disponibilidad de stock.</p>
+      <p>Si coordinaste tu compra por WhatsApp o la hiciste en alguna de nuestras sucursales, puedes gestionar el cambio directamente en cualquiera de nuestras 2 tiendas en Punta Arenas, sujeto a disponibilidad de stock.</p>
       <ul>
         <li>Si vienes tú a la tienda a hacer el cambio, <strong>no tiene costo</strong>.</li>
         <li>Si necesitas que te llevemos el producto de cambio a domicilio, se cobra solo el <strong>costo de despacho</strong> ($2.000 zona urbana / $3.500 periferia).</li>
@@ -267,7 +264,7 @@
       <div class="pie__col pie__col--marca">
         <div class="pie__logo"><img src="assets/logo/logo-akyra-recortado.svg" alt="Maskotería Akyra" width="976" height="330" loading="lazy"></div>
         <p class="pie__region">Punta Arenas, Magallanes</p>
-        <address>Casa Matriz: Av. José Martínez de Aldunate 1431<br>Hornillas 080<br>Las Lengas: Av. Circunvalación Ramón Cañas 340</address>
+        <address>Casa Matriz: Av. José Martínez de Aldunate 1431, Local A<br>Hornillas: Hornillas 080, Local A</address>
         <p>Correo: <a href="mailto:maskoteria.akyra@gmail.com">maskoteria.akyra@gmail.com</a></p>
       </div>
       <nav class="pie__col" aria-labelledby="pie-tienda">
@@ -277,7 +274,7 @@
           <li><a href="catalogo.html?categoria=granel">Alimento a granel</a></li>
           <li><a href="catalogo.html?categoria=perros">Perros</a></li>
           <li><a href="catalogo.html?categoria=gatos">Gatos</a></li>
-          <li><a href="catalogo.html?categoria=accesorios">Accesorios</a></li>
+          <li><a href="catalogo.html?categoria=salud-higiene">Salud e higiene</a></li>
         </ul>
       </nav>
       <nav class="pie__col" aria-labelledby="pie-ayuda">

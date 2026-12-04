@@ -56,7 +56,7 @@ function textoPrecio(producto, talla) {
 }
 
 // ---------- Disponibilidad (texto real, no solo color) ----------
-// Con stock: sin aviso (texto vacío, el párrafo se oculta). Sin stock conocido: "Consultar disponibilidad".
+// Con stock: "Disponible" en verde suave. Sin stock conocido: "Consultar disponibilidad" en amarillo suave.
 // Nunca se muestra cuántas unidades hay.
 export function estadoDe(producto, talla = null) {
   if (talla) {

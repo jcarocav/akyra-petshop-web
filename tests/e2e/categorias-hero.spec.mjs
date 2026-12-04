@@ -1,7 +1,7 @@
 // Inicio: fotos de mascotas en las categorías y portada (hero) más baja con los controles adentro.
 import { expect, test } from './ayuda.mjs'
 
-const CATEGORIAS = ['perros', 'gatos', 'otras-mascotas', 'granel', 'accesorios', 'arena', 'ropa', 'salud-higiene']
+const CATEGORIAS = ['perros', 'gatos', 'otras-mascotas', 'granel', 'arena', 'salud-higiene']
 
 test.describe('cards de categorías con foto', () => {
   test('cada card tiene su foto decorativa (alt vacío), cargada, y sigue siendo un solo enlace con su nombre', async ({ page }) => {
@@ -9,7 +9,7 @@ test.describe('cards de categorías con foto', () => {
     await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager' }))
     await page.waitForLoadState('networkidle')
     const tarjetas = page.locator('#categorias a.categoria')
-    await expect(tarjetas).toHaveCount(8)
+    await expect(tarjetas).toHaveCount(6) // Accesorios y Ropa ocultas por pedido de la dueña
     for (const id of CATEGORIAS) {
       const card = page.locator(`#categorias a.categoria[href="catalogo.html?categoria=${id}"]`)
       await expect(card).toHaveCount(1)
@@ -28,7 +28,7 @@ test.describe('cards de categorías con foto', () => {
   test('el texto, el "desde…" y los enlaces siguen igual', async ({ page }) => {
     await page.goto('/index.html?tema=ninguno')
     const nombres = await page.locator('#categorias .categoria__nombre').allTextContents()
-    expect(nombres).toEqual(['Perros', 'Gatos', 'Otras mascotas', 'Granel', 'Accesorios', 'Arena', 'Ropa', 'Salud/Higiene'])
+    expect(nombres).toEqual(['Perros', 'Gatos', 'Otras mascotas', 'Granel', 'Arena', 'Salud/Higiene'])
     await expect(page.locator('a.categoria[href$="categoria=granel"] .categoria__detalle')).toContainText('desde 0,1 kg')
   })
 
@@ -59,15 +59,17 @@ test.describe('cards de categorías con foto', () => {
     }
   })
 
-  test('en escritorio las cards miden lo mismo que antes (146 px y 166 px)', async ({ page, isMobile }) => {
+  test('en escritorio las cards de cada fila miden lo mismo (3 por fila)', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Medidas de escritorio')
     await page.setViewportSize({ width: 1366, height: 900 })
     await page.goto('/index.html?tema=ninguno')
     await page.locator('#categorias').scrollIntoViewIfNeeded()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForLoadState('networkidle')
-    const altos = await page.locator('#categorias a.categoria').evaluateAll(cs => cs.map(c => Math.round(c.getBoundingClientRect().height)))
-    expect(altos.slice(0, 4).every(a => Math.abs(a - 146) <= 1) && altos.slice(4).every(a => Math.abs(a - 166) <= 1), JSON.stringify(altos)).toBe(true)
+    const cajas = await page.locator('#categorias a.categoria').evaluateAll(cs => cs.map(c => { const r = c.getBoundingClientRect(); return { top: Math.round(r.top), alto: Math.round(r.height) } }))
+    const filas = [...new Set(cajas.map(c => c.top))]
+    expect(filas.length, JSON.stringify(cajas)).toBe(2) // 6 cards en 2 filas de 3
+    for (const f of filas) { const altos = cajas.filter(c => c.top === f).map(c => c.alto); expect(Math.max(...altos) - Math.min(...altos), JSON.stringify(cajas)).toBeLessThanOrEqual(1) }
   })
 
   test('con movimiento reducido la foto no se mueve al pasar el mouse', async ({ browser }) => {

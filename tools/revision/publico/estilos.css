@@ -178,3 +178,8 @@ main { padding: 16px var(--margen) 40px; background: var(--blanco); min-height: 
 
 /* "− 1 +" de la vista previa: mismo tamaño que el campo de la web */
 .rev-cantidad { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Aviso de la ronda de revisión (ronda.json) */
+.rev-ronda { background: var(--turquesa-suave); border: 2px solid var(--turquesa-texto); border-radius: var(--radio); padding: 12px 16px; margin-bottom: 14px; }
+.rev-ronda p { margin: 0; }
+.rev-ronda__titulo { font-family: var(--fuente-titulos); font-size: 1.2rem; color: var(--turquesa-texto); }

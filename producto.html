@@ -7,14 +7,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'">
 <!-- /parcial:seguridad -->
 <title>Producto | Maskotería Akyra</title>
-<meta name="description" content="Ficha de producto de Maskotería Akyra, tienda de mascotas en Punta Arenas. Retiro gratis en 3 sucursales o despacho a domicilio.">
+<meta name="description" content="Ficha de producto de Maskotería Akyra, tienda de mascotas en Punta Arenas. Retiro gratis en 2 sucursales o despacho a domicilio.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jcarocav.github.io/akyra-petshop-web/producto.html">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Maskotería Akyra">
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="Producto | Maskotería Akyra">
-<meta property="og:description" content="Tienda de mascotas en Punta Arenas. Retiro gratis en 3 sucursales o despacho a domicilio.">
+<meta property="og:description" content="Tienda de mascotas en Punta Arenas. Retiro gratis en 2 sucursales o despacho a domicilio.">
 <meta property="og:url" content="https://jcarocav.github.io/akyra-petshop-web/producto.html">
 <meta property="og:image" content="https://jcarocav.github.io/akyra-petshop-web/assets/og/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,7 +47,7 @@
     <a href="index.html" class="cabecera__logo"><img src="assets/logo/logo-akyra-recortado.svg" alt="Maskotería Akyra, ir al inicio" width="976" height="330"></a>
     <form id="buscador" class="buscador" action="catalogo.html" method="get" role="search" aria-label="Buscar productos">
       <label for="buscador-campo" class="visualmente-oculto">Buscar por producto, marca o código</label>
-      <input id="buscador-campo" type="search" name="buscar" placeholder="Busca por producto, marca o código" maxlength="80" autocomplete="off" enterkeyhint="search">
+      <input id="buscador-campo" type="search" name="buscar" placeholder="Busca por producto o marca" maxlength="80" autocomplete="off" enterkeyhint="search">
       <button type="submit" class="buscador__boton"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#search"></use></svg><span class="buscador__texto">Buscar</span></button>
     </form>
     <div class="cabecera__acciones">
@@ -62,9 +62,7 @@
       <li><a href="catalogo.html?categoria=gatos" data-categoria="gatos">Gatos</a></li>
       <li><a href="catalogo.html?categoria=otras-mascotas" data-categoria="otras-mascotas">Otras mascotas</a></li>
       <li><a href="catalogo.html?categoria=granel" data-categoria="granel">Granel</a></li>
-      <li><a href="catalogo.html?categoria=accesorios" data-categoria="accesorios">Accesorios</a></li>
       <li><a href="catalogo.html?categoria=arena" data-categoria="arena">Arena</a></li>
-      <li><a href="catalogo.html?categoria=ropa" data-categoria="ropa">Ropa</a></li>
       <li><a href="catalogo.html?categoria=salud-higiene" data-categoria="salud-higiene">Salud/Higiene</a></li>
       <li><a href="index.html#sucursales">Sucursales</a></li>
       <li><a href="contactenos.html">Contacto</a></li>
@@ -133,9 +131,8 @@
           <label for="pedido-sucursal">Sucursal de retiro *</label>
           <select id="pedido-sucursal" name="sucursal" required aria-describedby="pedido-sucursal-error">
             <option value="">Elige una sucursal</option>
-            <option value="casa-matriz">Casa Matriz: Av. José Martínez de Aldunate 1431</option>
-            <option value="hornillas">Hornillas: Hornillas 080</option>
-            <option value="las-lengas">Las Lengas: Av. Circunvalación Ramón Cañas 340</option>
+            <option value="casa-matriz">Casa Matriz: Av. José Martínez de Aldunate 1431, Local A</option>
+            <option value="hornillas">Hornillas: Hornillas 080, Local A</option>
           </select>
           <p id="pedido-sucursal-error" class="campo__error" hidden></p>
         </div>
@@ -239,7 +236,7 @@
         <p id="ficha-consultar" class="nota" hidden>Este producto todavía no tiene precio publicado. Escríbenos por WhatsApp y te lo confirmamos al tiro.</p>
         <div id="ficha-compra" class="ficha__compra"></div>
         <ul class="ficha__beneficios">
-          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#store"></use></svg>Retiro gratis en Casa Matriz, Hornillas o Las Lengas.</li>
+          <li><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#store"></use></svg>Retiro gratis en Casa Matriz u Hornillas.</li>
           <li><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#truck"></use></svg>Despacho a domicilio: $2.000 zona urbana, $3.500 periferia.</li>
           <li><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#message-circle"></use></svg>Confirmamos stock y total por WhatsApp antes de cobrar.</li>
         </ul>
@@ -268,7 +265,7 @@
       <div class="pie__col pie__col--marca">
         <div class="pie__logo"><img src="assets/logo/logo-akyra-recortado.svg" alt="Maskotería Akyra" width="976" height="330" loading="lazy"></div>
         <p class="pie__region">Punta Arenas, Magallanes</p>
-        <address>Casa Matriz: Av. José Martínez de Aldunate 1431<br>Hornillas 080<br>Las Lengas: Av. Circunvalación Ramón Cañas 340</address>
+        <address>Casa Matriz: Av. José Martínez de Aldunate 1431, Local A<br>Hornillas: Hornillas 080, Local A</address>
         <p>Correo: <a href="mailto:maskoteria.akyra@gmail.com">maskoteria.akyra@gmail.com</a></p>
       </div>
       <nav class="pie__col" aria-labelledby="pie-tienda">
@@ -278,7 +275,7 @@
           <li><a href="catalogo.html?categoria=granel">Alimento a granel</a></li>
           <li><a href="catalogo.html?categoria=perros">Perros</a></li>
           <li><a href="catalogo.html?categoria=gatos">Gatos</a></li>
-          <li><a href="catalogo.html?categoria=accesorios">Accesorios</a></li>
+          <li><a href="catalogo.html?categoria=salud-higiene">Salud e higiene</a></li>
         </ul>
       </nav>
       <nav class="pie__col" aria-labelledby="pie-ayuda">

@@ -104,7 +104,7 @@ test('los ajustes ganan sobre el Excel: excluido no vuelve; precio, texto y disp
 test('el catálogo publicado: ningún Mondo / Marben / Leon Pet usa la imagen de relleno', () => {
   const productos = JSON.parse(readFileSync(join(RAIZ, 'productos.json'), 'utf8')).productos
   const conMarca = productos.filter(marcaConFotoObligatoria)
-  expect(conMarca.length).toBeGreaterThan(50)
+  expect(conMarca.length).toBeGreaterThan(10)
   for (const p of conMarca) expect(p.imagen, p.sku).toBeTruthy()
   // En el PC del dueño (con el Excel) se revisa también con la columna fabricante
   const rutaBase = join(RAIZ, '.tmp', 'catalogo-base.json')

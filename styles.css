@@ -674,7 +674,7 @@ main:focus { outline: none; }
 }
 .categoria__detalle { grid-area: detalle; font-size: .875rem; color: var(--gris); line-height: 1.4; }
 .categoria__conteo { grid-area: conteo; align-self: end; padding-top: 2px; font-size: .875rem; font-weight: 800; color: var(--turquesa-texto); }
-@media (min-width: 860px) { .categorias { grid-template-columns: repeat(4, 1fr); gap: 18px; } .categoria { padding: 20px; } }
+@media (min-width: 860px) { .categorias { grid-template-columns: repeat(3, 1fr); gap: 18px; } .categoria { padding: 20px; } }
 
 /* Granel */
 .granel { position: relative; padding-block: clamp(56px, 8vw, 100px); background: var(--turquesa-suave) url('assets/img/fondo-granel-800.webp') center 20% / cover no-repeat; }
@@ -727,7 +727,7 @@ main:focus { outline: none; }
 /* El mapa se carga al acercarse la sección; la altura queda reservada para que la página no salte */
 .mapa { position: relative; height: 220px; margin-top: 14px; border-radius: var(--radio-chico); overflow: hidden; border: 1px solid var(--borde); background: var(--turquesa-suave); }
 .mapa__iframe { display: block; width: 100%; height: 100%; border: 0; }
-@media (min-width: 860px) { .sucursales__lista { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+@media (min-width: 860px) { .sucursales__lista { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
 
 /* Nosotros */
 .nosotros { display: grid; gap: 32px; align-items: center; }
@@ -797,7 +797,9 @@ main:focus { outline: none; }
 .busqueda-catalogo__fila { display: flex; gap: 8px; max-width: 640px; }
 .busqueda-catalogo input {
   flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; border: 2px solid var(--blanco); border-radius: 999px; background: var(--blanco); font-size: 1rem;
+  color: var(--tinta); /* el encabezado es blanco sobre magenta: sin esto lo escrito quedaba invisible */
 }
+.busqueda-catalogo input::placeholder { color: var(--gris); opacity: 1; }
 .busqueda-catalogo .boton { background: var(--tinta); }
 .busqueda-catalogo .boton:hover { background: #000; }
 .busqueda-catalogo .boton span { display: none; }
@@ -1022,6 +1024,7 @@ main:focus { outline: none; }
 .estado-stock::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 .estado-stock:empty { display: none; }
 .estado-stock--consultar { background: var(--amarillo-suave); color: #6b4d00; }
+.estado-stock--disponible { background: #e8f6ee; color: var(--exito); }
 .ficha .estado-stock { font-size: .9375rem; margin: 4px 0 12px; }
 .ficha__descripcion { margin: 4px 0 12px; max-width: 60ch; }
 .tarjeta__descripcion { margin: 0; font-size: .875rem; color: var(--gris); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

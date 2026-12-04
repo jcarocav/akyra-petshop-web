@@ -47,7 +47,7 @@ function pintar(p) {
   const cat = categoriaPorId.get(p.categoria)
   const precio = sinPrecio(p) ? 'Precio a consultar' : (p.granel ? `${formatoCLP(p.precio)} por kg` : formatoCLP(Math.min(...preciosDe(p))))
   const titulo = `${textoAlternativo(p)} | Maskotería Akyra`
-  const descripcion = `${p.nombre} (${p.marca}) en Maskotería Akyra, Punta Arenas. ${precio}. Retira en nuestras 3 sucursales o pide despacho a domicilio por WhatsApp.`
+  const descripcion = `${p.nombre} (${p.marca}) en Maskotería Akyra, Punta Arenas. ${precio}. Retira en nuestras 2 sucursales o pide despacho a domicilio por WhatsApp.`
   document.title = titulo
   meta('meta[name="description"]', 'content', descripcion)
   meta('meta[property="og:title"]', 'content', titulo)

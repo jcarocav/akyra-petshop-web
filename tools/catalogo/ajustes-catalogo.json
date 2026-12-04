@@ -1,7 +1,1297 @@
 {
  "version": 1,
- "nota": "Ajustes del catálogo (revisión con la dueña). Ganan sobre el Excel al regenerar: excluidos no vuelven, y precios, textos, fotos y disponibilidad modificados no vuelven al original. Ver CLAUDE.md.",
- "excluidos": {},
- "modificados": {},
- "agregados": []
+ "nota": "Ajustes del catálogo (revisión con la dueña). Ganan sobre el Excel al regenerar. \"excluidos\" solo oculta: el producto sigue en el Excel y en la base. Ver CLAUDE.md.",
+ "categoriasOcultas": [
+  "accesorios",
+  "ropa"
+ ],
+ "excepcionesCodigoInventado": [
+  "GAT-VETL-007",
+  "GAT-VETL-008",
+  "PER-WANP-001",
+  "GAT-GATI-001",
+  "PER-FITF-025",
+  "GAT-CHUR-027"
+ ],
+ "excluidos": {
+  "ACC-FELI-001": {
+   "motivo": "ya no hay"
+  },
+  "ACC-MISI-002": {
+   "motivo": "Repetido de «Arena Sanitaria Aglutinante, Misifus, 4 Kg» (otro código de barras). Confirmar."
+  },
+  "ACC-MOND-085": {
+   "motivo": "Word: eliminar alfombra plástica $4.900"
+  },
+  "ACC-MOND-109": {
+   "motivo": "Word y lista: eliminar alfombra código 11218"
+  },
+  "ACC-MOND-197": {
+   "motivo": "ocultar"
+  },
+  "ACC-PETB-002": {
+   "motivo": ""
+  },
+  "ACC-PETB-006": {
+   "motivo": ""
+  },
+  "ACC-PETB-007": {
+   "motivo": ""
+  },
+  "ACC-PETB-008": {
+   "motivo": ""
+  },
+  "ACC-PETB-011": {
+   "motivo": ""
+  },
+  "ACC-TOPK-017": {
+   "motivo": ""
+  },
+  "GAT-AGIL-009": {
+   "motivo": "no hay stock"
+  },
+  "GAT-AGIL-010": {
+   "motivo": "no hay stock"
+  },
+  "GAT-AGIL-011": {
+   "motivo": "no hay"
+  },
+  "GAT-AKAN-001": {
+   "motivo": "Word: eliminar Acana Bountiful Catch"
+  },
+  "GAT-ANCE-001": {
+   "motivo": "pausa"
+  },
+  "GAT-ANIM-002": {
+   "motivo": ""
+  },
+  "GAT-BIOF-002": {
+   "motivo": "Word: Biofresh gatito 1,5 kg $21.900 repetido (queda «Biofresh Gato Gatitos 1,5 Kg»)"
+  },
+  "GAT-BIOF-008": {
+   "motivo": ""
+  },
+  "GAT-BIOF-009": {
+   "motivo": ""
+  },
+  "GAT-BRAV-016": {
+   "motivo": ""
+  },
+  "GAT-BRAV-017": {
+   "motivo": ""
+  },
+  "GAT-CATC-001": {
+   "motivo": "no hay"
+  },
+  "GAT-CATC-008": {
+   "motivo": "duplicado"
+  },
+  "GAT-CATC-014": {
+   "motivo": "no hay"
+  },
+  "GAT-CATS-007": {
+   "motivo": "Repetido de «Galletas Cats Snack Sabor Atún con Hierba Gatera» (otro código de barras). Confirmar."
+  },
+  "GAT-CATS-011": {
+   "motivo": "Repetido de «Galletas Cats Snack Sabor Salmón con Hierba Gatera» (otro código de barras). Confirmar."
+  },
+  "GAT-CHAM-007": {
+   "motivo": "Repetido de «Sobre Champion Cat, Sabor Pollo Gatitos» (sin foto). Confirmar."
+  },
+  "GAT-CHAM-009": {
+   "motivo": "Repetido de «Sobre Champion Cat, Sabor Carne» (sin foto). Confirmar."
+  },
+  "GAT-CHAM-011": {
+   "motivo": "Repetido de «Sobre Champion Cat, Sabor Atún» (otro código de barras). Confirmar."
+  },
+  "GAT-CHAM-012": {
+   "motivo": "duplicado"
+  },
+  "GAT-CHAM-014": {
+   "motivo": ""
+  },
+  "GAT-CHUR-015": {
+   "motivo": ""
+  },
+  "GAT-CHUR-026": {
+   "motivo": ""
+  },
+  "GAT-CHUR-028": {
+   "motivo": ""
+  },
+  "GAT-CHUR-029": {
+   "motivo": ""
+  },
+  "GAT-CHUR-030": {
+   "motivo": ""
+  },
+  "GAT-CHUR-031": {
+   "motivo": ""
+  },
+  "GAT-CHUR-034": {
+   "motivo": ""
+  },
+  "GAT-CHUR-035": {
+   "motivo": ""
+  },
+  "GAT-CHUR-038": {
+   "motivo": ""
+  },
+  "GAT-CHUR-039": {
+   "motivo": ""
+  },
+  "GAT-CHUR-040": {
+   "motivo": ""
+  },
+  "GAT-CHUR-045": {
+   "motivo": ""
+  },
+  "GAT-CHUR-046": {
+   "motivo": ""
+  },
+  "GAT-CREM-009": {
+   "motivo": ""
+  },
+  "GAT-FANC-007": {
+   "motivo": "duplicado"
+  },
+  "GAT-FANC-008": {
+   "motivo": "duplicado"
+  },
+  "GAT-FANC-012": {
+   "motivo": "duplicado"
+  },
+  "GAT-FANC-013": {
+   "motivo": "duplicado"
+  },
+  "GAT-FANC-014": {
+   "motivo": "duplicado"
+  },
+  "GAT-FANC-015": {
+   "motivo": "duplicado"
+  },
+  "GAT-FANC-016": {
+   "motivo": "duplicado"
+  },
+  "GAT-FANC-017": {
+   "motivo": "duplicado"
+  },
+  "GAT-FANC-019": {
+   "motivo": "card repetida"
+  },
+  "GAT-FELI-012": {
+   "motivo": "ya no hay"
+  },
+  "GAT-FELI-013": {
+   "motivo": "duplicado"
+  },
+  "GAT-FELI-014": {
+   "motivo": "duplicado"
+  },
+  "GAT-FELN-002": {
+   "motivo": ""
+  },
+  "GAT-FITD-002": {
+   "motivo": ""
+  },
+  "GAT-GATI-004": {
+   "motivo": "duplicado"
+  },
+  "GAT-INAB-001": {
+   "motivo": ""
+  },
+  "GAT-INAB-002": {
+   "motivo": ""
+  },
+  "GAT-LEON-009": {
+   "motivo": "ya no hay"
+  },
+  "GAT-LEON-012": {
+   "motivo": "Repetido de «Sobre Leonardo Drink Gato, Sabor Pollo 40 Gr» (otro código de barras). Confirmar."
+  },
+  "GAT-LEON-014": {
+   "motivo": "no hay alimento seco de leonardo"
+  },
+  "GAT-LEON-015": {
+   "motivo": ""
+  },
+  "GAT-LEON-021": {
+   "motivo": "ya no hay"
+  },
+  "GAT-LEON-022": {
+   "motivo": "ya no hay"
+  },
+  "GAT-LEON-023": {
+   "motivo": "ya no traen"
+  },
+  "GAT-LEON-024": {
+   "motivo": "ya no hay"
+  },
+  "GAT-LEON-025": {
+   "motivo": "ya no hay"
+  },
+  "GAT-LEON-026": {
+   "motivo": ""
+  },
+  "GAT-MARB-009": {
+   "motivo": ""
+  },
+  "GAT-MAST-011": {
+   "motivo": ""
+  },
+  "GAT-MEOW-001": {
+   "motivo": ""
+  },
+  "GAT-MEOW-002": {
+   "motivo": ""
+  },
+  "GAT-MOND-001": {
+   "motivo": ""
+  },
+  "GAT-MOND-002": {
+   "motivo": ""
+  },
+  "GAT-NYD-010": {
+   "motivo": ""
+  },
+  "GAT-OWNA-002": {
+   "motivo": "pendiente"
+  },
+  "GAT-OWNA-003": {
+   "motivo": ""
+  },
+  "GAT-PURA-001": {
+   "motivo": "no hay mas"
+  },
+  "GAT-PURA-002": {
+   "motivo": "no hay mas"
+  },
+  "GAT-PURI-006": {
+   "motivo": "duplicado"
+  },
+  "GAT-ROYA-009": {
+   "motivo": "pausa"
+  },
+  "GAT-ROYA-018": {
+   "motivo": "no hay"
+  },
+  "GAT-SELE-001": {
+   "motivo": ""
+  },
+  "GAT-SELE-002": {
+   "motivo": ""
+  },
+  "GAT-SELE-003": {
+   "motivo": ""
+  },
+  "GAT-TAST-002": {
+   "motivo": "ya no está"
+  },
+  "GAT-WHIS-009": {
+   "motivo": ""
+  },
+  "GAT-WHIS-010": {
+   "motivo": ""
+  },
+  "GRA-CATC-002": {
+   "motivo": "Word y lista: Purina Cat Chow gatitos repetido (queda «Cat Chow Gatitos a granel»)"
+  },
+  "GRA-CATC-004": {
+   "motivo": "Word: eliminar Catchow kitten a granel $2.950"
+  },
+  "GRA-DOGC-002": {
+   "motivo": "Word: eliminar Dog Chow cachorro raza mini y pequeña a granel"
+  },
+  "GRA-DOGC-003": {
+   "motivo": "Lista: «eliminar alimento a granel Dog Chow (2 cards)». Confirmar que es esta."
+  },
+  "OTR-BETA-002": {
+   "motivo": ""
+  },
+  "OTR-BETA-003": {
+   "motivo": ""
+  },
+  "OTR-BETA-005": {
+   "motivo": ""
+  },
+  "OTR-CANA-004": {
+   "motivo": ""
+  },
+  "OTR-KEND-001": {
+   "motivo": ""
+  },
+  "OTR-MAZU-001": {
+   "motivo": ""
+  },
+  "OTR-MONC-001": {
+   "motivo": "card repetida"
+  },
+  "PER-ALFA-003": {
+   "motivo": "card editada con la imagen oficial"
+  },
+  "PER-ALPH-001": {
+   "motivo": "card con imagen lista"
+  },
+  "PER-BEWI-001": {
+   "motivo": "Eliminar de la web, mantener en la base de datos"
+  },
+  "PER-BEWI-002": {
+   "motivo": "Eliminar de la web, mantener en la base de datos"
+  },
+  "PER-BIOF-001": {
+   "motivo": "no hay mas"
+  },
+  "PER-BOKA-001": {
+   "motivo": "Word: eliminar Bokato adulto"
+  },
+  "PER-BOKA-002": {
+   "motivo": "Word: eliminar Bokato cachorro"
+  },
+  "PER-BRIT-001": {
+   "motivo": "no hay más"
+  },
+  "PER-CHEF-001": {
+   "motivo": "no hay más"
+  },
+  "PER-CHEF-002": {
+   "motivo": "no hay más"
+  },
+  "PER-CHEF-003": {
+   "motivo": "ya no hay"
+  },
+  "PER-CHEF-004": {
+   "motivo": "chef choice"
+  },
+  "PER-DOGC-003": {
+   "motivo": "no más"
+  },
+  "PER-EVOL-001": {
+   "motivo": "ya no se vende"
+  },
+  "PER-EVOL-002": {
+   "motivo": "ya no se vende"
+  },
+  "PER-EVOL-003": {
+   "motivo": "ya no se vende"
+  },
+  "PER-FITF-005": {
+   "motivo": "ya no se vende"
+  },
+  "PER-FITF-012": {
+   "motivo": "ya no hay"
+  },
+  "PER-FITF-013": {
+   "motivo": "Repetido de «Alimento Fit Formula Perro Cachorro 10 Kg» (otro código de barras). Confirmar."
+  },
+  "PER-FORA-002": {
+   "motivo": "Repetido de «Alimento Forastero Adulto, Saco 20 Kg» (código 22, sin stock). Confirmar."
+  },
+  "PER-GNAW-001": {
+   "motivo": "no hay mas"
+  },
+  "PER-GNAW-002": {
+   "motivo": "no hay mas"
+  },
+  "PER-GPT-003": {
+   "motivo": "ya no hay"
+  },
+  "PER-LOLO-001": {
+   "motivo": "Eliminar de la web, mantener en la base de datos"
+  },
+  "PER-MARB-017": {
+   "motivo": "Repetido de «Snack Tasty Farm Marben Pets Sabor Pollo 100 Gr» (el precio ya se corrigió en el otro). Confirmar."
+  },
+  "PER-MAST-009": {
+   "motivo": "ya no se vende"
+  },
+  "PER-MAST-010": {
+   "motivo": "no hay mas"
+  },
+  "PER-MAST-013": {
+   "motivo": "está listo con la card modificada"
+  },
+  "PER-MAST-014": {
+   "motivo": "no hay mas"
+  },
+  "PER-MAST-015": {
+   "motivo": "ya no se vende"
+  },
+  "PER-MOND-037": {
+   "motivo": "ya no hay"
+  },
+  "PER-NATU-010": {
+   "motivo": "no hay"
+  },
+  "PER-NATU-011": {
+   "motivo": "ya no se vende"
+  },
+  "PER-PROP-001": {
+   "motivo": "no más"
+  },
+  "PER-PURI-008": {
+   "motivo": "no hay mas"
+  },
+  "PER-RANC-001": {
+   "motivo": "ya no hay"
+  },
+  "PER-ROYA-001": {
+   "motivo": "ya no hay"
+  },
+  "PER-ROYA-003": {
+   "motivo": "ya no hay"
+  },
+  "PER-ROYA-004": {
+   "motivo": "ya no hay"
+  },
+  "PER-TAST-009": {
+   "motivo": "ya no hay"
+  },
+  "PER-VETL-004": {
+   "motivo": "ya se corrigió la card que tiene la imagen oficial"
+  },
+  "PER-VITF-002": {
+   "motivo": "ya no hay"
+  },
+  "SAL-BIOL-008": {
+   "motivo": ""
+  },
+  "SAL-BIOL-013": {
+   "motivo": ""
+  },
+  "SAL-BUEN-001": {
+   "motivo": ""
+  },
+  "SAL-DRAG-016": {
+   "motivo": ""
+  },
+  "SAL-DRAG-017": {
+   "motivo": ""
+  },
+  "SAL-FLOV-001": {
+   "motivo": ""
+  },
+  "SAL-FLOV-002": {
+   "motivo": ""
+  },
+  "SAL-GEN-001": {
+   "motivo": ""
+  },
+  "SAL-GEN-002": {
+   "motivo": ""
+  },
+  "SAL-INVE-001": {
+   "motivo": ""
+  },
+  "SAL-INVE-002": {
+   "motivo": ""
+  },
+  "SAL-LEON-001": {
+   "motivo": ""
+  },
+  "SAL-MARB-003": {
+   "motivo": ""
+  },
+  "SAL-TOPK-001": {
+   "motivo": ""
+  },
+  "SAL-TOPK-003": {
+   "motivo": ""
+  },
+  "SAL-TOPK-004": {
+   "motivo": ""
+  }
+ },
+ "modificados": {
+  "ACC-BIOL-009": {
+   "precio": 3300
+  },
+  "ACC-BUEN-015": {
+   "categoria": "salud-higiene",
+   "subcategoria": "Pañales, sabanillas y toallitas",
+   "tallas": {
+    "L": {
+     "precio": 5900
+    }
+   },
+   "imagen": "assets/productos/ACC-BUEN-015.webp",
+   "imagenTipo": "exacta"
+  },
+  "ACC-CANI-001": {
+   "precio": 5200
+  },
+  "ACC-MOND-064": {
+   "precio": 4200
+  },
+  "ACC-MOND-149": {
+   "categoria": "salud-higiene",
+   "subcategoria": "Pañales, sabanillas y toallitas",
+   "imagen": "assets/productos/ACC-MOND-149.webp",
+   "imagenTipo": "exacta"
+  },
+  "ACC-PETB-003": {
+   "precio": 3400
+  },
+  "ACC-PETB-004": {
+   "precio": 3400
+  },
+  "ACC-PETB-005": {
+   "precio": 3400
+  },
+  "ACC-PETB-009": {
+   "precio": 3500
+  },
+  "ACC-THXP-003": {
+   "tallas": {
+    "XL": {
+     "precio": 5400
+    }
+   }
+  },
+  "ACC-TOPK-005": {
+   "precio": 1600
+  },
+  "ACC-TOPK-007": {
+   "precio": 11900
+  },
+  "ACC-TOPK-016": {
+   "nombre": "Sabanillas Entrenamiento Perros 30und 60x60"
+  },
+  "GAT-AGIL-003": {
+   "precio": 10300
+  },
+  "GAT-AGIL-005": {
+   "categoria": "perros",
+   "precio": 2900
+  },
+  "GAT-AMIT-002": {
+   "nombre": "Alimento Amity Kitten Salmón 2 Kg"
+  },
+  "GAT-AMIT-005": {
+   "disponibilidad": "con-stock"
+  },
+  "GAT-APPE-001": {
+   "nombre": "Alimento Appetit Gato Carne y Avena, 10 Kg"
+  },
+  "GAT-APPL-001": {
+   "precio": 1900
+  },
+  "GAT-APPL-002": {
+   "precio": 1900
+  },
+  "GAT-BEST-003": {
+   "precio": 1950
+  },
+  "GAT-BEST-004": {
+   "precio": 1950,
+   "imagen": "assets/productos/GAT-BEST-004.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-BEST-005": {
+   "precio": 1950,
+   "imagen": "assets/productos/GAT-BEST-005.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-BIOF-006": {
+   "precio": 86600
+  },
+  "GAT-BIOF-007": {
+   "precio": 86600
+  },
+  "GAT-BIOL-003": {
+   "disponibilidad": "consultar"
+  },
+  "GAT-BRAV-003": {
+   "precio": 21200
+  },
+  "GAT-BRAV-014": {
+   "precio": 61900
+  },
+  "GAT-BRAV-015": {
+   "precio": 24100
+  },
+  "GAT-CATC-002": {
+   "nombre": "Sobre Cat Chow Esterilizados Sabor Carne 85 g"
+  },
+  "GAT-CATC-013": {
+   "nombre": "Alimento Cat Chow Gatito 19,5 Kg",
+   "precio": 66000
+  },
+  "GAT-CHAM-004": {
+   "imagen": "assets/productos/GAT-CHAM-004.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-CHAM-010": {
+   "imagen": "assets/productos/GAT-CHAM-010.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-CHAM-013": {
+   "imagen": "assets/productos/GAT-CHAM-013.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-CHUR-003": {
+   "precio": 1300
+  },
+  "GAT-CHUR-004": {
+   "precio": 1300
+  },
+  "GAT-CHUR-013": {
+   "precio": 1300
+  },
+  "GAT-CHUR-014": {
+   "precio": 1300
+  },
+  "GAT-CHUR-016": {
+   "precio": 1300,
+   "imagen": "assets/productos/GAT-CHUR-016.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-CHUR-019": {
+   "disponibilidad": "consultar",
+   "imagen": "assets/productos/GAT-CHUR-019.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-CHUR-020": {
+   "categoria": "perros",
+   "precio": 33500
+  },
+  "GAT-CHUR-021": {
+   "precio": 32500
+  },
+  "GAT-CHUR-023": {
+   "imagen": "assets/productos/GAT-CHUR-023.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-CHUR-027": {
+   "nombre": "Caja Snack Churu 60 Tubitos, Sabor Salmon",
+   "precio": 33500,
+   "imagen": "assets/productos/GAT-CHUR-027.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-CHUR-032": {
+   "precio": 1300
+  },
+  "GAT-CHUR-033": {
+   "precio": 1300
+  },
+  "GAT-CHUR-036": {
+   "precio": 2800
+  },
+  "GAT-CHUR-037": {
+   "precio": 2800
+  },
+  "GAT-CHUR-042": {
+   "precio": 1300
+  },
+  "GAT-CHUR-043": {
+   "precio": 1300
+  },
+  "GAT-CHUR-044": {
+   "precio": 1300
+  },
+  "GAT-CREM-001": {
+   "precio": 2200
+  },
+  "GAT-CREM-002": {
+   "precio": 2200
+  },
+  "GAT-CREM-003": {
+   "precio": 2200
+  },
+  "GAT-CREM-004": {
+   "precio": 2200
+  },
+  "GAT-FANC-002": {
+   "imagen": "assets/productos/GAT-FANC-002.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-FANC-005": {
+   "disponibilidad": "con-stock"
+  },
+  "GAT-FANC-006": {
+   "disponibilidad": "con-stock"
+  },
+  "GAT-FELN-001": {
+   "precio": 49000
+  },
+  "GAT-FITD-001": {
+   "imagen": "assets/productos/GAT-FITD-001.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-FITF-001": {
+   "precio": 2100
+  },
+  "GAT-FITF-002": {
+   "precio": 2100
+  },
+  "GAT-FITF-003": {
+   "precio": 31000
+  },
+  "GAT-GATI-001": {
+   "nombre": "Alimento Gati Gatitos 15 Kg",
+   "precio": 35900
+  },
+  "GAT-GATI-002": {
+   "precio": 35900
+  },
+  "GAT-GATI-003": {
+   "precio": 35900
+  },
+  "GAT-LEOD-001": {
+   "precio": 4300
+  },
+  "GAT-LEOD-004": {
+   "precio": 4300
+  },
+  "GAT-LEOD-005": {
+   "precio": 4300
+  },
+  "GAT-LEON-003": {
+   "precio": 2700
+  },
+  "GAT-LEON-004": {
+   "precio": 2700
+  },
+  "GAT-LEON-005": {
+   "precio": 2700
+  },
+  "GAT-LEON-006": {
+   "precio": 1400
+  },
+  "GAT-LEON-007": {
+   "precio": 1400
+  },
+  "GAT-LEON-008": {
+   "precio": 1400
+  },
+  "GAT-LEON-016": {
+   "precio": 2700
+  },
+  "GAT-LEON-017": {
+   "precio": 2700
+  },
+  "GAT-LEON-018": {
+   "precio": 2700
+  },
+  "GAT-LEON-019": {
+   "precio": 2700
+  },
+  "GAT-LEON-020": {
+   "precio": 4300
+  },
+  "GAT-MARB-001": {
+   "precio": 4500
+  },
+  "GAT-MARB-002": {
+   "precio": 4500
+  },
+  "GAT-MARB-003": {
+   "precio": 4500
+  },
+  "GAT-MARB-004": {
+   "precio": 4500
+  },
+  "GAT-MASK-001": {
+   "precio": 19000
+  },
+  "GAT-MASK-002": {
+   "precio": 46900
+  },
+  "GAT-MAST-001": {
+   "precio": 700
+  },
+  "GAT-MAST-002": {
+   "precio": 700
+  },
+  "GAT-MAST-003": {
+   "precio": 700
+  },
+  "GAT-MAST-004": {
+   "precio": 700
+  },
+  "GAT-MAST-005": {
+   "precio": 700
+  },
+  "GAT-MAST-006": {
+   "precio": 56000
+  },
+  "GAT-MAST-007": {
+   "precio": 56000
+  },
+  "GAT-MAST-008": {
+   "precio": 56000
+  },
+  "GAT-MAST-009": {
+   "nombre": "Alimento Master Cat Mix Gourmet 20 Kg",
+   "precio": 56000
+  },
+  "GAT-MAST-010": {
+   "precio": 56000
+  },
+  "GAT-NDPR-001": {
+   "precio": 21900
+  },
+  "GAT-NOMA-001": {
+   "precio": 32500
+  },
+  "GAT-NYD-007": {
+   "precio": 29900
+  },
+  "GAT-NYD-008": {
+   "precio": 21900
+  },
+  "GAT-NYD-009": {
+   "nombre": "Alimento N&D Calabaza Gato Adulto Sabor Pato 1,5 Kg",
+   "precio": 21900
+  },
+  "GAT-NYD-011": {
+   "precio": 21900
+  },
+  "GAT-PROP-005": {
+   "precio": 51900
+  },
+  "GAT-ROYA-001": {
+   "precio": 20500
+  },
+  "GAT-ROYA-002": {
+   "precio": 18900
+  },
+  "GAT-ROYA-003": {
+   "precio": 17900
+  },
+  "GAT-ROYA-004": {
+   "precio": 27500
+  },
+  "GAT-ROYA-007": {
+   "precio": 17900
+  },
+  "GAT-ROYA-014": {
+   "precio": 4500
+  },
+  "GAT-ROYA-015": {
+   "precio": 69900
+  },
+  "GAT-ROYA-016": {
+   "nombre": "Lata Royal Canin Gato Urinary S/O 150gr"
+  },
+  "GAT-ROYA-017": {
+   "precio": 3500
+  },
+  "GAT-VETL-001": {
+   "precio": 2400
+  },
+  "GAT-VETL-002": {
+   "precio": 2400
+  },
+  "GAT-VETL-003": {
+   "precio": 2600
+  },
+  "GAT-VETL-004": {
+   "precio": 2400
+  },
+  "GAT-VETL-006": {
+   "precio": 28900
+  },
+  "GAT-VETL-007": {
+   "precio": 28900
+  },
+  "GAT-VETL-008": {
+   "precio": 33900
+  },
+  "GAT-VETL-009": {
+   "precio": 29500
+  },
+  "GAT-WANP-001": {
+   "nombre": "Compota Wanpy, Sabor Atún 90gr"
+  },
+  "GAT-WANP-002": {
+   "nombre": "Compota Wanpy, Sabor Duck 90gr"
+  },
+  "GAT-WANP-003": {
+   "nombre": "Compota Wanpy Gatito, Sabor Pollo 90gr"
+  },
+  "GAT-WHIS-007": {
+   "precio": 2100
+  },
+  "GAT-WHIS-008": {
+   "precio": 2100
+  },
+  "GAT-WHIS-014": {
+   "disponibilidad": "con-stock"
+  },
+  "GRA-APPE-001": {
+   "nombre": "Appetit Gato Adulto Mix Proteínas a granel",
+   "descripcion": "Alimento para gatos adultos."
+  },
+  "GRA-CATC-003": {
+   "nombre": "Cat Chow Gato Adulto Sabor Carne a granel"
+  },
+  "GRA-DOGC-001": {
+   "nombre": "Dog Chow Adulto Raza Mediana y Grande Sabor Carne a granel"
+  },
+  "GRA-FITF-001": {
+   "precio": 3400
+  },
+  "GRA-GATT-001": {
+   "nombre": "Gati Gato Adulto Sabor Pescado y Salmón a granel",
+   "marca": "Purina Gati"
+  },
+  "GRA-GATT-002": {
+   "nombre": "Gati Gato Adulto Sabor Carne y Pollo a granel",
+   "marca": "Purina Gati"
+  },
+  "GRA-MAST-005": {
+   "nombre": "Master Dog Cachorro Carne y Leche a granel"
+  },
+  "GRA-NOMA-001": {
+   "precio": 3500
+  },
+  "GRA-NOMA-004": {
+   "precio": 2700
+  },
+  "GRA-NOMA-005": {
+   "precio": 3000
+  },
+  "GRA-PEDI-001": {
+   "precio": 2900
+  },
+  "OTR-BETA-004": {
+   "nombre": "Snack para Roedores de Frutas 2Und. 60g",
+   "marca": "Vitapol",
+   "precio": 2500,
+   "imagen": "assets/productos/OTR-BETA-004.webp",
+   "imagenTipo": "exacta"
+  },
+  "OTR-CANA-003": {
+   "imagen": "assets/productos/OTR-CANA-003.webp",
+   "imagenTipo": "exacta"
+  },
+  "OTR-ROYA-001": {
+   "precio": 69900
+  },
+  "PER-ALFA-001": {
+   "precio": 26500
+  },
+  "PER-ALFA-002": {
+   "precio": 11900
+  },
+  "PER-ALFA-004": {
+   "precio": 50000
+  },
+  "PER-ALFA-005": {
+   "precio": 11900
+  },
+  "PER-ALFA-006": {
+   "precio": 30000
+  },
+  "PER-ALPH-004": {
+   "precio": 28000
+  },
+  "PER-ANCE-001": {
+   "precio": 30900
+  },
+  "PER-ANCE-002": {
+   "precio": 31000
+  },
+  "PER-ANCE-003": {
+   "precio": 47000
+  },
+  "PER-ANIM-002": {
+   "precio": 40500
+  },
+  "PER-BELC-001": {
+   "precio": 4200
+  },
+  "PER-BELC-002": {
+   "precio": 5900
+  },
+  "PER-BEST-001": {
+   "precio": 1950
+  },
+  "PER-CACH-002": {
+   "precio": 36000
+  },
+  "PER-CHAM-007": {
+   "precio": 37900
+  },
+  "PER-DENT-001": {
+   "nombre": "Dentastix Perro Adulto Cuidado Diario, Razas Grande 270Gr"
+  },
+  "PER-DENT-002": {
+   "nombre": "Dentastix Perro Adulto Cuidado Diario, Razas Medianas 180Gr"
+  },
+  "PER-DENT-003": {
+   "nombre": "Dentastix Perro Adulto Cuidado Diario, Razas Pequeñas 110Gr"
+  },
+  "PER-FITF-006": {
+   "precio": 25500
+  },
+  "PER-FITF-008": {
+   "precio": 46500
+  },
+  "PER-FITF-009": {
+   "precio": 26500
+  },
+  "PER-FITF-014": {
+   "precio": 30500
+  },
+  "PER-FITF-016": {
+   "precio": 52000
+  },
+  "PER-FITF-017": {
+   "precio": 27500
+  },
+  "PER-FITF-025": {
+   "precio": 870
+  },
+  "PER-FITF-031": {
+   "nombre": "Snack Fit Formula Costillitas Cordero 100 Gr",
+   "imagen": "assets/productos/PER-FITF-031.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-FORA-001": {
+   "precio": 34000
+  },
+  "PER-GPT-004": {
+   "nombre": "Snack Tasty Farm Recorte de Orejas 80 Gr",
+   "marca": "Tasty Farm",
+   "imagen": "assets/productos/PER-GPT-004.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-MARB-014": {
+   "nombre": "Healthy Life Snack Cuidado Articular"
+  },
+  "PER-MARB-015": {
+   "nombre": "Healthy Life Snack Cuidado Dental 200 Gr"
+  },
+  "PER-MARB-016": {
+   "nombre": "Healthy Life Snack Piel y Pelaje"
+  },
+  "PER-MARB-019": {
+   "precio": 3000
+  },
+  "PER-MARB-020": {
+   "disponibilidad": "consultar"
+  },
+  "PER-MAST-001": {
+   "precio": 3100
+  },
+  "PER-MAST-002": {
+   "precio": 1450
+  },
+  "PER-MAST-003": {
+   "precio": 3600
+  },
+  "PER-MAST-004": {
+   "precio": 700
+  },
+  "PER-MAST-008": {
+   "precio": 36900
+  },
+  "PER-MAST-011": {
+   "precio": 36900
+  },
+  "PER-MAST-012": {
+   "precio": 36900
+  },
+  "PER-MUNC-001": {
+   "precio": 2600
+  },
+  "PER-NATU-003": {
+   "nombre": "Snack Naturalistic, Sabor Cordero 100gr",
+   "precio": 2400
+  },
+  "PER-NATU-005": {
+   "nombre": "Snack Naturalistic Jerky Pato 5 Sticks 75gr"
+  },
+  "PER-NATU-006": {
+   "nombre": "Snack Naturalistic Jerky Carne 5 Sticks 75gr"
+  },
+  "PER-NATU-007": {
+   "nombre": "Snack Naturalistic Jerky Pollo 5 Sticks 75gr"
+  },
+  "PER-NATU-008": {
+   "precio": 2600
+  },
+  "PER-NATU-009": {
+   "nombre": "Snack Naturalistic Clasic Perro, Sabor Pato 100gr",
+   "precio": 2400
+  },
+  "PER-NOMA-001": {
+   "precio": 27500
+  },
+  "PER-NOMA-002": {
+   "precio": 48000
+  },
+  "PER-NOMA-003": {
+   "precio": 29500
+  },
+  "PER-NOMA-004": {
+   "precio": 41500
+  },
+  "PER-NOMA-005": {
+   "precio": 24500
+  },
+  "PER-PATU-001": {
+   "imagen": "assets/productos/PER-PATU-001.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-PEDI-011": {
+   "precio": 49000
+  },
+  "PER-PEDI-012": {
+   "precio": 54000
+  },
+  "PER-ROYA-002": {
+   "precio": 5100
+  },
+  "PER-SUPE-001": {
+   "precio": 31000
+  },
+  "PER-SUPE-002": {
+   "precio": 30000
+  },
+  "PER-TAST-005": {
+   "precio": 2400
+  },
+  "PER-TAST-006": {
+   "imagen": "assets/productos/PER-TAST-006.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-VETL-001": {
+   "precio": 4400
+  },
+  "PER-VITF-001": {
+   "precio": 2900
+  },
+  "PER-WAMP-001": {
+   "precio": 2800
+  },
+  "PER-WAMP-002": {
+   "precio": 2800
+  },
+  "PER-WAMP-003": {
+   "precio": 2800
+  },
+  "PER-WAMP-004": {
+   "precio": 2800
+  },
+  "PER-WAMP-006": {
+   "precio": 5100
+  },
+  "PER-WANP-001": {
+   "precio": 5100,
+   "imagen": "assets/productos/PER-WANP-001.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-WANP-005": {
+   "precio": 5100
+  },
+  "PER-WANP-006": {
+   "precio": 5100
+  },
+  "SAL-BIOL-001": {
+   "precio": 4900
+  },
+  "SAL-BIOL-005": {
+   "precio": 3700
+  },
+  "SAL-BIOL-010": {
+   "nombre": "Hierba Gatera Bioline Tubito 15 ml"
+  },
+  "SAL-BIOL-011": {
+   "precio": 2300
+  },
+  "SAL-BIOL-012": {
+   "precio": 2400
+  },
+  "SAL-DRAG-001": {
+   "precio": 10900
+  },
+  "SAL-DRAG-002": {
+   "precio": 10900
+  },
+  "SAL-DRAG-003": {
+   "precio": 8400
+  },
+  "SAL-DRAG-005": {
+   "precio": 6900
+  },
+  "SAL-DRAG-010": {
+   "precio": 9200
+  },
+  "SAL-DRAG-011": {
+   "nombre": "Leche para Cachorros Dragpharma, 125 Gr"
+  },
+  "SAL-DRAG-018": {
+   "precio": 2900
+  },
+  "SAL-HEAL-001": {
+   "precio": 4300
+  },
+  "SAL-HEAL-002": {
+   "precio": 4300
+  },
+  "SAL-HEAL-003": {
+   "precio": 4300
+  },
+  "SAL-HEAL-004": {
+   "precio": 4300
+  },
+  "SAL-MAMI-001": {
+   "nombre": "Sustituto Lácteo para Cachorro 250g",
+   "precio": 11900
+  },
+  "SAL-MARB-002": {
+   "imagen": "assets/productos/SAL-MARB-002.webp",
+   "imagenTipo": "exacta"
+  },
+  "SAL-MEBE-001": {
+   "precio": 1300
+  },
+  "SAL-MEBE-002": {
+   "precio": 1300
+  },
+  "SAL-SUPE-001": {
+   "precio": 6900
+  },
+  "SAL-TOPK-002": {
+   "precio": 850
+  }
+ },
+ "agregados": [
+  {
+   "codigo": null,
+   "nombre": "Dog Chow Cachorro Raza Grande a granel",
+   "marca": "Dog Chow",
+   "categoria": "granel",
+   "subcategoria": "Perro",
+   "disponibilidad": "consultar",
+   "granel": true,
+   "precio": 3400,
+   "skuRevision": "NUEVO-PROP-DOGC-CACH"
+  },
+  {
+   "codigo": null,
+   "nombre": "Gati Gatitos Carne y Leche a granel",
+   "marca": "Purina Gati",
+   "categoria": "granel",
+   "subcategoria": "Gato",
+   "disponibilidad": "consultar",
+   "granel": true,
+   "precio": 2950,
+   "skuRevision": "NUEVO-PROP-GATI-GATITOS"
+  },
+  {
+   "codigo": null,
+   "nombre": "Superpet Gato Adulto a granel",
+   "marca": "Super Pet",
+   "categoria": "granel",
+   "subcategoria": "Gato",
+   "descripcion": "Alimento para gatos adultos.",
+   "disponibilidad": "consultar",
+   "granel": true,
+   "precio": 2300,
+   "skuRevision": "NUEVO-PROP-SUPE-GATO"
+  }
+ ]
 }

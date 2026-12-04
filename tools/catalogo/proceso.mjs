@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { escribirCatalogo, escribirStock } from './escritura.mjs'
 import { ajustesVacios, publicarCatalogo } from './publicar.mjs'
-import { generarSku } from './reglas.mjs'
+import { generarSku, slug } from './reglas.mjs'
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const RUTA_BASE = join(RAIZ, '.tmp', 'catalogo-base.json')
@@ -39,10 +39,12 @@ export function leerAjustes(ruta = RUTA_AJUSTES) {
 export function asignarSkusAgregados(base, ajustes) {
   const guardados = existsSync(ARCHIVO_SKUS) ? JSON.parse(readFileSync(ARCHIVO_SKUS, 'utf8')) : {}
   const usados = new Set([...base.productos.flatMap(p => (p.tallas ? p.tallas.map(t => t.sku) : [p.sku])), ...Object.values(guardados)])
+  // Abreviatura de cada marca según los SKU que ya tiene (Dog Chow → DOGC, Purina Gati → GATI…)
   const abreviaturas = new Map()
-  for (const s of usados) {
-    const partes = s.split('-')
-    if (partes.length === 3) abreviaturas.set(partes[1].toLowerCase(), partes[1])
+  for (const p of base.productos) {
+    const partes = (p.sku || '').split('-')
+    if (partes.length !== 3) continue
+    for (const nombre of [p.fabricante, p.marca]) if (nombre && !abreviaturas.has(slug(nombre))) abreviaturas.set(slug(nombre), partes[1])
   }
   let cambio = false
   const agregados = (ajustes.agregados || []).map(a => {
@@ -59,7 +61,7 @@ export function asignarSkusAgregados(base, ajustes) {
 export function publicarYEscribir(base, { ajustes = leerAjustes() } = {}) {
   const conSkus = asignarSkusAgregados(base, ajustes)
   const resultado = publicarCatalogo(base, conSkus, { existeImagen: ruta => existsSync(join(RAIZ, ruta)) })
-  escribirCatalogo(resultado.publicados, { fuente: base.fuente })
+  escribirCatalogo(resultado.publicados, { fuente: base.fuente, categoriasOcultas: conSkus.categoriasOcultas || [] })
   escribirStock(resultado.disponibilidad)
   return resultado
 }

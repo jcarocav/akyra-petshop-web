@@ -18,9 +18,8 @@ window.AKYRA_CONFIG = Object.freeze({
 
   // Sucursales para retiro (el orden es el del formulario).
   sucursales: Object.freeze([
-    Object.freeze({ id: 'casa-matriz', nombre: 'Casa Matriz', direccion: 'Av. José Martínez de Aldunate 1431' }),
-    Object.freeze({ id: 'hornillas', nombre: 'Hornillas', direccion: 'Hornillas 080' }),
-    Object.freeze({ id: 'las-lengas', nombre: 'Las Lengas', direccion: 'Av. Circunvalación Ramón Cañas 340' })
+    Object.freeze({ id: 'casa-matriz', nombre: 'Casa Matriz', direccion: 'Av. José Martínez de Aldunate 1431, Local A' }),
+    Object.freeze({ id: 'hornillas', nombre: 'Hornillas', direccion: 'Hornillas 080, Local A' })
   ]),
 
   metodosPago: Object.freeze(['Transferencia', 'Tarjeta débito/crédito', 'Efectivo']),

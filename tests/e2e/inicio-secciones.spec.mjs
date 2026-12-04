@@ -72,12 +72,13 @@ test.describe('sucursales', () => {
     const altoAntes = await page.locator('.mapa').first().evaluate(e => e.getBoundingClientRect().height)
     expect(altoAntes).toBeGreaterThanOrEqual(200) // reservado
     await page.locator('#sucursales').scrollIntoViewIfNeeded()
-    await expect(page.locator('.mapa__iframe')).toHaveCount(3)
+    await expect(page.locator('.mapa__iframe')).toHaveCount(2) // Casa Matriz y Hornillas (Las Lengas cerró)
     await expect(page.locator('.mapa__iframe').nth(1)).toHaveAttribute('title', 'Mapa de la sucursal Hornillas, Hornillas 080')
     await expect(page.locator('.mapa__iframe').first()).toHaveAttribute('loading', 'lazy')
     expect(await page.locator('.mapa').first().evaluate(e => e.getBoundingClientRect().height)).toBe(altoAntes)
     await expect(page.getByRole('button', { name: /Ver mapa/ })).toHaveCount(0)
-    await expect(page.getByRole('link', { name: /Cómo llegar/ })).toHaveCount(3)
+    await expect(page.getByRole('link', { name: /Cómo llegar/ })).toHaveCount(2)
+    await expect(page.locator('#sucursales')).not.toContainText('Lengas')
   })
 
   test('las fachadas cambian cada 3 s y la tarjeta se resalta; pausa con botón y con mouse', async ({ page }) => {
@@ -86,7 +87,8 @@ test.describe('sucursales', () => {
     await page.locator('#sucursales').scrollIntoViewIfNeeded()
     const resaltada = () => page.locator('.sucursal--resaltada').getAttribute('data-sucursal')
     const fotos = page.locator('.fachada')
-    for (let i = 0; i < 3; i++) await expect(fotos.nth(i)).toHaveAttribute('alt', /\S{8}/)
+    await expect(fotos).toHaveCount(2)
+    for (let i = 0; i < 2; i++) await expect(fotos.nth(i)).toHaveAttribute('alt', /\S{8}/)
     await expect.poll(resaltada).toBe('casa-matriz')
     await expect(page.locator('.fachada--activa')).toHaveAttribute('data-sucursal', 'casa-matriz')
     await expect.poll(resaltada, { timeout: 8000 }).toBe('hornillas') // cambia a los 3 s

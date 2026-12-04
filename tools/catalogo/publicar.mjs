@@ -64,7 +64,9 @@ export function categoriaValida(valor) {
 }
 
 export function ajustesVacios() {
-  return { version: 1, excluidos: {}, modificados: {}, agregados: [] }
+  // categoriasOcultas: categorías completas que no se publican (sus productos siguen en el catálogo base).
+  // excepcionesCodigoInventado: SKU con código 9999990… que sí se publican (revisados por la dueña).
+  return { version: 1, excluidos: {}, modificados: {}, agregados: [], categoriasOcultas: [], excepcionesCodigoInventado: [] }
 }
 
 const copia = x => JSON.parse(JSON.stringify(x))
@@ -99,11 +101,13 @@ export function productoAgregado(a) {
 // ajustes: tools/catalogo/ajustes-catalogo.json
 // existeImagen(ruta): para no publicar una foto de los ajustes que todavía no está en assets/ (por defecto: sí existe)
 // Devuelve { todos, publicados, disponibilidad, resumen }:
-//   todos       → cada producto con `publicado` (true/false) y `motivo` ('eliminado' | 'codigo-inventado' | 'accesorio-sin-foto-oficial' | 'falta-foto' | null)
+//   todos       → cada producto con `publicado` (true/false) y `motivo` ('eliminado' | 'categoria-oculta' | 'codigo-inventado' | 'accesorio-sin-foto-oficial' | 'falta-foto' | null)
 //   publicados  → listos para productos.json (solo campos públicos)
 //   disponibilidad → { SKU: 'con-stock' | 'consultar' } de los publicados (para stock.json)
 export function publicarCatalogo(base, ajustes = ajustesVacios(), { existeImagen = () => true } = {}) {
   const aj = { ...ajustesVacios(), ...ajustes }
+  const categoriasOcultas = new Set(aj.categoriasOcultas || [])
+  const excepcionesCodigo = new Set(aj.excepcionesCodigoInventado || [])
   const unidades = base.unidades || {}
   const todos = []
   const disp = {}
@@ -149,7 +153,7 @@ export function publicarCatalogo(base, ajustes = ajustesVacios(), { existeImagen
     const marca = marcaConFotoObligatoria(p)
     p.marcaFotoObligatoria = marca
     const accesorio = accesorioOculto(p)
-    if (excluido) { p.publicado = false; p.motivo = 'eliminado' } else if (codigoInventado(p)) { p.publicado = false; p.motivo = 'codigo-inventado' } else if (accesorio) { p.publicado = false; p.motivo = 'accesorio-sin-foto-oficial' } else if (marca && !p.imagen) { p.publicado = false; p.motivo = 'falta-foto' } else { p.publicado = true; p.motivo = null }
+    if (excluido) { p.publicado = false; p.motivo = 'eliminado' } else if (categoriasOcultas.has(p.categoria)) { p.publicado = false; p.motivo = 'categoria-oculta' } else if (codigoInventado(p) && !excepcionesCodigo.has(p.sku)) { p.publicado = false; p.motivo = 'codigo-inventado' } else if (accesorio) { p.publicado = false; p.motivo = 'accesorio-sin-foto-oficial' } else if (marca && !p.imagen) { p.publicado = false; p.motivo = 'falta-foto' } else { p.publicado = true; p.motivo = null }
     p.disponibilidad = p.tallas ? (p.tallas.some(t => disp[t.sku] === 'con-stock') ? 'con-stock' : 'consultar') : disp[p.sku]
     if (p.tallas) for (const t of p.tallas) t.disponibilidad = disp[t.sku]
   }
@@ -169,6 +173,7 @@ export function publicarCatalogo(base, ajustes = ajustesVacios(), { existeImagen
     ocultosFaltaFoto: todos.filter(p => p.motivo === 'falta-foto').length,
     ocultosAccesorios: todos.filter(p => p.motivo === 'accesorio-sin-foto-oficial').length,
     ocultosCodigoInventado: todos.filter(p => p.motivo === 'codigo-inventado').length,
+    ocultosCategoria: todos.filter(p => p.motivo === 'categoria-oculta').length,
     ocultosFaltaFotoPorMarca: Object.fromEntries(MARCAS_CON_FOTO_OBLIGATORIA.map(m => [m.nombre, todos.filter(p => p.motivo === 'falta-foto' && p.marcaFotoObligatoria === m.nombre).length])),
     sinFoto: sinFoto.length,
     sinFotoPublicados: sinFoto.filter(p => p.publicado).length,

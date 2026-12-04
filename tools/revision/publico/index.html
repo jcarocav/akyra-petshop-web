@@ -21,7 +21,7 @@
       <label class="boton boton--secundario rev-archivo">Buscar por código de barras
         <input type="file" id="entrada-codigo" accept="image/*" capture="environment" class="visualmente-oculto">
       </label>
-      <button type="button" class="boton boton--secundario" id="boton-nuevo">Agregar producto nuevo</button>
+      <button type="button" class="boton boton--primario" id="boton-nuevo">+ Agregar producto nuevo (llegó a la tienda)</button>
       <button type="button" class="boton boton--primario" id="boton-exportar">Exportar</button>
     </div>
     <ul id="contadores" class="contadores" aria-label="Resumen de la revisión"></ul>
@@ -34,6 +34,7 @@
 
   <main id="contenido" tabindex="-1">
     <p id="cargando" class="cargando">Cargando el catálogo…</p>
+    <div id="ronda" class="rev-ronda" hidden><p class="rev-ronda__titulo" id="ronda-titulo"></p><p id="ronda-texto"></p></div>
 
     <section id="vista-catalogo" aria-labelledby="titulo-catalogo" hidden>
       <h2 id="titulo-catalogo" class="visualmente-oculto">Catálogo completo</h2>

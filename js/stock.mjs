@@ -1,7 +1,7 @@
 // ============================================================
 // Disponibilidad (la usan el sitio, el generador y las pruebas).
 // stock.json ya NO publica unidades: solo { disponibilidad: { SKU: 'con-stock' | 'consultar' } }.
-//   - 'con-stock'  → se vende normal, sin ningún aviso ni número de unidades.
+//   - 'con-stock'  → aviso verde suave "Disponible" (nunca un número de unidades).
 //   - 'consultar'  → aviso amarillo "Consultar disponibilidad" (stock 0 o sin cantidad registrada).
 // El stock ya no decide si un producto se ve: eso lo decide el generador
 // (tools/catalogo/publicar.mjs) y productos.json solo trae los publicados.
@@ -31,10 +31,10 @@ export function normalizarDisponibilidad(valor) {
   return valor === CON_STOCK ? CON_STOCK : CONSULTAR
 }
 
-// Estado para mostrar: { clave, texto }. Con stock no se muestra nada (texto vacío).
+// Estado para mostrar: { clave, texto }: "Disponible" (verde suave) o "Consultar disponibilidad" (amarillo suave).
 export function estadoDisponibilidad(disponibilidad) {
   return normalizarDisponibilidad(disponibilidad) === CON_STOCK
-    ? { clave: CON_STOCK, texto: '' }
+    ? { clave: 'disponible', texto: 'Disponible' }
     : { clave: CONSULTAR, texto: TEXTO_CONSULTAR }
 }
 

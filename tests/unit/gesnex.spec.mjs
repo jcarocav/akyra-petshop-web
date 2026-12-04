@@ -101,7 +101,7 @@ test.describe('disponibilidad (sin unidades)', () => {
     expect(disponibilidadDesdeUnidades(3)).toBe('con-stock')
     expect(disponibilidadDesdeUnidades(0.05, true)).toBe('consultar')
     expect(estadoDisponibilidad('consultar').texto).toBe('Consultar disponibilidad')
-    expect(estadoDisponibilidad('con-stock').texto).toBe('')
+    expect(estadoDisponibilidad('con-stock').texto).toBe('Disponible')
     const p = cruzarDisponibilidad([simple], { disponibilidad: { [simple.sku]: 'consultar' } })[0]
     expect(p.disponibilidad).toBe('consultar')
     expect(p).not.toHaveProperty('visible')

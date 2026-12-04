@@ -93,7 +93,7 @@ async function cargarCatalogo() {
 }
 
 function leerAjustesRepo() {
-  const ruta = join(RAIZ, 'tools', 'catalogo', 'ajustes-catalogo.json')
+  const ruta = process.env.AKYRA_AJUSTES ? resolve(process.env.AKYRA_AJUSTES) : join(RAIZ, 'tools', 'catalogo', 'ajustes-catalogo.json')
   return existsSync(ruta) ? JSON.parse(readFileSync(ruta, 'utf8')) : null
 }
 
@@ -237,7 +237,10 @@ export async function iniciar() {
 
       // ---- API ----
       if (req.method === 'GET' && ruta === '/api/catalogo') {
-        return enviarJson(res, 200, { base, ajustesRepo, codigosBaseRosa, categorias: CATEGORIAS.map(c => ({ id: c.id, nombre: c.nombre })), fuente: base.fuente })
+        // ronda.json (opcional): { "titulo": "...", "foco": "arena", "texto": "..." } → la pantalla abre en esa categoría
+        const rutaRonda = join(DATOS, 'ronda.json')
+        const ronda = existsSync(rutaRonda) ? JSON.parse(readFileSync(rutaRonda, 'utf8')) : null
+        return enviarJson(res, 200, { base, ajustesRepo, codigosBaseRosa, ronda, categorias: CATEGORIAS.map(c => ({ id: c.id, nombre: c.nombre })), fuente: base.fuente })
       }
       if (req.method === 'GET' && ruta === '/api/estado') {
         return enviarJson(res, 200, { ...revision.datos, pila: Object.fromEntries(Object.entries(revision.datos.pila).map(([k, v]) => [k, v.length])), dispositivo, rembg: await Promise.race([rembg, new Promise(r => setTimeout(() => r(null), 50))]) })
