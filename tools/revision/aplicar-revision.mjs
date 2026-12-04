@@ -79,12 +79,15 @@ writeFileSync(RUTA_AJUSTES, JSON.stringify(salida, null, 1) + '\n')
 // ---- 3. Archivar la ronda ----
 const fecha = new Date().toISOString().slice(0, 10)
 if (!process.argv.includes('--sin-archivar')) {
-  const ronda = join(DATOS, 'rondas', fecha)
+  // si ya se cerró otra ronda el mismo día, la carpeta lleva sufijo (-2, -3…): nunca se pisa una ronda archivada
+  let nombreRonda = fecha
+  for (let n = 2; existsSync(join(DATOS, 'rondas', nombreRonda)); n++) nombreRonda = `${fecha}-${n}`
+  const ronda = join(DATOS, 'rondas', nombreRonda)
   mkdirSync(ronda, { recursive: true })
   for (const f of ['revision.json', 'historial.log', 'cambios-catalogo.xlsx', 'ajustes-catalogo.propuesto.json']) if (existsSync(join(DATOS, f))) copyFileSync(join(DATOS, f), join(ronda, f))
   writeFileSync(join(ronda, 'notas.json'), JSON.stringify(notas, null, 1))
   renameSync(join(DATOS, 'historial.log'), join(ronda, 'historial-completo.log'))
-  writeFileSync(join(DATOS, 'revision.json'), JSON.stringify({ version: 0, creado: new Date().toISOString(), actualizado: new Date().toISOString(), cambios: {}, pila: {}, resumen: null, rondaAnterior: `rondas/${fecha}` }, null, 1))
+  writeFileSync(join(DATOS, 'revision.json'), JSON.stringify({ version: 0, creado: new Date().toISOString(), actualizado: new Date().toISOString(), cambios: {}, pila: {}, resumen: null, rondaAnterior: `rondas/${nombreRonda}` }, null, 1))
 }
 console.log(`Ajustes escritos: ${Object.keys(salida.excluidos).length} ocultos, ${Object.keys(salida.modificados).length} modificados, ${salida.agregados.length} agregados, categorías ocultas: ${salida.categoriasOcultas.join(', ') || 'ninguna'}`)
 console.log(`Fotos: ${fotos.filter(f => f.origen === 'oficial').length} oficiales, ${fotos.filter(f => f.origen === 'celular').length} del celular`)
