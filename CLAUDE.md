@@ -180,6 +180,10 @@ Cómo funcionaba (referencia):
   `index.html` una `hero__diapositiva` con `data-portada="<id>"` y `hidden`.
 - **Ver un tema sin esperar la fecha**: `?tema=halloween` (o el id que sea) en cualquier página; `?tema=ninguno`
   muestra el sitio sin tema.
+- **Nieve** (`nieve: true` en el tema; hoy solo Navidad): capa fija `.tema-nieve` con dos mosaicos de copos
+  (`assets/temas/nieve-*.svg`, se redibujan con `node tools/temas/construir-nieve.mjs`) que caen detrás del contenido
+  (z-index -1); con nieve las secciones `.seccion--suave` pasan a turquesa translúcido para que se vea. Oculta con
+  "reducir movimiento" y al imprimir.
 - Reglas: solo decoración (SVG locales con `aria-hidden`, sin clics: `pointer-events: none`), no cambia los colores
   de la marca, no tapa contenido ni el carrito, animación suave apagada con "reducir movimiento".
 
