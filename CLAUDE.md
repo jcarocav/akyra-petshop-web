@@ -131,6 +131,10 @@ cada ronda de revisión. Después de `npm run catalogo` o `node tools/catalogo/a
   fechado (`tools/revision/cargar-lista-duena-2026-12-05.mjs`), sin tocar revision.json.
 - Lista de productos sin imagen para sacar fotos (`node tools/revision/lista-sin-imagen.mjs`): `revision-catalogo/productos-sin-imagen.xlsx` (y la pestaña
   "Fotos por sacar", que ya no incluye eliminados, categorías ocultas ni códigos inventados).
+- Pestaña "Imágenes pendientes": solo lo que **se ve en la web** con la imagen de relleno (`p.publicado && !imagen`),
+  con "Subir foto" y "Buscar en Google" (nombre tal como sale en la web). Es la lista de imágenes que falta conseguir.
+- La herramienta usa el SKU publicado de los productos agregados en rondas anteriores (`tools/catalogo/skus-generados.json`,
+  solo lectura); sin eso no aparecían y los conteos no calzaban con la web.
 - Pruebas: `npx playwright test --project=revision` (catálogo de prueba `tests/fixtures/revision/`) y
   `tests/unit/revision.spec.mjs`. En CI la prueba de rembg se salta (no se instala); el código de barras sí corre.
 

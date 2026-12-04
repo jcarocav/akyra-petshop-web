@@ -80,8 +80,7 @@ function repintar() {
   pintado = setTimeout(() => {
     recalcular()
     pintarContadores()
-    if (estado.pestana === 'catalogo') pintarLista()
-    else pintarFotos()
+    pintarPestana()
     refrescarDialogo()
   }, 30)
 }
@@ -119,6 +118,7 @@ function pintarContadores() {
   $('#contadores').replaceChildren(...Object.entries(n).map(([k, x]) => h('li', { class: 'rev-contador' }, h('strong', { text: String(x) }), ` ${k}`)))
   const faltan = porSacar().length
   $('#pestana-fotos-n').textContent = `(${faltan})`
+  $('#pestana-pendientes-n').textContent = `(${imagenesPendientes().length})`
 }
 
 // ---------- Filtros ----------
@@ -161,6 +161,8 @@ function prepararFiltros() {
   $('#boton-mas').addEventListener('click', () => { estado.mostrados += POR_PAGINA; pintarLista() })
   $('#fotos-buscar').addEventListener('input', pintarFotos)
   $('#fotos-marca').addEventListener('change', pintarFotos)
+  $('#pendientes-buscar').addEventListener('input', pintarPendientes)
+  $('#pendientes-marca').addEventListener('change', pintarPendientes)
 }
 
 function actualizarOpcionesFiltros() {
@@ -168,6 +170,7 @@ function actualizarOpcionesFiltros() {
   const lista = estado.vista.filter(p => !cat || p.categoria === cat)
   llenarSelect($('#filtro-subcategoria'), [...new Set(lista.map(p => p.subcategoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')))
   llenarSelect($('#filtro-marca'), [...new Set(lista.map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')))
+  llenarSelect($('#pendientes-marca'), [...new Set(imagenesPendientes().map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')))
   llenarSelect($('#fotos-marca'), [...new Set(estado.vista.map(p => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')))
 }
 
@@ -452,6 +455,40 @@ function pintarFotos() {
   }))
   const referenciales = estado.vista.filter(p => p.imagenTipo === 'referencial' && !tieneFotoNueva(p) && !valor(p, 'eliminar')).filter(coincide)
   $('#fotos-referenciales').replaceChildren(...gruposPorCategoria(referenciales))
+}
+
+// ---------- Imágenes pendientes ----------
+// Lo que hoy se ve en la web con la imagen de relleno (sin accesorios ni ropa ocultos, sin eliminados)
+function imagenesPendientes() {
+  return estado.vista.filter(p => p.publicado && !tieneFoto(p) && !valor(p, 'eliminar'))
+}
+
+function filaPendiente(p) {
+  const fila = filaFoto(p)
+  const google = `https://www.google.com/search?udm=2&hl=es-419&gl=cl&q=${encodeURIComponent(p.nombre)}`
+  fila.querySelector('.rev-foto-pendiente__acciones').append(
+    h('a', { class: 'boton boton--secundario', href: google, target: '_blank', rel: 'noopener', text: 'Buscar en Google' }))
+  return fila
+}
+
+function pintarPendientes() {
+  const palabras = normalizar($('#pendientes-buscar').value).split(/s+/).filter(Boolean)
+  const marca = $('#pendientes-marca').value
+  const todas = imagenesPendientes()
+  const lista = todas.filter(p => (!marca || p.marca === marca) && (!palabras.length || palabras.every(w => textoBusqueda(p).includes(w))))
+  $('#pendientes-contador').textContent = todas.length ? `Faltan ${todas.length} imágenes de productos que se ven en la web${lista.length !== todas.length ? ` · mostrando ${lista.length}` : ''}` : '¡Listo! Todos los productos que se ven en la web tienen imagen.'
+  const grupos = []
+  for (const c of estado.categorias) {
+    const items = lista.filter(p => p.categoria === c.id)
+    if (items.length) grupos.push(h('h3', { class: 'grupo__titulo', text: `${c.nombre} (${items.length})` }), h('ul', { class: 'lista-fotos' }, ...items.map(filaPendiente)))
+  }
+  $('#pendientes-listas').replaceChildren(...grupos)
+}
+
+function pintarPestana() {
+  if (estado.pestana === 'catalogo') pintarLista()
+  else if (estado.pestana === 'pendientes') pintarPendientes()
+  else pintarFotos()
 }
 
 // ---------- Cambios ----------
@@ -912,15 +949,17 @@ function cambiarPestana(nombre) {
   estado.pestana = nombre
   $('#pestana-catalogo').setAttribute('aria-pressed', String(nombre === 'catalogo'))
   $('#pestana-fotos').setAttribute('aria-pressed', String(nombre === 'fotos'))
+  $('#pestana-pendientes').setAttribute('aria-pressed', String(nombre === 'pendientes'))
   $('#vista-catalogo').hidden = nombre !== 'catalogo'
   $('#vista-fotos').hidden = nombre !== 'fotos'
-  if (nombre === 'catalogo') pintarLista()
-  else pintarFotos()
+  $('#vista-pendientes').hidden = nombre !== 'pendientes'
+  pintarPestana()
 }
 
 function activarPantalla() {
   $('#pestana-catalogo').addEventListener('click', () => cambiarPestana('catalogo'))
   $('#pestana-fotos').addEventListener('click', () => cambiarPestana('fotos'))
+  $('#pestana-pendientes').addEventListener('click', () => cambiarPestana('pendientes'))
   $('#boton-conectar').addEventListener('click', dialogoConectar)
   $('#boton-nuevo').addEventListener('click', () => dialogoNuevo())
   $('#boton-exportar').addEventListener('click', exportar)

@@ -75,6 +75,8 @@ const trabajadorFondo = () => (fondo ||= new Trabajador('fondo'))
 const trabajadorCodigo = () => (codigo ||= new Trabajador('codigo'))
 export function cerrarTrabajadores() { fondo?.cerrar(); codigo?.cerrar() }
 export async function rembgDisponible() { return (await trabajadorFondo().listo).listo === true }
+// Quita el fondo de un PNG (entrada) y deja un PNG transparente (salida). Devuelve { ok }
+export function quitarFondo(entrada, salida) { return trabajadorFondo().pedir({ entrada, salida }) }
 
 // ---------- Imagen ----------
 // WebP bajo 60 KB: se baja la calidad de a poco

@@ -30,6 +30,7 @@
   <nav class="rev-pestanas" aria-label="Secciones">
     <button type="button" class="rev-pestana" id="pestana-catalogo" aria-pressed="true">Catálogo</button>
     <button type="button" class="rev-pestana" id="pestana-fotos" aria-pressed="false">Fotos por sacar <span id="pestana-fotos-n"></span></button>
+    <button type="button" class="rev-pestana" id="pestana-pendientes" aria-pressed="false">Imágenes pendientes <span id="pestana-pendientes-n"></span></button>
   </nav>
 
   <main id="contenido" tabindex="-1">
@@ -106,6 +107,21 @@
         <summary>Con foto referencial (opcional: reemplazarlas por fotos propias)</summary>
         <div id="fotos-referenciales"></div>
       </details>
+    </section>
+
+    <section id="vista-pendientes" aria-labelledby="titulo-pendientes" hidden>
+      <h2 id="titulo-pendientes">Imágenes pendientes</h2>
+      <p>Productos que <strong>ya se ven en la web</strong> pero con la imagen de relleno. Busca la imagen (el botón “Buscar en Google” usa el nombre tal como sale en la web) y súbela con “Subir foto”: el producto sale de esta lista.</p>
+      <p id="pendientes-contador" class="fotos-contador" aria-live="polite"></p>
+      <div class="rev-filtros">
+        <label class="rev-campo rev-campo--ancho">Buscar
+          <input type="search" id="pendientes-buscar" autocomplete="off" placeholder="Nombre, marca o código de barras">
+        </label>
+        <label class="rev-campo">Marca
+          <select id="pendientes-marca"><option value="">Todas</option></select>
+        </label>
+      </div>
+      <div id="pendientes-listas"></div>
     </section>
   </main>
 

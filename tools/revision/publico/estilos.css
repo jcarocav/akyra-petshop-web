@@ -172,7 +172,7 @@ main { padding: 16px var(--margen) 40px; background: var(--blanco); min-height: 
   .lista-fotos { grid-template-columns: 1fr; }
   .rev-acciones .boton { flex: 1 1 100%; min-height: 52px; }
   .rev-filtros .rev-campo { flex: 1 1 100%; }
-  .rev-pestana { flex: 1 1 50%; }
+  .rev-pestana { flex: 1 1 33%; }
   main { padding: 12px var(--margen) 32px; }
 }
 

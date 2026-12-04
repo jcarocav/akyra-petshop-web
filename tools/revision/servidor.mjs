@@ -94,7 +94,14 @@ async function cargarCatalogo() {
 
 function leerAjustesRepo() {
   const ruta = process.env.AKYRA_AJUSTES ? resolve(process.env.AKYRA_AJUSTES) : join(RAIZ, 'tools', 'catalogo', 'ajustes-catalogo.json')
-  return existsSync(ruta) ? JSON.parse(readFileSync(ruta, 'utf8')) : null
+  if (!existsSync(ruta)) return null
+  const ajustes = JSON.parse(readFileSync(ruta, 'utf8'))
+  // Los productos agregados en rondas anteriores ya tienen su SKU en la web (tools/catalogo/skus-generados.json):
+  // se usa ese mismo, así aparecen en la herramienta como en el sitio. Solo se lee: los SKU nuevos los asigna `npm run catalogo`.
+  const rutaSkus = join(RAIZ, 'tools', 'catalogo', 'skus-generados.json')
+  const skus = existsSync(rutaSkus) ? JSON.parse(readFileSync(rutaSkus, 'utf8')) : {}
+  ajustes.agregados = (ajustes.agregados || []).map(a => (a.sku ? a : { ...a, sku: skus[a.codigo || `nuevo:${a.nombre}`] || null }))
+  return ajustes
 }
 
 // ---------- Utilidades HTTP ----------
