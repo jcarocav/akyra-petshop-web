@@ -983,6 +983,23 @@ main:focus { outline: none; }
 .tema-adorno--secundario { width: 76px; right: 6px; bottom: 96px; animation-delay: -2.5s; }
 @keyframes flotar { from { transform: translateY(0); } to { transform: translateY(-5px); } }
 .tema-adorno-pie { position: absolute; z-index: 1; width: 96px; height: auto; right: 16px; top: -58px; pointer-events: none; }
+/* Nieve (Navidad): dos capas de copos que caen lento DETRÁS de todo el contenido (z-index -1): cards, textos, botones
+   y secciones con foto o color fuerte la tapan; se ve en los espacios libres. Las secciones turquesa suave pasan a un
+   turquesa translúcido del mismo tono para que los copos se vean a través. Mosaicos de 320 px (tools/temas/construir-nieve.mjs):
+   cada capa baja exactamente un mosaico por vuelta, así el ciclo no salta. Sin nieve con "reducir movimiento". */
+.tema-nieve { position: fixed; z-index: -1; inset: 0 -24px; overflow: hidden; pointer-events: none; animation: nieve-viento 9s ease-in-out infinite alternate; }
+.tema-nieve::before, .tema-nieve::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -320px; bottom: 0;
+  background-repeat: repeat; background-size: 320px 320px; will-change: transform;
+  animation: nieve-caer 22s linear infinite;
+}
+.tema-nieve::before { background-image: url("assets/temas/nieve-lejos.svg"); animation-duration: 34s; }
+.tema-nieve::after { background-image: url("assets/temas/nieve-cerca.svg"); background-position: 140px 60px; }
+@keyframes nieve-caer { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 320px, 0); } }
+@keyframes nieve-viento { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+.con-nieve .seccion--suave { background: rgba(0, 176, 163, .065); }
+@media (prefers-reduced-motion: reduce) { .tema-nieve { display: none; } }
+@media print { .tema-nieve { display: none; } }
 @media (min-width: 860px) {
   .tema-guirnalda { height: 32px; }
   .tema-adorno--principal { width: 170px; top: 40px; right: auto; left: 45%; }

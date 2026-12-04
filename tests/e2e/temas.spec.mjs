@@ -51,3 +51,23 @@ test('vista previa con ?tema= sin esperar la fecha, también en otras páginas',
   await abrirEn(page, '2026-03-10T12:00:00-03:00', 'contactenos.html?tema=dia-perro')
   await expect(page.locator('.tema-guirnalda')).toHaveCount(1)
 })
+
+test('Navidad: guirnalda, adorno y nieve detrás del contenido (sin nieve con "reducir movimiento")', async ({ page }) => {
+  await abrirEn(page, '2026-12-10T12:00:00-03:00')
+  await expect(page.locator('html')).toHaveAttribute('data-tema', 'navidad')
+  await expect(page.locator('.tema-guirnalda')).toHaveCount(1)
+  await expect(page.locator('.hero .tema-adorno')).toHaveCount(1)
+  const nieve = page.locator('.tema-nieve')
+  await expect(nieve).toHaveCount(1)
+  await expect(nieve).toHaveAttribute('aria-hidden', 'true')
+  await expect(nieve).toHaveCSS('pointer-events', 'none')
+  await expect(nieve).toHaveCSS('z-index', '-1')
+  // No tapa nada: los clics llegan al contenido
+  await page.locator('#boton-carrito').click()
+  await expect(page.locator('#carrito')).toBeVisible()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(nieve).toBeHidden()
+  // Otros temas no traen nieve
+  await abrirEn(page, '2026-10-15T12:00:00-03:00')
+  await expect(page.locator('.tema-nieve')).toHaveCount(0)
+})
