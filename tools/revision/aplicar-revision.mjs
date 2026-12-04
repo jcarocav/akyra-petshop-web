@@ -31,7 +31,11 @@ const valor = (c, k) => c?.[k]?.valor ?? null
 
 // ---- 1. Ajustes ----
 const ajustesRevision = cambiosAAjustes(cambios)
-const ajustes = juntarAjustes(leerAjustes(), ajustesRevision)
+// Si la ronda ya se había aplicado, sus productos nuevos (guardados con skuRevision) se reemplazan, no se duplican
+const previos = leerAjustes()
+const nuevosRevision = new Set(ajustesRevision.agregados.map(a => a.sku))
+previos.agregados = (previos.agregados || []).filter(a => !nuevosRevision.has(a.skuRevision))
+const ajustes = juntarAjustes(previos, ajustesRevision)
 // Notas de la revisión (para Joaquín): se guardan aparte, no van al sitio
 const notas = Object.fromEntries(Object.entries(cambios).filter(([, c]) => valor(c, 'nota')).map(([sku, c]) => [sku, valor(c, 'nota')]))
 
