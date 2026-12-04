@@ -1,10 +1,10 @@
 // ============================================================
-// INICIO — destacados (cards reales del catálogo) y conteo de
-// productos en las tarjetas de categoría.
+// INICIO — destacados (cards reales del catálogo). Las tarjetas de
+// categoría muestran solo imagen, nombre y descripción (sin cantidad).
 // ============================================================
 import { tarjetaProducto } from './componentes.mjs'
 import { CONFIG, productoPorSku, productos, sinPrecio } from './datos.mjs'
-import { $, $$, h } from './utilidades.mjs'
+import { $, h } from './utilidades.mjs'
 
 const CANTIDAD_DESTACADOS = 8
 
@@ -45,14 +45,4 @@ function pintarDestacados() {
   lista.setAttribute('aria-busy', 'false')
 }
 
-function pintarConteos() {
-  const conteo = new Map()
-  for (const p of productos) conteo.set(p.categoria, (conteo.get(p.categoria) || 0) + 1)
-  for (const el of $$('[data-conteo-categoria]')) {
-    const n = conteo.get(el.dataset.conteoCategoria) || 0
-    el.textContent = `${n} ${n === 1 ? 'producto' : 'productos'}`
-  }
-}
-
 pintarDestacados()
-pintarConteos()
