@@ -24,7 +24,8 @@
     "archivo": "marben-pets.webp",
     "ancho": 269,
     "alto": 96,
-    "origen": "marbenpets.cl"
+    "origen": "marbenpets.cl",
+    "carrusel": false
   },
   {
     "marca": "Wanpy",
@@ -168,7 +169,8 @@
     "archivo": "mondo-mascota.webp",
     "ancho": 256,
     "alto": 96,
-    "origen": "Imagen entregada por el dueño de la tienda"
+    "origen": "Imagen entregada por el dueño de la tienda",
+    "carrusel": false
   },
   {
     "marca": "Inaba",
@@ -186,7 +188,8 @@
     "archivo": "leon-pet.webp",
     "ancho": 228,
     "alto": 96,
-    "origen": "Imagen entregada por el dueño de la tienda"
+    "origen": "Imagen entregada por el dueño de la tienda",
+    "carrusel": false
   },
   {
     "marca": "Master Cat",

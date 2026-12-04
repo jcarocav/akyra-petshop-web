@@ -760,20 +760,17 @@ main:focus { outline: none; }
 .cinta--marcas { --duracion: 35s; }
 /* Marcas: logo oficial (colores originales) dentro de una píldora blanca; los logos de letras blancas van sobre píldora oscura */
 .marca { flex: 0 0 auto; display: flex; }
-.marca__enlace {
+.marca__logo {
   display: flex; align-items: center; justify-content: center; min-width: 96px; height: 60px; padding: 0 22px; border-radius: 999px;
   background: var(--blanco); border: 1px solid var(--borde); box-shadow: 0 2px 8px rgba(35, 31, 32, .08);
-  font-family: var(--fuente-titulos); font-weight: 600; color: var(--tinta); white-space: nowrap; text-decoration: none;
-  transition: transform .2s ease-out, box-shadow .2s ease-out;
+  font-family: var(--fuente-titulos); font-weight: 600; color: var(--tinta); white-space: nowrap;
 }
-.marca__enlace img { display: block; height: 36px; width: auto; max-width: 140px; object-fit: contain; }
-.marca__enlace--oscuro { background: var(--tinta); border-color: var(--tinta); }
-.marca__enlace:hover, .marca__enlace:focus-visible { box-shadow: 0 6px 16px rgba(35, 31, 32, .18); transform: translateY(-2px); color: var(--tinta); }
+.marca__logo img { display: block; height: 36px; width: auto; max-width: 140px; object-fit: contain; }
+.marca__logo--oscuro { background: var(--tinta); border-color: var(--tinta); }
 @media (min-width: 720px) {
-  .marca__enlace { height: 72px; padding: 0 28px; }
-  .marca__enlace img { height: 48px; max-width: 170px; }
+  .marca__logo { height: 72px; padding: 0 28px; }
+  .marca__logo img { height: 48px; max-width: 170px; }
 }
-@media (prefers-reduced-motion: reduce) { .marca__enlace { transition: none; } .marca__enlace:hover, .marca__enlace:focus-visible { transform: none; } }
 .marcas { padding-bottom: clamp(56px, 7vw, 88px); }
 .carrusel--resenas { grid-auto-columns: minmax(260px, 82%); }
 .carrusel--resenas:focus-visible { outline-offset: 4px; }

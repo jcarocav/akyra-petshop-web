@@ -47,8 +47,10 @@ function parcial(nombre, pagina) {
     if (pagina.modulo) lineas.push(`<script type="module" src="js/${pagina.modulo}.mjs"></script>`)
     return lineas.join('\n')
   }
-  // El inicio tiene su propia política: permite el feed de Instagram (Elfsight), que es de un tercero
-  const archivo = nombre === 'seguridad' && pagina.id === 'inicio' ? 'seguridad-inicio' : nombre
+  // El inicio tiene su propia política: permite el feed de Instagram (Elfsight), que es de un tercero.
+  // Contacto también: permite mandar la copia del formulario al correo (Web3Forms).
+  const propia = { inicio: 'seguridad-inicio', contacto: 'seguridad-contacto' }
+  const archivo = nombre === 'seguridad' && propia[pagina.id] ? propia[pagina.id] : nombre
   let html = readFileSync(join(RAIZ, 'tools', 'parciales', `${archivo}.html`), 'utf8').trimEnd()
   html = html.replace(/\{\{actual:([a-z0-9-]+)\}\}/g, (_, id) => (id === pagina.id ? ' aria-current="page"' : ''))
   return html

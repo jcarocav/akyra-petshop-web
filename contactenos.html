@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- parcial:seguridad -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'">
 <!-- /parcial:seguridad -->
 <title>Formulario de contacto | Maskotería Akyra</title>
 <meta name="description" content="¿No encuentras lo que necesitas? Escríbenos los detalles y te respondemos por correo. Maskotería Akyra, tienda de mascotas en Punta Arenas.">
@@ -222,8 +222,6 @@
         <p class="antetitulo">Punta Arenas, Magallanes</p>
         <h2 id="contacto-datos-titulo" class="contacto__subtitulo">Nuestras sucursales</h2>
         <p>Casa Matriz: Av. José Martínez de Aldunate 1431, Local A<br>Hornillas: Hornillas 080, Local A</p>
-        <h2 class="contacto__subtitulo">Correo</h2>
-        <p><a href="mailto:maskoteria.akyra@gmail.com">maskoteria.akyra@gmail.com</a></p>
         <h2 class="contacto__subtitulo">WhatsApp</h2>
         <p><a data-whatsapp href="https://wa.me/56986969111" target="_blank" rel="noopener">+56 9 8696 9111<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></p>
       </aside>
@@ -233,8 +231,8 @@
         <p class="contacto__intro">Escríbenos tu consulta y te respondemos apenas veamos tu mensaje. ¿Buscas un producto que no tenemos? Usa <a href="#recomendar">el formulario de recomendación</a>.</p>
 
         <div id="contacto-listo" class="aviso-exito" tabindex="-1" hidden>
-          <p><strong>Abrimos tu aplicación de correo con el mensaje listo.</strong> Para que nos llegue, aprieta “Enviar” en tu correo.</p>
-          <p>¿No se abrió? <a id="contacto-listo-enlace" href="mailto:maskoteria.akyra@gmail.com">Abrir el correo de nuevo</a> o escríbenos a maskoteria.akyra@gmail.com.</p>
+          <p><strong>Abrimos WhatsApp con tu mensaje listo.</strong> Para que nos llegue, aprieta “Enviar” en WhatsApp. También guardamos una copia en el correo de la tienda.</p>
+          <p>¿No se abrió? <a id="contacto-listo-enlace" href="https://wa.me/56986969111" target="_blank" rel="noopener">Abrir WhatsApp de nuevo<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>.</p>
         </div>
 
         <form id="form-contacto" class="formulario" novalidate>
@@ -277,7 +275,7 @@
             <label for="contacto-sitio-web">No escribas en este campo</label>
             <input id="contacto-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <p class="nota">Al enviar se abrirá tu aplicación de correo con el mensaje ya escrito, listo para mandar a <strong>maskoteria.akyra@gmail.com</strong>.</p>
+          <p class="nota">Al enviar se abrirá WhatsApp con tu mensaje ya escrito, y una copia llegará al correo de la tienda.</p>
           <button type="submit" class="boton boton--primario">Enviar formulario</button>
         </form>
 

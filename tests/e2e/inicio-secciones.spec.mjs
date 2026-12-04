@@ -175,7 +175,7 @@ test.describe('Instagram (Elfsight)', () => {
 })
 
 test.describe('carrusel de marcas con logos', () => {
-  test('todos los logos cargan y tienen alt; cada marca lleva al catálogo filtrado', async ({ page }) => {
+  test('todos los logos cargan y tienen alt; son solo para ver (sin enlaces) y no salen Mondo Mascota, Leon Pet ni Marben Pets', async ({ page }) => {
     await page.goto('/index.html?tema=ninguno')
     await page.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager' }))
     await page.waitForLoadState('networkidle')
@@ -186,8 +186,9 @@ test.describe('carrusel de marcas con logos', () => {
     const sinAlt = await page.evaluate(() => [...document.querySelectorAll('#marcas img')].filter(i => !i.alt.trim()).length)
     expect(sinAlt).toBe(0)
     await expect(page.locator('#marcas .cinta__pista:not(.cinta__pista--copia) img[alt="Royal Canin"]')).toHaveCount(1)
-    const enlaces = await page.locator('#marcas .cinta__pista:not(.cinta__pista--copia) a').evaluateAll(as => as.map(a => a.getAttribute('href')))
-    expect(enlaces.every(h => h.startsWith('catalogo.html?marca='))).toBe(true)
+    await expect(page.locator('#marcas a')).toHaveCount(0)
+    const nombres = await logos.evaluateAll(is => is.map(i => i.alt))
+    for (const fuera of ['Mondo Mascota', 'Leon Pet', 'Marben Pets']) expect(nombres).not.toContain(fuera)
   })
 
   test('las copias para la cinta infinita están ocultas y no se enfocan', async ({ page }) => {

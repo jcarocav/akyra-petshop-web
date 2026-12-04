@@ -76,6 +76,23 @@ test('formulario de contacto: valida, tiene campo trampa y largo máximo', async
   await expect(page.locator('#contacto-listo')).toBeHidden()
 })
 
+test('formulario de contacto: abre WhatsApp con el mensaje y no muestra el correo de la tienda', async ({ page }) => {
+  await page.goto('/contactenos.html')
+  expect(await page.locator('main').innerText()).not.toContain('@gmail.com')
+  expect(await page.locator('main a[href^="mailto:"]').count()).toBe(0)
+  const form = page.locator('#form-contacto')
+  await form.getByLabel('Nombre *').fill('Ana Pérez')
+  await form.getByLabel('Correo electrónico *').fill('ana@ejemplo.cl')
+  await form.getByLabel('Mensaje *').fill('¿Tienen arena Fancy Cat de 10 kg?')
+  const [ventana] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: 'Enviar formulario' }).click()])
+  const url = new URL(ventana.url())
+  expect(url.hostname).toMatch(/wa\.me|whatsapp/)
+  const texto = url.searchParams.get('text') ?? decodeURIComponent(url.href)
+  expect(texto).toContain('Fancy Cat de 10 kg')
+  expect(texto).toContain('ana@ejemplo.cl')
+  await expect(page.locator('#contacto-listo')).toBeVisible()
+})
+
 test('SEO: título y descripción únicos, un solo h1, lang es-CL', async ({ page }) => {
   const titulos = new Set()
   for (const ruta of PAGINAS) {

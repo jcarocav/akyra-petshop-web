@@ -1,7 +1,8 @@
 // ============================================================
 // FORMULARIO DE CONTACTO — valida, protege contra spam (campo trampa
-// y límite de envíos) y abre el correo del visitante con el mensaje
-// listo para enviar a la tienda (el sitio no tiene servidor propio).
+// y límite de envíos), abre WhatsApp de la tienda con el mensaje listo
+// y manda una copia al correo de la tienda con Web3Forms (config.js,
+// copiaCorreoClave). El correo de la tienda no aparece en el sitio.
 // ============================================================
 import { CONFIG } from './datos.mjs'
 import { $, $$, anunciar, h, permitirEnvio, textoSeguro } from './utilidades.mjs'
@@ -64,14 +65,45 @@ form?.addEventListener('submit', e => {
     anunciar(permiso.motivo, { urgente: true })
     return
   }
-  const asunto = `[Sitio web] ${datos.asunto} — ${datos.nombre}`
-  const cuerpo = `Asunto: ${datos.asunto}\nNombre: ${datos.nombre}\nCorreo: ${datos.email}\nTeléfono: ${datos.telefono || '(no indicado)'}\n\nMensaje:\n${datos.mensaje}`
-  const enlace = `mailto:${CONFIG.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`
-  $('#contacto-listo').hidden = false
+  const enlace = `https://wa.me/${CONFIG.whatsappTienda}?text=${encodeURIComponent(mensajeContacto(datos))}`
   $('#contacto-listo-enlace').href = enlace
+  $('#contacto-listo').hidden = false
   $('#contacto-listo').focus()
-  window.location.href = enlace
+  window.open(enlace, '_blank', 'noopener') // primero WhatsApp, dentro del clic (si no, el navegador lo bloquea)
+  enviarCopiaCorreo(datos)
 })
+
+export function mensajeContacto(d) {
+  return [
+    `Hola, les escribo desde el formulario de contacto de la web (${d.asunto}):`,
+    d.mensaje,
+    '',
+    `Nombre: ${d.nombre}`,
+    `Correo: ${d.email}`,
+    d.telefono ? `Teléfono: ${d.telefono}` : null
+  ].filter(v => v !== null).join('\n')
+}
+
+// Copia al correo de la tienda. Si falla, el mensaje igual va por WhatsApp.
+function enviarCopiaCorreo(d) {
+  if (!CONFIG.copiaCorreoClave) return
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    keepalive: true,
+    body: JSON.stringify({
+      access_key: CONFIG.copiaCorreoClave,
+      subject: `[Sitio web] ${d.asunto} — ${d.nombre}`,
+      from_name: 'Formulario web Maskotería Akyra',
+      replyto: d.email,
+      Asunto: d.asunto,
+      Nombre: d.nombre,
+      Correo: d.email,
+      Teléfono: d.telefono || '(no indicado)',
+      Mensaje: d.mensaje
+    })
+  }).catch(() => {})
+}
 
 $('#contacto-errores')?.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]')

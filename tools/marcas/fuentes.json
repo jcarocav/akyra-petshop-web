@@ -17,7 +17,8 @@
       "marca": "Marben Pets",
       "id": "marben-pets",
       "url": "https://marbenpets.cl/wp-content/uploads/2025/12/Logo-Marben-pets-web-2.png",
-      "origen": "marbenpets.cl"
+      "origen": "marbenpets.cl",
+      "carrusel": false
     },
     {
       "marca": "Wanpy",
@@ -116,7 +117,8 @@
       "marca": "Mondo Mascota",
       "id": "mondo-mascota",
       "local": "originales/mondo-mascota.png",
-      "origen": "Imagen entregada por el dueño de la tienda"
+      "origen": "Imagen entregada por el dueño de la tienda",
+      "carrusel": false
     },
     {
       "marca": "Inaba",
@@ -128,7 +130,8 @@
       "marca": "Leon Pet",
       "id": "leon-pet",
       "local": "originales/leon-pet.png",
-      "origen": "Imagen entregada por el dueño de la tienda"
+      "origen": "Imagen entregada por el dueño de la tienda",
+      "carrusel": false
     },
     {
       "marca": "Master Cat",
