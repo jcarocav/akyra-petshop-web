@@ -309,6 +309,23 @@ test('subir foto a un Mondo sin foto: pasa a "se ve en la web" y sale de "Fotos 
   await expect(card(page, 'ACC-MOND-901')).toContainText('Foto nueva')
 })
 
+test('"Imágenes pendientes": solo lo que se ve en la web sin imagen, con búsqueda en Google; al subir la foto sale de la lista', async ({ page }) => {
+  await abrir(page)
+  await page.locator('#pestana-pendientes').click()
+  await expect(page.locator('#vista-pendientes')).toBeVisible()
+  await expect(page.locator('#pestana-pendientes')).toHaveAttribute('aria-pressed', 'true')
+  const fila = page.locator('#pendientes-listas li[data-sku="PER-OTRA-904"]')
+  await expect(fila).toBeVisible()
+  await expect(page.locator('#pendientes-listas li[data-sku="ACC-MOND-901"]')).toHaveCount(0) // oculto en la web: no va acá
+  const google = fila.getByRole('link', { name: 'Buscar en Google' })
+  const nombre = (await fila.locator('.rev-foto-pendiente__nombre').textContent()).trim() // el nombre tal como queda en la web (con correcciones)
+  expect(new URL(await google.getAttribute('href')).searchParams.get('q')).toBe(nombre)
+  const antes = Number((await page.locator('#pestana-pendientes-n').textContent()).replace(/\D/g, ''))
+  await fila.locator('input[type="file"]:not([capture])').setInputFiles({ name: 'foto.jpg', mimeType: 'image/jpeg', buffer: await FOTO() })
+  await expect(fila).toHaveCount(0)
+  await expect(page.locator('#pestana-pendientes-n')).toHaveText(`(${antes - 1})`)
+})
+
 test('procesar una foto quitando el fondo (fondo blanco, cuadrada, < 60 KB)', async () => {
   const { procesarFoto, rembgDisponible, cerrarTrabajadores } = await import('../../tools/revision/fotos.mjs')
   const disponible = await rembgDisponible()
