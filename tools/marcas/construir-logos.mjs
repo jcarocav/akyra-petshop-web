@@ -34,6 +34,7 @@ const lista = JSON.parse(readFileSync(join(AQUI, 'fuentes.json'), 'utf8')).marca
 const salida = []
 for (const m of lista) {
   const ficha = { marca: m.marca, id: m.id, fondo: m.fondo === 'oscuro' ? 'oscuro' : 'claro' }
+  if (m.carrusel === false) ficha.carrusel = false // queda guardada, pero no sale en el carrusel del inicio
   if (m.local || m.url) {
     const buf = await original(m)
     const esSvg = buf.subarray(0, 400).toString('utf8').includes('<svg')
@@ -57,16 +58,18 @@ for (const m of lista) {
 }
 writeFileSync(join(SALIDA, 'marcas.json'), JSON.stringify(salida, null, 2) + '\n')
 
-// Lista del carrusel de marcas del inicio (cada marca lleva al catálogo filtrado por ella)
+// Lista del carrusel de marcas del inicio: solo logos para ver (sin enlace).
+// Las marcas con "carrusel": false en fuentes.json no se muestran.
 const esc = t => t.replace(/&/g, "&amp;")
 const li = f => {
-  const href = `catalogo.html?marca=${encodeURIComponent(f.marca)}`
-  const clase = `marca__enlace${f.fondo === 'oscuro' ? ' marca__enlace--oscuro' : ''}`
-  if (!f.archivo) return `<li class="marca"><a class="${clase}" href="${href}">${esc(f.marca)}</a></li>`
-  return `<li class="marca"><a class="${clase}" href="${href}"><img src="assets/marcas/${f.archivo}" alt="${esc(f.marca)}" width="${f.ancho}" height="${f.alto}" loading="lazy" decoding="async"></a></li>`
+  const clase = `marca__logo${f.fondo === 'oscuro' ? ' marca__logo--oscuro' : ''}`
+  if (!f.archivo) return `<li class="marca"><span class="${clase}">${esc(f.marca)}</span></li>`
+  return `<li class="marca"><span class="${clase}"><img src="assets/marcas/${f.archivo}" alt="${esc(f.marca)}" width="${f.ancho}" height="${f.alto}" loading="lazy" decoding="async"></span></li>`
 }
+const listaCarrusel = fichas => fichas.filter(f => f.carrusel !== false).map(li).join('')
+
 const rutaIndex = join(RAIZ, 'index.html')
 const html = readFileSync(rutaIndex, 'utf8')
-const nuevo = html.replace(/(<ul class="cinta__pista">\s*)[\s\S]*?(\s*<\/ul>\s*<\/div>\s*<\/div>\s*<\/section>\s*<\/main>)/, (_, a, b) => `${a}${salida.map(li).join('')}${b}`)
+const nuevo = html.replace(/(<ul class="cinta__pista">\s*)[\s\S]*?(\s*<\/ul>\s*<\/div>\s*<\/div>\s*<\/section>\s*<\/main>)/, (_, a, b) => `${a}${listaCarrusel(salida)}${b}`)
 if (nuevo === html) console.log('index.html ya estaba al día')
 else { writeFileSync(rutaIndex, nuevo); console.log('index.html: lista de marcas actualizada') }

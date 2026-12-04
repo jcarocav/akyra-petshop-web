@@ -8,7 +8,12 @@ window.AKYRA_CONFIG = Object.freeze({
   whatsappTienda: '56986969111',
 
   nombreTienda: 'Maskotería Akyra',
-  correo: 'maskoteria.akyra@gmail.com',
+
+  // Copia por correo de los mensajes del formulario de contacto (servicio Web3Forms).
+  // El correo de la tienda NO se escribe en el sitio: queda guardado en Web3Forms, asociado a esta clave.
+  // Cómo obtenerla: entra a web3forms.com, escribe el correo de la tienda y copia la clave
+  // ("Access Key") que te llega por correo. Si se deja vacía, el formulario solo envía por WhatsApp.
+  copiaCorreoClave: '',
 
   // Valores de despacho (se suman al total del pedido).
   despacho: Object.freeze({
