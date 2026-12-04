@@ -17,6 +17,7 @@
 //                 guirnalda  tramo que se repite arriba de la página
 //                 hero       detalle en una esquina de la portada del inicio
 //                 pie        detalle sobre el pie de página
+//   nieve       true = copos que caen lento detrás del contenido (Navidad; dibujo: tools/temas/construir-nieve.mjs)
 //   portada     diapositiva del inicio que se muestra solo en estas fechas
 //               (en index.html: <div class="hero__diapositiva" data-portada="id">)
 // ============================================================
@@ -41,7 +42,8 @@ export const TEMAS = [
   {
     id: 'navidad', nombre: 'Navidad', prioridad: 50,
     fechas: { desde: '12-01', hasta: '12-25' },
-    decoracion: { guirnalda: 'assets/temas/navidad-guirnalda.svg', hero: 'assets/temas/navidad-hero.svg' }
+    decoracion: { guirnalda: 'assets/temas/navidad-guirnalda.svg', hero: 'assets/temas/navidad-hero.svg' },
+    nieve: true // copos cayendo detrás del contenido (styles.css .tema-nieve)
   },
   {
     id: 'ano-nuevo', nombre: 'Año Nuevo', prioridad: 50,

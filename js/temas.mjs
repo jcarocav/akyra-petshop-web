@@ -107,6 +107,14 @@ export function aplicarTemas({ ahora = new Date(), busqueda = location.search } 
     main.prepend(tira)
     raiz.classList.add('con-guirnalda')
   }
+  // Nieve: capa fija detrás de todo el contenido; se ve en los espacios libres entre secciones y cards
+  if (principal?.nieve && !document.querySelector('.tema-nieve')) {
+    const nieve = document.createElement('div')
+    nieve.className = 'tema-nieve'
+    nieve.setAttribute('aria-hidden', 'true')
+    document.body.prepend(nieve)
+    raiz.classList.add('con-nieve')
+  }
   const hero = document.querySelector('.hero')
   if (hero) {
     const piezas = [principal, ...detalles].filter(t => t?.decoracion?.hero)
