@@ -16,7 +16,8 @@
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-export const DISPOSITIVOS = ['PC', 'Celular']
+// 'Propuesta' = cambios precargados desde el Word de la dueña y la lista de Joaquín (para que Rosa los confirme)
+export const DISPOSITIVOS = ['PC', 'Celular', 'Propuesta']
 const CAMPO_VALIDO = /^(eliminar|revisado|nombre|marca|descripcion|categoria|subcategoria|precio|disponibilidad|nota|foto|nuevo|codigo|tallas|granel)(@[^\s@]{1,12})?$/
 const MAX_PILA = 60
 const RESPALDOS = 5
@@ -32,12 +33,12 @@ const fechaLocal = (d = new Date()) => {
   return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}:${p.second}`
 }
 
-// Texto corto de un valor para el historial ("$12.345", "Con stock", …)
+// Texto corto de un valor para el historial ("$12.345", "Disponible", …)
 export function describirValor(campo, valor) {
   if (valor === null || valor === undefined) return '(original)'
   const base = campo.split('@')[0]
   if (base === 'precio' && typeof valor === 'number') return '$' + String(valor).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-  if (base === 'disponibilidad') return valor === 'con-stock' ? 'Con stock' : 'Consultar disponibilidad'
+  if (base === 'disponibilidad') return valor === 'con-stock' ? 'Disponible' : 'Consultar disponibilidad'
   if (base === 'eliminar') return `eliminar${valor.motivo ? ` (${valor.motivo})` : ''}`
   if (base === 'foto') return valor.archivo || 'foto'
   if (typeof valor === 'object') return JSON.stringify(valor).slice(0, 120)

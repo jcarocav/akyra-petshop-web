@@ -14,11 +14,12 @@ export function verificarSinDatosInternos(productos) {
   }
 }
 
-export function escribirCatalogo(productos, { fuente }) {
+// categoriasOcultas: no se listan en productos.json (ni en filtros ni en el sitemap)
+export function escribirCatalogo(productos, { fuente, categoriasOcultas = [] }) {
   const ordenCat = new Map(CATEGORIAS.map((c, i) => [c.id, i]))
   productos.sort((a, b) => ordenCat.get(a.categoria) - ordenCat.get(b.categoria) || a.nombre.localeCompare(b.nombre, 'es'))
   verificarSinDatosInternos(productos)
-  const categorias = CATEGORIAS.map(c => ({
+  const categorias = CATEGORIAS.filter(c => !categoriasOcultas.includes(c.id)).map(c => ({
     id: c.id, nombre: c.nombre, titulo: c.titulo,
     subcategorias: [...new Set(productos.filter(p => p.categoria === c.id).map(p => p.subcategoria))].sort((a, b) => a.localeCompare(b, 'es'))
   }))

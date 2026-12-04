@@ -3,19 +3,19 @@
 import AxeBuilder from '@axe-core/playwright'
 import { abrirCard, catalogo, conDatos, elegirProducto, expect, test } from './ayuda.mjs'
 
-// (con mayúscula: "Disponible" era la insignia antigua; "Talla disponible" del filtro no cuenta)
-const UNIDADES = /\d+\s*unidad(es)?\b(?! a )|[ÚúUu]ltim[oa]s? \d|¡[ÚU]ltim|\bDisponible\b|Agotado por ahora|Stock actualizado|kg disponibles|Máximo disponible/
+// (nunca cantidades: ni "N unidades", ni "Últimas N", ni "kg disponibles")
+const UNIDADES = /\d+\s*unidad(es)?\b(?! a )|[ÚúUu]ltim[oa]s? \d|¡[ÚU]ltim|Agotado por ahora|Stock actualizado|kg disponibles|Máximo disponible/
 
-test('un producto con stock no muestra ningún aviso ni número de unidades (card y ficha)', async ({ page }) => {
+test('un producto con stock dice "Disponible" en verde suave, sin número de unidades (card y ficha)', async ({ page }) => {
   await page.goto('/catalogo.html')
   const p = await elegirProducto(page, 'simple-con-stock')
   const card = await abrirCard(page, p)
-  await expect(card.locator('[data-estado-stock]')).toHaveText('')
-  await expect(card.locator('[data-estado-stock]')).toBeHidden()
+  await expect(card.locator('[data-estado-stock]')).toHaveText('Disponible')
+  await expect(card.locator('[data-estado-stock]')).toHaveClass(/estado-stock--disponible/)
   expect(await card.innerText()).not.toMatch(UNIDADES)
   await page.goto(`/producto.html?id=${p.id}`)
   await expect(page.locator('#ficha')).toBeVisible()
-  await expect(page.locator('#ficha-stock')).toBeHidden()
+  await expect(page.locator('#ficha-stock')).toHaveText('Disponible')
   expect(await page.locator('main').innerText()).not.toMatch(UNIDADES)
 })
 
@@ -52,10 +52,10 @@ test('un producto de otra marca sin foto sí aparece, con la imagen de relleno',
 })
 
 test('un producto de Mondo / Marben / Leon Pet con foto referencial aparece con su aviso', async ({ page }) => {
-  await page.goto('/catalogo.html')
-  const datos = await catalogo(page)
-  const ref = datos.productos.find(p => p.imagenTipo === 'referencial' && /mondo|marben|le[oó]n pet/i.test(p.marca))
-  expect(ref).toBeTruthy()
+  // Hoy todos los de esas marcas publicados tienen foto exacta (sus accesorios con foto referencial están ocultos),
+  // así que se prueba con un snack de prueba: la regla de publicación está en tests/unit/publicacion.spec.mjs
+  const ref = { id: 'zzz-mond-snack', sku: 'ZZZ-MOND-SNACK', nombre: 'Snack Prueba Mondo', marca: 'Mondo Mascota', categoria: 'perros', subcategoria: 'Snacks y premios', precio: 1500, imagen: 'assets/productos/ACC-AMER-001.webp', imagenTipo: 'referencial' }
+  await conDatos(page, { productosExtra: [ref], stockExtra: { [ref.sku]: 'con-stock' } })
   const card = await abrirCard(page, ref)
   await expect(card.locator('.nota-referencial')).toHaveText('Imagen referencial')
   await expect(card.locator('.foto-pendiente')).toHaveCount(0)

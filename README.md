@@ -1,6 +1,6 @@
 # Maskotería Akyra — sitio web
 
-Tienda de mascotas en Punta Arenas (Casa Matriz, Hornillas y Las Lengas). Sitio estático en HTML, CSS y
+Tienda de mascotas en Punta Arenas (Casa Matriz y Hornillas). Sitio estático en HTML, CSS y
 JavaScript puro, publicado en GitHub Pages: https://jcarocav.github.io/akyra-petshop-web/
 
 - **Catálogo con stock real**: `productos.json` (catálogo) + `stock.json` (unidades por SKU), generados desde el

@@ -37,8 +37,9 @@ test('todo producto tiene su disponibilidad en stock.json (sin unidades) y ning�
   }
 })
 
-test('las 8 categorías, en orden', () => {
-  expect(categorias.map(c => c.nombre)).toEqual(['Perros', 'Gatos', 'Otras mascotas', 'Granel', 'Accesorios', 'Arena', 'Ropa', 'Salud/Higiene'])
+test('las categorías visibles, en orden', () => {
+  // Accesorios y Ropa están ocultas por pedido de la dueña (sus productos siguen en la base de datos)
+  expect(categorias.map(c => c.nombre)).toEqual(['Perros', 'Gatos', 'Otras mascotas', 'Granel', 'Arena', 'Salud/Higiene'])
 })
 
 // Solo cuando la planilla está en el computador (no en GitHub, donde no se sube):
@@ -61,6 +62,8 @@ test('los precios publicados son el precio de venta, nunca el costo', async () =
   })
   const { internos } = JSON.parse(readFileSync(join(RAIZ, '.tmp', 'catalogo-interno.json'), 'utf8'))
   const codigoPorSku = new Map(internos.map(i => [i.sku, i.codigo]))
+  const ajustes = JSON.parse(readFileSync(join(RAIZ, 'tools', 'catalogo', 'ajustes-catalogo.json'), 'utf8'))
+  const precioAjustado = (p, v) => (p.tallas ? ajustes.modificados?.[p.sku]?.tallas?.[v.talla]?.precio : ajustes.modificados?.[p.sku]?.precio)
   let revisados = 0
   for (const p of productos) {
     const variantes = p.tallas ? p.tallas : [p]
@@ -69,10 +72,10 @@ test('los precios publicados son el precio de venta, nunca el costo', async () =
       if (!cod || v.precio === null) continue
       const venta = Math.round(Number(maestro.get(cod).precio))
       const costo = Number(costoPorCodigo.get(cod))
-      expect(v.precio, v.sku).toBe(venta)
+      expect(v.precio, v.sku).toBe(precioAjustado(p, v) ?? venta)
       if (costo > 1 && Math.round(costo) !== venta) expect(v.precio, `${v.sku} publica el costo`).not.toBe(Math.round(costo))
       revisados++
     }
   }
-  expect(revisados).toBeGreaterThan(800)
+  expect(revisados).toBeGreaterThan(500)
 })

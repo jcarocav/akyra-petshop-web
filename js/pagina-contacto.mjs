@@ -79,3 +79,79 @@ $('#contacto-errores')?.addEventListener('click', e => {
   e.preventDefault()
   $(a.getAttribute('href'))?.focus()
 })
+
+// ============================================================
+// RECOMENDAR UN PRODUCTO — el cliente cuenta qué producto quiere que la tienda traiga.
+// Abre WhatsApp de la tienda con el mensaje listo (mismo resguardo contra spam que el formulario de contacto).
+// ============================================================
+const formRecomendar = $('#form-recomendar')
+const REGLAS_RECOMENDAR = [
+  { id: 'recomendar-producto', validar: v => v.length >= 3, mensaje: 'Escribe qué producto buscas.' },
+  { id: 'recomendar-nombre', validar: v => v.length >= 2, mensaje: 'Escribe tu nombre.' },
+  { id: 'recomendar-telefono', validar: v => !v || (/^\+?[\d\s-]{8,16}$/.test(v) && v.replace(/\D/g, '').length >= 8), mensaje: 'El teléfono no es válido (puedes dejarlo vacío).' }
+]
+
+export function mensajeRecomendacion(d) {
+  return [
+    'Hola, quiero recomendar un producto para que lo traigan a la tienda:',
+    `Producto: ${d.producto}`,
+    d.marca ? `Marca: ${d.marca}` : null,
+    `Mascota: ${d.mascota}`,
+    d.detalle ? `Detalle: ${d.detalle}` : null,
+    `Nombre: ${d.nombre}`,
+    d.telefono ? `Teléfono: ${d.telefono}` : null
+  ].filter(Boolean).join('\n')
+}
+
+formRecomendar?.addEventListener('submit', e => {
+  e.preventDefault()
+  $$('[aria-invalid="true"]', formRecomendar).forEach(el => el.removeAttribute('aria-invalid'))
+  $$('.campo__error', formRecomendar).forEach(el => { el.hidden = true; el.textContent = '' })
+  const resumen = $('#recomendar-errores')
+  resumen.hidden = true
+  if ($('#recomendar-sitio-web').value) return // trampa para robots
+  const datos = {
+    producto: valor('recomendar-producto', 120),
+    marca: valor('recomendar-marca', 60),
+    mascota: valor('recomendar-mascota', 20),
+    detalle: valor('recomendar-detalle', 400, true),
+    nombre: valor('recomendar-nombre', 80),
+    telefono: valor('recomendar-telefono', 20)
+  }
+  const errores = REGLAS_RECOMENDAR.filter(r => !r.validar(datos[r.id.replace('recomendar-', '')]))
+  if (errores.length) {
+    for (const r of errores) {
+      $(`#${r.id}`).setAttribute('aria-invalid', 'true')
+      const msg = $(`#${r.id}-error`)
+      msg.textContent = r.mensaje
+      msg.hidden = false
+    }
+    resumen.replaceChildren(
+      h('p', { text: errores.length === 1 ? 'Revisa 1 campo:' : `Revisa ${errores.length} campos:` }),
+      h('ul', {}, errores.map(r => h('li', {}, h('a', { href: `#${r.id}`, text: r.mensaje }))))
+    )
+    resumen.hidden = false
+    anunciar(`No se pudo enviar. ${errores.map(r => r.mensaje).join(' ')}`, { urgente: true })
+    $(`#${errores[0].id}`).focus()
+    return
+  }
+  const permiso = permitirEnvio('akyra_envios_recomendar', { maximo: 3, separacionMs: 15000 })
+  if (!permiso.ok) {
+    resumen.replaceChildren(h('p', { text: permiso.motivo }))
+    resumen.hidden = false
+    anunciar(permiso.motivo, { urgente: true })
+    return
+  }
+  const enlace = `https://wa.me/${CONFIG.whatsappTienda}?text=${encodeURIComponent(mensajeRecomendacion(datos))}`
+  $('#recomendar-listo-enlace').href = enlace
+  $('#recomendar-listo').hidden = false
+  $('#recomendar-listo').focus()
+  window.open(enlace, '_blank', 'noopener')
+})
+
+$('#recomendar-errores')?.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]')
+  if (!a) return
+  e.preventDefault()
+  $(a.getAttribute('href'))?.focus()
+})

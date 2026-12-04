@@ -74,6 +74,7 @@ export function cambiosAAjustes(cambios = {}, { incluirNuevosEliminados = false 
       m.tallas = m.tallas || {}
       m.tallas[talla] = { ...m.tallas[talla], [base]: dato.valor }
     }
+    if (typeof valor(c, 'granel') === 'boolean') m.granel = valor(c, 'granel')
     if (valor(c, 'foto')) { m.imagen = rutaFotoSitio(sku); m.imagenTipo = 'exacta' }
     if (Object.keys(m).length) ajustes.modificados[sku] = m
   }
@@ -84,6 +85,8 @@ export function cambiosAAjustes(cambios = {}, { incluirNuevosEliminados = false 
 export function juntarAjustes(base, extra) {
   const salida = { version: 1, excluidos: { ...base?.excluidos }, modificados: { ...base?.modificados }, agregados: [...(base?.agregados || [])] }
   Object.assign(salida.excluidos, extra.excluidos)
+  salida.categoriasOcultas = [...(base?.categoriasOcultas || [])]
+  salida.excepcionesCodigoInventado = [...(base?.excepcionesCodigoInventado || [])]
   for (const [sku, m] of Object.entries(extra.modificados)) {
     const previo = salida.modificados[sku] || {}
     salida.modificados[sku] = { ...previo, ...m, ...(previo.tallas || m.tallas ? { tallas: { ...previo.tallas, ...m.tallas } } : {}) }

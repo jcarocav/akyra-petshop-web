@@ -40,12 +40,11 @@ test('todas las tallas aparecen; las sin stock dicen "Consultar disponibilidad" 
   const card = page.locator('article.tarjeta[data-producto="prueba-tallas"]')
   await expect(card).toBeVisible()
   await expect(card.locator('.talla')).toHaveText(['S', 'M', 'XXL'])
-  await expect(card.locator('[data-estado-stock]')).toHaveText('') // alguna talla tiene stock: sin aviso
+  await expect(card.locator('[data-estado-stock]')).toHaveText('Disponible') // alguna talla tiene stock
   await card.locator('.talla', { hasText: 'S' }).click()
   await expect(card.locator('[data-estado-stock]')).toHaveText('Consultar disponibilidad')
   await card.locator('.talla', { hasText: 'M' }).click()
-  await expect(card.locator('[data-estado-stock]')).toHaveText('')
-  await expect(card.locator('[data-estado-stock]')).toBeHidden()
+  await expect(card.locator('[data-estado-stock]')).toHaveText('Disponible')
   // Una card con todas sus tallas sin stock se ve igual, con el aviso
   await page.goto('/catalogo.html?buscar=PRUEBA-TODAS-AGOTADAS')
   await expect(page.locator('article.tarjeta[data-producto="prueba-tallas-agotadas"] [data-estado-stock]')).toHaveText('Consultar disponibilidad')

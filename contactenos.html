@@ -47,7 +47,7 @@
     <a href="index.html" class="cabecera__logo"><img src="assets/logo/logo-akyra-recortado.svg" alt="Maskotería Akyra, ir al inicio" width="976" height="330"></a>
     <form id="buscador" class="buscador" action="catalogo.html" method="get" role="search" aria-label="Buscar productos">
       <label for="buscador-campo" class="visualmente-oculto">Buscar por producto, marca o código</label>
-      <input id="buscador-campo" type="search" name="buscar" placeholder="Busca por producto, marca o código" maxlength="80" autocomplete="off" enterkeyhint="search">
+      <input id="buscador-campo" type="search" name="buscar" placeholder="Busca por producto o marca" maxlength="80" autocomplete="off" enterkeyhint="search">
       <button type="submit" class="buscador__boton"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#search"></use></svg><span class="buscador__texto">Buscar</span></button>
     </form>
     <div class="cabecera__acciones">
@@ -62,9 +62,7 @@
       <li><a href="catalogo.html?categoria=gatos" data-categoria="gatos">Gatos</a></li>
       <li><a href="catalogo.html?categoria=otras-mascotas" data-categoria="otras-mascotas">Otras mascotas</a></li>
       <li><a href="catalogo.html?categoria=granel" data-categoria="granel">Granel</a></li>
-      <li><a href="catalogo.html?categoria=accesorios" data-categoria="accesorios">Accesorios</a></li>
       <li><a href="catalogo.html?categoria=arena" data-categoria="arena">Arena</a></li>
-      <li><a href="catalogo.html?categoria=ropa" data-categoria="ropa">Ropa</a></li>
       <li><a href="catalogo.html?categoria=salud-higiene" data-categoria="salud-higiene">Salud/Higiene</a></li>
       <li><a href="index.html#sucursales">Sucursales</a></li>
       <li><a href="contactenos.html" aria-current="page">Contacto</a></li>
@@ -133,9 +131,8 @@
           <label for="pedido-sucursal">Sucursal de retiro *</label>
           <select id="pedido-sucursal" name="sucursal" required aria-describedby="pedido-sucursal-error">
             <option value="">Elige una sucursal</option>
-            <option value="casa-matriz">Casa Matriz: Av. José Martínez de Aldunate 1431</option>
-            <option value="hornillas">Hornillas: Hornillas 080</option>
-            <option value="las-lengas">Las Lengas: Av. Circunvalación Ramón Cañas 340</option>
+            <option value="casa-matriz">Casa Matriz: Av. José Martínez de Aldunate 1431, Local A</option>
+            <option value="hornillas">Hornillas: Hornillas 080, Local A</option>
           </select>
           <p id="pedido-sucursal-error" class="campo__error" hidden></p>
         </div>
@@ -224,7 +221,7 @@
       <aside class="contacto__datos" aria-labelledby="contacto-datos-titulo">
         <p class="antetitulo">Punta Arenas, Magallanes</p>
         <h2 id="contacto-datos-titulo" class="contacto__subtitulo">Nuestras sucursales</h2>
-        <p>Casa Matriz: Av. José Martínez de Aldunate 1431<br>Hornillas 080<br>Las Lengas: Av. Circunvalación Ramón Cañas 340</p>
+        <p>Casa Matriz: Av. José Martínez de Aldunate 1431, Local A<br>Hornillas: Hornillas 080, Local A</p>
         <h2 class="contacto__subtitulo">Correo</h2>
         <p><a href="mailto:maskoteria.akyra@gmail.com">maskoteria.akyra@gmail.com</a></p>
         <h2 class="contacto__subtitulo">WhatsApp</h2>
@@ -233,7 +230,7 @@
 
       <div class="contacto__formulario">
         <h1>Formulario de contacto</h1>
-        <p class="contacto__intro">¿No encontraste lo que buscabas? Cuéntanos qué necesitas y te respondemos apenas veamos tu mensaje.</p>
+        <p class="contacto__intro">Escríbenos tu consulta y te respondemos apenas veamos tu mensaje. ¿Buscas un producto que no tenemos? Usa <a href="#recomendar">el formulario de recomendación</a>.</p>
 
         <div id="contacto-listo" class="aviso-exito" tabindex="-1" hidden>
           <p><strong>Abrimos tu aplicación de correo con el mensaje listo.</strong> Para que nos llegue, aprieta “Enviar” en tu correo.</p>
@@ -283,6 +280,58 @@
           <p class="nota">Al enviar se abrirá tu aplicación de correo con el mensaje ya escrito, listo para mandar a <strong>maskoteria.akyra@gmail.com</strong>.</p>
           <button type="submit" class="boton boton--primario">Enviar formulario</button>
         </form>
+
+        <section id="recomendar" class="recomendar" aria-labelledby="recomendar-titulo" tabindex="-1">
+          <h2 id="recomendar-titulo">¿No encontraste un producto? Recomiéndanos traerlo</h2>
+          <p class="contacto__intro">Cuéntanos qué producto te gustaría encontrar en Maskotería Akyra. Lo revisamos con nuestros proveedores y, si lo traemos, te avisamos.</p>
+          <div id="recomendar-listo" class="aviso-exito" tabindex="-1" hidden>
+            <p><strong>Abrimos WhatsApp con tu recomendación lista.</strong> Para que nos llegue, aprieta “Enviar” en WhatsApp.</p>
+            <p>¿No se abrió? <a id="recomendar-listo-enlace" href="https://wa.me/56986969111" target="_blank" rel="noopener">Abrir WhatsApp de nuevo<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a>.</p>
+          </div>
+          <form id="form-recomendar" class="formulario" novalidate>
+            <div id="recomendar-errores" class="errores" tabindex="-1" hidden></div>
+            <p class="nota">Los campos marcados con * son obligatorios.</p>
+            <div class="campo">
+              <label for="recomendar-producto">Producto que buscas *</label>
+              <input id="recomendar-producto" name="producto" type="text" maxlength="120" required autocomplete="off" aria-describedby="recomendar-producto-ayuda recomendar-producto-error">
+              <p id="recomendar-producto-ayuda" class="campo__ayuda">Por ejemplo: alimento Acana gato adulto 1,8 kg</p>
+              <p id="recomendar-producto-error" class="campo__error" hidden></p>
+            </div>
+            <div class="campo">
+              <label for="recomendar-marca">Marca (opcional)</label>
+              <input id="recomendar-marca" name="marca" type="text" maxlength="60" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="recomendar-mascota">Para qué mascota</label>
+              <select id="recomendar-mascota" name="mascota">
+                <option value="Perro">Perro</option>
+                <option value="Gato">Gato</option>
+                <option value="Otra mascota">Otra mascota</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="recomendar-detalle">Detalle (opcional)</label>
+              <textarea id="recomendar-detalle" name="detalle" rows="3" maxlength="400" aria-describedby="recomendar-detalle-ayuda"></textarea>
+              <p id="recomendar-detalle-ayuda" class="campo__ayuda">Tamaño, sabor, dónde lo has visto o cada cuánto lo comprarías.</p>
+            </div>
+            <div class="campo">
+              <label for="recomendar-nombre">Tu nombre *</label>
+              <input id="recomendar-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="recomendar-nombre-error">
+              <p id="recomendar-nombre-error" class="campo__error" hidden></p>
+            </div>
+            <div class="campo">
+              <label for="recomendar-telefono">Teléfono para avisarte (opcional)</label>
+              <input id="recomendar-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="recomendar-telefono-error">
+              <p id="recomendar-telefono-error" class="campo__error" hidden></p>
+            </div>
+            <div class="trampa" aria-hidden="true">
+              <label for="recomendar-sitio-web">No escribas en este campo</label>
+              <input id="recomendar-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <p class="nota">Al enviar se abrirá WhatsApp con tu recomendación ya escrita, lista para mandar a la tienda.</p>
+            <button type="submit" class="boton boton--primario">Enviar recomendación por WhatsApp</button>
+          </form>
+        </section>
       </div>
     </div>
   </div>
@@ -295,7 +344,7 @@
       <div class="pie__col pie__col--marca">
         <div class="pie__logo"><img src="assets/logo/logo-akyra-recortado.svg" alt="Maskotería Akyra" width="976" height="330" loading="lazy"></div>
         <p class="pie__region">Punta Arenas, Magallanes</p>
-        <address>Casa Matriz: Av. José Martínez de Aldunate 1431<br>Hornillas 080<br>Las Lengas: Av. Circunvalación Ramón Cañas 340</address>
+        <address>Casa Matriz: Av. José Martínez de Aldunate 1431, Local A<br>Hornillas: Hornillas 080, Local A</address>
         <p>Correo: <a href="mailto:maskoteria.akyra@gmail.com">maskoteria.akyra@gmail.com</a></p>
       </div>
       <nav class="pie__col" aria-labelledby="pie-tienda">
@@ -305,7 +354,7 @@
           <li><a href="catalogo.html?categoria=granel">Alimento a granel</a></li>
           <li><a href="catalogo.html?categoria=perros">Perros</a></li>
           <li><a href="catalogo.html?categoria=gatos">Gatos</a></li>
-          <li><a href="catalogo.html?categoria=accesorios">Accesorios</a></li>
+          <li><a href="catalogo.html?categoria=salud-higiene">Salud e higiene</a></li>
         </ul>
       </nav>
       <nav class="pie__col" aria-labelledby="pie-ayuda">
@@ -313,6 +362,7 @@
         <ul>
           <li><a href="index.html#sucursales">Nuestras sucursales</a></li>
           <li><a href="contactenos.html">Formulario de contacto</a></li>
+          <li><a href="contactenos.html#recomendar">Recomiéndanos un producto</a></li>
           <li><a data-whatsapp href="https://wa.me/56986969111" target="_blank" rel="noopener">Consultar por WhatsApp<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></a></li>
           <li><a href="politica-despacho-retiro.html">Despacho y retiro</a></li>
         </ul>

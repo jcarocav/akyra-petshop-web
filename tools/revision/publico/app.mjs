@@ -105,6 +105,9 @@ function pintarContadores() {
   const n = {
     'Publicados': v.filter(p => p.publicado).length,
     'No publicados por falta de foto': v.filter(p => p.motivo === 'falta-foto').length,
+    'Accesorios y ropa ocultos': v.filter(p => p.motivo === 'accesorio-sin-foto-oficial').length,
+    'Con código inventado (ocultos)': v.filter(p => p.motivo === 'codigo-inventado').length,
+    'En categorías ocultas': v.filter(p => p.motivo === 'categoria-oculta').length,
     'Fotos nuevas sacadas': v.filter(tieneFotoNueva).length,
     'Precios cambiados': v.filter(precioCambiado).length,
     'Revisados': v.filter(p => valor(p, 'revisado')).length,
@@ -194,6 +197,7 @@ function filtrar() {
     if (cambios === 'foto-nueva' && !tieneFotoNueva(p)) return false
     if (cambios === 'nuevo' && !esNuevo(p)) return false
     if (cambios === 'sin-cambios' && (esNuevo(p) || Object.keys(p.cambios).length)) return false
+    if (cambios === 'propuesta' && !Object.values(p.cambios).some(c => c?.dispositivo === 'Propuesta')) return false
     if (palabras.length) {
       const t = textoBusqueda(p)
       if (!palabras.every(w => t.includes(w))) return false
@@ -217,7 +221,7 @@ function icono(nombre) {
 
 // ---------- Card (misma estructura y estilos que la card del catálogo web: styles.css del sitio) ----------
 function etiquetaMarca(texto) {
-  const clase = { Eliminar: 'eliminar', Modificar: 'modificar', 'Precio cambiado': 'precio', 'Foto nueva': 'foto', OK: 'ok', Nuevo: 'nuevo' }[texto] || 'modificar'
+  const clase = { Eliminar: 'eliminar', Modificar: 'modificar', 'Precio cambiado': 'precio', 'Foto nueva': 'foto', OK: 'ok', Nuevo: 'nuevo', 'Propuesta: confirmar': 'propuesta' }[texto] || 'modificar'
   return h('span', { class: `rev-marca rev-marca--${clase}`, text: texto })
 }
 
@@ -314,7 +318,7 @@ function cardWeb(p) {
     h('h3', { class: 'tarjeta__nombre' }, h('span', { class: 'rev-nombre', text: p.nombre })),
     p.descripcion ? h('p', { class: 'tarjeta__descripcion', text: p.descripcion }) : null,
     bloquePrecio(p),
-    h('p', { class: `estado-stock estado-stock--${disponibilidad === 'con-stock' ? 'con-stock' : 'consultar'}`, text: disponibilidad === 'con-stock' ? '' : 'Consultar disponibilidad' }))
+    h('p', { class: `estado-stock estado-stock--${disponibilidad === 'con-stock' ? 'disponible' : 'consultar'}`, text: disponibilidad === 'con-stock' ? 'Disponible' : 'Consultar disponibilidad' }))
   if (p.granel && typeof p.precio === 'number') cuerpo.append(h('p', { class: 'tarjeta__subtotal', text: `0,1 kg = ${formatoPrecio(Math.round(p.precio * 0.1))}` }))
   if (p.tallas && !sinPrecio(p)) cuerpo.append(selectorTallas(p))
   // Pie igual al de la web (vista previa sin funcionar): "− 1 +" y "Añadir", o "Consultar precio"
@@ -334,9 +338,9 @@ function cardWeb(p) {
 
 function interruptorDisponibilidad(p) {
   const conStock = p.disponibilidad === 'con-stock'
-  return h('button', { type: 'button', role: 'switch', 'aria-checked': String(conStock), class: 'rev-interruptor', dataset: { accion: 'disponibilidad' }, 'aria-label': 'Disponibilidad: con stock' },
-    h('span', { class: 'rev-interruptor__opcion', text: 'Con stock' }),
-    h('span', { class: 'rev-interruptor__opcion', text: 'Consultar' }))
+  return h('button', { type: 'button', role: 'switch', 'aria-checked': String(conStock), class: 'rev-interruptor', dataset: { accion: 'disponibilidad' }, 'aria-label': 'Disponible' },
+    h('span', { class: 'rev-interruptor__opcion', text: 'Disponible' }),
+    h('span', { class: 'rev-interruptor__opcion', text: 'Consultar disponibilidad' }))
 }
 
 // Card web + panel de revisión debajo
@@ -344,8 +348,9 @@ function tarjeta(p) {
   const marcas = marcasDeCambios(p.cambios)
   const f = valor(p, 'foto')
   const li = h('li', { class: `rev-item${valor(p, 'eliminar') ? ' rev-item--eliminar' : ''}${marcas.length ? ' rev-item--marcado' : ''}`, dataset: { sku: p.sku } })
-  const etiquetas = h('div', { class: 'rev-marcas' }, ...marcas.map(etiquetaMarca))
-  if (!p.publicado) etiquetas.append(h('span', { class: 'rev-marca rev-marca--oculto', text: p.motivo === 'falta-foto' ? 'No se ve en la web: falta foto' : 'No se ve en la web: eliminado' }))
+  const propuesta = Object.values(p.cambios).some(c => c?.dispositivo === 'Propuesta')
+  const etiquetas = h('div', { class: 'rev-marcas' }, ...(propuesta ? ['Propuesta: confirmar', ...marcas] : marcas).map(etiquetaMarca))
+  if (!p.publicado) etiquetas.append(h('span', { class: 'rev-marca rev-marca--oculto', text: p.motivo === 'falta-foto' ? 'No se ve en la web: falta foto' : p.motivo === 'accesorio-sin-foto-oficial' ? 'No se ve en la web: accesorio sin foto oficial' : p.motivo === 'codigo-inventado' ? 'No se ve en la web: código de barras inventado' : p.motivo === 'categoria-oculta' ? 'No se ve en la web: categoría oculta' : 'No se ve en la web: eliminado' }))
   const panel = h('div', { class: 'rev-panel' },
     h('p', { class: 'rev-dato' }, 'Código de barras: ', h('strong', { text: p.codigo || 'sin código' })),
     h('p', { class: 'rev-dato', text: [nombreCategoria(p.categoria), p.subcategoria].filter(Boolean).join(' · ') }),
@@ -394,8 +399,10 @@ function pintarLista() {
 }
 
 // ---------- Fotos por sacar ----------
+// Solo lo que se publicaría con foto: fuera los eliminados, las categorías ocultas y los de código inventado
+const NO_SE_PUBLICAN = new Set(['eliminado', 'categoria-oculta', 'codigo-inventado'])
 function porSacar() {
-  return estado.vista.filter(p => !tieneFoto(p) && !valor(p, 'eliminar'))
+  return estado.vista.filter(p => !tieneFoto(p) && !valor(p, 'eliminar') && !NO_SE_PUBLICAN.has(p.motivo))
 }
 
 function filaFoto(p) {
@@ -584,7 +591,7 @@ function campoTexto(id, etiqueta, valorActual, { multilinea = false, lista = nul
 }
 function selectDisponibilidad(id, etiqueta, actual) {
   return h('label', { class: 'rev-campo', for: id }, etiqueta,
-    h('select', { id }, h('option', { value: 'con-stock', text: 'Con stock', selected: actual === 'con-stock' }), h('option', { value: 'consultar', text: 'Consultar disponibilidad', selected: actual !== 'con-stock' })))
+    h('select', { id }, h('option', { value: 'con-stock', text: 'Disponible', selected: actual === 'con-stock' }), h('option', { value: 'consultar', text: 'Consultar disponibilidad', selected: actual !== 'con-stock' })))
 }
 // "Antes y después" con la misma card de la web (vista previa, sin controles)
 function miniTarjeta(titulo, d, p) {
@@ -736,7 +743,7 @@ function dialogoNuevo(inicial = {}) {
     const fila = h('div', { class: 'fila-talla' },
       h('label', { class: 'rev-campo' }, 'Talla', h('input', { type: 'text', maxlength: 12, class: 'n-talla', value: t.talla || '' })),
       h('label', { class: 'rev-campo' }, 'Precio', h('input', { type: 'text', inputmode: 'numeric', class: 'n-talla-precio precio__campo', value: t.precio || '' })),
-      h('label', { class: 'rev-campo' }, 'Disponibilidad', h('select', { class: 'n-talla-disp' }, h('option', { value: 'con-stock', text: 'Con stock' }), h('option', { value: 'consultar', text: 'Consultar disponibilidad', selected: true }))),
+      h('label', { class: 'rev-campo' }, 'Disponibilidad', h('select', { class: 'n-talla-disp' }, h('option', { value: 'con-stock', text: 'Disponible' }), h('option', { value: 'consultar', text: 'Consultar disponibilidad', selected: true }))),
       h('button', { type: 'button', class: 'boton boton--secundario boton--chico', text: 'Quitar talla', onclick: () => fila.remove() }))
     tallasLista.append(fila)
   }
@@ -1072,6 +1079,7 @@ async function iniciar() {
     estado.ajustesRepo = catalogo.ajustesRepo
     estado.codigosBaseRosa = catalogo.codigosBaseRosa
     estado.categorias = catalogo.categorias
+    estado.ronda = catalogo.ronda || null
     estado.originales = new Map(publicarCatalogo(estado.base, estado.ajustesRepo || undefined, { existeImagen: () => true }).todos.map(p => [p.sku, p]))
   } catch (e) {
     $('#cargando').textContent = `No se pudo cargar el catálogo: ${e.message}`
@@ -1080,6 +1088,16 @@ async function iniciar() {
   recalcular()
   prepararFiltros()
   $('#cargando').hidden = true
+  if (estado.ronda?.foco && estado.categorias.some(c => c.id === estado.ronda.foco)) {
+    $('#filtro-categoria').value = estado.ronda.foco
+    actualizarOpcionesFiltros()
+    pintarPestanasCategoria()
+  }
+  if (estado.ronda?.titulo) {
+    $('#ronda').hidden = false
+    $('#ronda-titulo').textContent = estado.ronda.titulo
+    $('#ronda-texto').textContent = estado.ronda.texto || ''
+  }
   cambiarPestana(MI_DISPOSITIVO === 'Celular' ? 'fotos' : 'catalogo')
   pintarContadores()
   conectarEventos()

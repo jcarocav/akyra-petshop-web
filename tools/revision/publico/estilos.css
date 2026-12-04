@@ -75,6 +75,7 @@ main { padding: 16px var(--margen) 40px; background: var(--blanco); min-height: 
 .rev-marca--ok { color: var(--rev-verde); background: var(--rev-verde-suave); }
 .rev-marca--nuevo { color: #0b4f8a; background: #e5f0fb; }
 .rev-marca--oculto { color: #3f4a49; background: #eceff0; }
+.rev-marca--propuesta { color: #6b4d00; background: var(--amarillo-suave); border-style: dashed; }
 
 /* Dentro de la card */
 .rev-nombre { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -104,8 +105,11 @@ main { padding: 16px var(--margen) 40px; background: var(--blanco); min-height: 
 .rev-campo-interruptor { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; }
 .rev-interruptor { display: inline-flex; padding: 3px; border: 2px solid var(--borde-control); border-radius: 999px; background: var(--blanco); min-height: 48px; }
 .rev-interruptor__opcion { padding: 6px 14px; border-radius: 999px; font-weight: 700; color: var(--gris); }
-.rev-interruptor[aria-checked="true"] .rev-interruptor__opcion:first-child { background: var(--rev-verde); color: var(--blanco); }
-.rev-interruptor[aria-checked="false"] .rev-interruptor__opcion:last-child { background: var(--amarillo); color: var(--tinta); }
+/* Disponible = verde suave · Consultar disponibilidad = amarillo suave (los mismos tonos que tendrá la web) */
+.rev-interruptor[aria-checked="true"] .rev-interruptor__opcion:first-child { background: var(--rev-verde-suave); color: var(--rev-verde); box-shadow: inset 0 0 0 2px var(--rev-verde); }
+.rev-interruptor[aria-checked="false"] .rev-interruptor__opcion:last-child { background: var(--amarillo-suave); color: var(--rev-amarillo-texto); box-shadow: inset 0 0 0 2px #c79a1e; }
+/* Vista previa del aviso "Disponible" en la card (verde suave, texto real) */
+.estado-stock--disponible { background: var(--rev-verde-suave); color: var(--rev-verde); }
 
 /* ---------- Fotos por sacar ---------- */
 .fotos-contador { font-family: var(--fuente-titulos); font-size: 1.3rem; }
@@ -174,3 +178,8 @@ main { padding: 16px var(--margen) 40px; background: var(--blanco); min-height: 
 
 /* "− 1 +" de la vista previa: mismo tamaño que el campo de la web */
 .rev-cantidad { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Aviso de la ronda de revisión (ronda.json) */
+.rev-ronda { background: var(--turquesa-suave); border: 2px solid var(--turquesa-texto); border-radius: var(--radio); padding: 12px 16px; margin-bottom: 14px; }
+.rev-ronda p { margin: 0; }
+.rev-ronda__titulo { font-family: var(--fuente-titulos); font-size: 1.2rem; color: var(--turquesa-texto); }

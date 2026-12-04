@@ -1,8 +1,8 @@
 # Maskotería Akyra · sitio web — reglas para Claude Code
 
 Sitio estático (HTML/CSS/JS puro, sin framework) de la tienda de mascotas Maskotería Akyra, Punta Arenas.
-3 sucursales: Casa Matriz (Av. José Martínez de Aldunate 1431), Hornillas 080 y Las Lengas
-(Av. Circunvalación Ramón Cañas 340). Dueña: Rosa. WhatsApp de pedidos: +56 9 8696 9111 (`config.js`).
+2 sucursales: Casa Matriz (Av. José Martínez de Aldunate 1431, Local A) y Hornillas (Hornillas 080, Local A).
+Las Lengas cerró en diciembre 2026 (sus productos se repartieron entre las otras dos; siguen en el Excel). Dueña: Rosa. WhatsApp de pedidos: +56 9 8696 9111 (`config.js`).
 Publicado en GitHub Pages: https://jcarocav.github.io/akyra-petshop-web/ (repo público `jcarocav/akyra-petshop-web`).
 
 ## Forma de trabajo (pedido del dueño)
@@ -53,17 +53,29 @@ Publicado en GitHub Pages: https://jcarocav.github.io/akyra-petshop-web/ (repo p
   el catálogo completo (con código de barras y fabricante) en `.tmp/catalogo-base.json` (fuera de git).
 - **Qué se publica** (`tools/catalogo/publicar.mjs`, mismas reglas en el generador, `aplicar-fotos.mjs` y la herramienta
   de revisión): (1) catálogo base → (2) **ajustes del catálogo** (`tools/catalogo/ajustes-catalogo.json`) → (3) regla:
-  - excluido ("Eliminar de la web") → no se publica;
+  - excluido ("Eliminar de la web") → no se publica, pero NO se borra: sigue en el Excel, en la base y en la herramienta
+    (la dueña puede volver a tener stock);
+  - categoría oculta (`categoriasOcultas` en los ajustes; hoy **Accesorios y Ropa**, pedido de la dueña) → no se publica,
+    ni aparece en menús, pestañas, inicio ni sitemap. Para volver a mostrarla: sacarla de `categoriasOcultas` y volver a
+    poner sus enlaces en `tools/parciales/cabecera.html`, `pie.html`, las pestañas de `catalogo.html` y las tarjetas del inicio;
+  - código de barras inventado en la tienda (`9999990…`) → no se publica, salvo granel y los SKU de
+    `excepcionesCodigoInventado` (revisados por la dueña). La serie `2000000000…` no se oculta por regla;
+  - accesorios y ropa de Mondo Mascota, Marben Pets, Leon Pet y Buen Amigo (también si están en otra categoría, por
+    ejemplo un arnés en Perros) → solo con foto exacta;
   - **Mondo Mascota** (y "Mundo Mascota", "… MONDO (código)"), **Marben Pets** (Marbenpets, Marben Pet, Wonder Dog/Cat/Pet)
     y **Leon Pet** (se revisan fabricante, marca y nombre) SIN ninguna foto → no se publica; con foto exacta o
     referencial sí. Al recibir foto (revisión o fotos propias) se publica solo al regenerar, sin cambiar reglas;
   - todas las demás marcas se publican tengan o no foto (sin foto = imagen de relleno con el logo).
   El stock ya NO oculta nada. Sitemap, destacados, categorías y buscador usan solo lo publicado.
-- **Disponibilidad** (único aviso): stock 0 o sin cantidad registrada → "Consultar disponibilidad" (amarillo, texto real);
-  con stock → sin aviso. Nunca se muestran unidades. Las tallas aparecen todas; la talla sin stock muestra el aviso al
+- **Disponibilidad**: stock 0 o sin cantidad registrada → "Consultar disponibilidad" (amarillo suave, texto real);
+  con stock → "Disponible" (verde suave). Nunca se muestran unidades. Las tallas aparecen todas; la talla sin stock muestra el aviso al
   elegirla. Carrito sin tope por stock (máximo por pedido: 99 unidades / 50 kg, solo contra errores de tipeo); las líneas
   "consultar" se compran igual y en WhatsApp terminan en "(consultar disponibilidad)".
 - Tallas: variantes que solo difieren en la talla son una card con selector; cada talla tiene su SKU, precio y disponibilidad.
+- Nombres de alimentos (Perros, Gatos, Otras mascotas, Granel): el peso en gramos siempre como "Gr" (`nombreConGramos` en
+  `publicar.mjs`: "85 g", "90gr" → "85 Gr", "90 Gr").
+- Contacto: además del formulario de correo, `contactenos.html#recomendar` ("¿No encontraste un producto? Recomiéndanos
+  traerlo") arma un mensaje de WhatsApp a la tienda (`js/pagina-contacto.mjs`). Se enlaza desde el catálogo sin resultados y el pie.
 - Precio 1 o vacío = sin precio → "Consultar precio" + botón de WhatsApp. `descripcion` (opcional, desde los ajustes)
   se muestra en la ficha y en la card.
 - Partes comunes de las páginas en `tools/parciales/` (se copian con `npm run paginas`). JS en `js/*.mjs` (módulos).
@@ -81,7 +93,8 @@ producto excluido no vuelve al regenerar, y un texto, precio, foto o disponibili
   "agregados":   [ { "sku" (opcional: se genera), "codigo", "nombre", "marca", "categoria", "subcategoria", "precio" | "tallas": [...],
                      "granel", "disponibilidad", "descripcion", "imagen", "imagenTipo" } ] }
 ```
-Hoy está vacío (no cambia nada). Después de `npm run catalogo` o `node tools/catalogo/aplicar-fotos.mjs` se aplica solo.
+Tiene además `categoriasOcultas` y `excepcionesCodigoInventado`. Lo escribe `tools/revision/aplicar-revision.mjs` al cerrar
+cada ronda de revisión. Después de `npm run catalogo` o `node tools/catalogo/aplicar-fotos.mjs` se aplica solo.
 
 ## Revisión del catálogo con Rosa (`tools/revision/`) — NO cambia el sitio
 - Abrir: doble clic en `REVISAR-CATALOGO.bat` (carpeta `akyra-petshop`). La primera vez instala con Python `rembg`
@@ -106,10 +119,18 @@ Hoy está vacío (no cambia nada). Después de `npm run catalogo` o `node tools/
   Fotos nuevas, Agregar), `Inventario_Mascoteria_Akyra_v54_precios.xlsx` (copia del inventario con los precios nuevos en
   la columna D de "Base Rosa (1004)" y los productos nuevos al final; se edita el XML de esa hoja: el original y las
   fórmulas no se tocan, Excel recalcula al abrir), `ajustes-catalogo.propuesto.json` y el resumen en `revision.json`.
-- **Aplicar después (otra tarea)**: copiar `revision-catalogo/fotos/*.webp` de los productos con foto nueva a
-  `assets/productos/<SKU>.webp` (y anotarlas como exactas en `fotos-progreso.json`), copiar
-  `ajustes-catalogo.propuesto.json` sobre `tools/catalogo/ajustes-catalogo.json` (juntándolo con lo que ya tenga),
-  correr `npm run catalogo` (con el Excel v54 si Rosa lo validó) y `npm run paginas`, y probar.
+- **Cerrar una ronda** (cuando Joaquín dice "terminamos"): con la herramienta cerrada,
+  `node tools/revision/aplicar-revision.mjs [--oficiales carpeta]`: junta revision.json con los ajustes, copia las fotos
+  nuevas a `assets/productos/` (antes buscar la imagen oficial en tiendas: `.tmp/catalogos` + `coincidencia.mjs`; si se
+  encuentra va en `--oficiales`, si no se usa la del celular), archiva la ronda en `revision-catalogo/rondas/<fecha>/` y deja
+  revision.json vacío. Luego `node tools/catalogo/aplicar-fotos.mjs`, `npm run paginas`, pruebas y "aprobado" para el merge.
+  Los productos nuevos reciben un SKU normal (CATEGORIA-MARCA-NNN).
+- **Foco de la ronda**: `revision-catalogo/ronda.json` (`{ titulo, foco, texto }`) hace que la herramienta abra en esa
+  categoría con un aviso arriba (ronda 2: Arenas). Botón destacado "+ Agregar producto nuevo (llegó a la tienda)".
+- Listas de la dueña fuera de la herramienta (precios por foto, pendientes): se cargan directo en los ajustes con un script
+  fechado (`tools/revision/cargar-lista-duena-2026-12-05.mjs`), sin tocar revision.json.
+- Lista de productos sin imagen para sacar fotos (`node tools/revision/lista-sin-imagen.mjs`): `revision-catalogo/productos-sin-imagen.xlsx` (y la pestaña
+  "Fotos por sacar", que ya no incluye eliminados, categorías ocultas ni códigos inventados).
 - Pruebas: `npx playwright test --project=revision` (catálogo de prueba `tests/fixtures/revision/`) y
   `tests/unit/revision.spec.mjs`. En CI la prueba de rembg se salta (no se instala); el código de barras sí corre.
 
@@ -174,11 +195,11 @@ Cómo funcionaba (referencia):
 - Subagente `security-reviewer` (`.claude/agents/`): revisión de seguridad del sitio estático.
 
 ## Secciones del inicio con contenido de terceros o dinámico
-- **Sucursales** (`js/sucursales.mjs`): los 3 mapas de Google se cargan cuando la sección se acerca a la pantalla
+- **Sucursales** (`js/sucursales.mjs`): los 2 mapas de Google se cargan cuando la sección se acerca a la pantalla
   (IntersectionObserver, `loading="lazy"`, altura reservada). Las fachadas de fondo cambian cada 3 s y la tarjeta se
   resalta (borde, resplandor y etiqueta "Foto de fondo"); pausa con botón, mouse o foco; con "reducir movimiento"
-  queda la primera fija. Fotos: `assets/img/lugares/` (Casa Matriz y Las Lengas son imágenes neutras: reemplazar
-  `casa-matriz.svg` / `las-lengas.svg` por la foto real, mismo nombre de `data-sucursal` en `index.html`).
+  queda la primera fija. Fotos: `assets/img/lugares/` (Casa Matriz es una imagen neutra: reemplazar
+  `casa-matriz.svg` por la foto real, mismo nombre de `data-sucursal` en `index.html`).
 - **Instagram** (`js/instagram.mjs`): feed de Elfsight (widget `4cc8cd0a-…`), script inyectado solo al acercarse la
   sección. Si no carga, queda el botón "Síguenos en Instagram". **CSP propia del inicio**
   (`tools/parciales/seguridad-inicio.html`): permite los dominios de Elfsight y `style-src 'unsafe-inline'` (lo usa el

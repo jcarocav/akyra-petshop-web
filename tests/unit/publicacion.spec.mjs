@@ -7,7 +7,7 @@ import { marcaConFotoObligatoria, publicarCatalogo } from '../../tools/catalogo/
 
 const RAIZ = resolve(import.meta.dirname, '..', '..')
 const FOTO = 'assets/productos/ACC-AMER-001.webp'
-const prod = (sku, extra = {}) => ({ id: sku.toLowerCase(), sku, nombre: `Producto ${sku}`, marca: 'Genérico', categoria: 'accesorios', subcategoria: 'Varios', precio: 1000, codigo: `780${sku.length}`, fabricante: '', nombreExcel: `PRODUCTO ${sku}`, ...extra })
+const prod = (sku, extra = {}) => ({ id: sku.toLowerCase(), sku, nombre: `Producto ${sku}`, marca: 'Genérico', categoria: 'perros', subcategoria: 'Snacks y premios', precio: 1000, codigo: `780${sku.length}`, fabricante: '', nombreExcel: `PRODUCTO ${sku}`, ...extra })
 
 const base = {
   productos: [
@@ -80,8 +80,8 @@ test('los ajustes ganan sobre el Excel: excluido no vuelve; precio, texto y disp
       'A-TALLAS': { tallas: { S: { precio: 3990, disponibilidad: 'con-stock' } } },
       'A-MONDO-SIN': { imagen: FOTO, imagenTipo: 'exacta' }
     },
-    agregados: [{ sku: 'NUEVO-001', codigo: '7801234567890', nombre: 'Producto Nuevo', marca: 'Leon Pet', categoria: 'Accesorios', precio: 5000, disponibilidad: 'consultar' },
-      { sku: 'NUEVO-002', codigo: '7801234567891', nombre: 'Otro Nuevo Leon Pet', marca: 'Leon Pet', categoria: 'Accesorios', precio: 5000, imagen: FOTO }]
+    agregados: [{ sku: 'NUEVO-001', codigo: '7801234567890', nombre: 'Producto Nuevo', marca: 'Leon Pet', categoria: 'Perros', precio: 5000, disponibilidad: 'consultar' },
+      { sku: 'NUEVO-002', codigo: '7801234567891', nombre: 'Otro Nuevo Leon Pet', marca: 'Leon Pet', categoria: 'Perros', precio: 5000, imagen: FOTO }]
   }
   // Se "regenera" dos veces desde la misma base (como si se volviera a leer el Excel): mismo resultado
   for (let vez = 0; vez < 2; vez++) {
@@ -104,7 +104,7 @@ test('los ajustes ganan sobre el Excel: excluido no vuelve; precio, texto y disp
 test('el catálogo publicado: ningún Mondo / Marben / Leon Pet usa la imagen de relleno', () => {
   const productos = JSON.parse(readFileSync(join(RAIZ, 'productos.json'), 'utf8')).productos
   const conMarca = productos.filter(marcaConFotoObligatoria)
-  expect(conMarca.length).toBeGreaterThan(50)
+  expect(conMarca.length).toBeGreaterThan(10)
   for (const p of conMarca) expect(p.imagen, p.sku).toBeTruthy()
   // En el PC del dueño (con el Excel) se revisa también con la columna fabricante
   const rutaBase = join(RAIZ, '.tmp', 'catalogo-base.json')
@@ -113,4 +113,45 @@ test('el catálogo publicado: ningún Mondo / Marben / Leon Pet usa la imagen de
     const todos = JSON.parse(readFileSync(rutaBase, 'utf8')).productos
     for (const p of todos.filter(x => publicados.has(x.sku) && marcaConFotoObligatoria(x))) expect(publicados.has(p.sku) && !!productos.find(x => x.sku === p.sku).imagen, p.sku).toBe(true)
   }
+})
+
+test('accesorios y ropa de Mondo, Marben, Leon Pet y Buen Amigo: solo con foto oficial (también si están en otra categoría)', async () => {
+  const { accesorioOculto } = await import('../../tools/catalogo/publicar.mjs')
+  const p = extra => ({ categoria: 'accesorios', nombre: 'Plato Doble', marca: 'Mondo Mascota', fabricante: 'Mondo Mascota', ...extra })
+  expect(accesorioOculto(p())).toBe('Mondo Mascota') // sin foto
+  expect(accesorioOculto(p({ imagen: 'x.webp', imagenTipo: 'referencial' }))).toBe('Mondo Mascota') // referencial no basta
+  expect(accesorioOculto(p({ imagen: 'x.webp', imagenTipo: 'exacta' }))).toBeNull() // foto oficial: se ve
+  expect(accesorioOculto(p({ categoria: 'ropa', marca: 'Marben Pets', fabricante: 'Marben Pets', nombre: 'Chaqueta Wonder Dog' }))).toBe('Marben Pets')
+  expect(accesorioOculto(p({ categoria: 'perros', nombre: 'Pechera XL (75251)', marca: 'Buen Amigo', fabricante: 'Buen Amigo' }))).toBe('Buen Amigo')
+  expect(accesorioOculto(p({ categoria: 'perros', nombre: 'Snack Tasty Farm Sabor Pollo', marca: 'Marben Pets', fabricante: 'Marben Pets' }))).toBeNull() // snack: regla normal
+  expect(accesorioOculto(p({ categoria: 'salud-higiene', nombre: 'Calming Collar', marca: 'Marben Pets' }))).toBeNull() // salud no cuenta
+  expect(accesorioOculto(p({ marca: 'Bioline', fabricante: 'Bioline' }))).toBeNull() // otras marcas: se publican igual
+})
+
+test('códigos de barras inventados (9999990…): no se publican, salvo el granel', async () => {
+  const { codigoInventado, publicarCatalogo } = await import('../../tools/catalogo/publicar.mjs')
+  expect(codigoInventado({ codigo: '9999990000051', categoria: 'perros' })).toBe(true)
+  expect(codigoInventado({ codigo: '9999990000015', categoria: 'granel', granel: true })).toBe(false)
+  expect(codigoInventado({ codigo: '7804100000686', categoria: 'gatos' })).toBe(false)
+  expect(codigoInventado({ categoria: 'gatos', tallas: [{ codigo: '9999990000074' }, { codigo: '9999990000075' }] })).toBe(true)
+  expect(codigoInventado({ categoria: 'gatos', tallas: [{ codigo: '9999990000074' }, { codigo: '7804100000686' }] })).toBe(false)
+  expect(codigoInventado({ codigo: null, categoria: 'gatos' })).toBe(false) // productos nuevos sin código: se publican
+  const r = publicarCatalogo({ productos: [
+    { id: 'x', sku: 'X-1', nombre: 'Sobre Inventado', marca: 'Wanpy', categoria: 'perros', subcategoria: 'Snacks', precio: 900, codigo: '9999990000051' },
+    { id: 'g', sku: 'G-1', nombre: 'Granel Inventado', marca: 'Fit', categoria: 'granel', subcategoria: 'Perro', precio: 2800, granel: true, codigo: '9999990000015' }
+  ], unidades: {} })
+  expect(r.todos.find(p => p.sku === 'X-1')).toMatchObject({ publicado: false, motivo: 'codigo-inventado' })
+  expect(r.todos.find(p => p.sku === 'G-1').publicado).toBe(true)
+  // "Eliminar de la web" solo oculta: el producto sigue en el catálogo base (no se borra)
+  const r2 = publicarCatalogo({ productos: [{ id: 'y', sku: 'Y-1', nombre: 'Y', marca: 'Z', categoria: 'perros', subcategoria: 'S', precio: 1000, codigo: '780' }], unidades: {} }, { excluidos: { 'Y-1': { motivo: 'sin stock' } } })
+  expect(r2.todos.find(p => p.sku === 'Y-1')).toMatchObject({ publicado: false, motivo: 'eliminado' })
+})
+
+test('alimentos: el peso en gramos siempre como "Gr"', async () => {
+  const { nombreConGramos } = await import('../../tools/catalogo/publicar.mjs')
+  expect(nombreConGramos('Sobre Felix, Sabor Atún 85 g', 'gatos')).toBe('Sobre Felix, Sabor Atún 85 Gr')
+  expect(nombreConGramos('Compota Wanpy 90gr', 'gatos')).toBe('Compota Wanpy 90 Gr')
+  expect(nombreConGramos('Snack Jerky 100g', 'perros')).toBe('Snack Jerky 100 Gr')
+  expect(nombreConGramos('Alimento X 1,5 Kg', 'perros')).toBe('Alimento X 1,5 Kg') // los kilos no cambian
+  expect(nombreConGramos('Shampoo 250 g', 'salud-higiene')).toBe('Shampoo 250 g') // solo alimentos
 })
