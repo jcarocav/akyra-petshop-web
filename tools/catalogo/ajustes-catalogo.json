@@ -1464,6 +1464,21 @@
   },
   "SAL-TOPK-002": {
    "precio": 850
+  },
+  "GAT-OMEG-001": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Salmón 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
+  },
+  "GAT-OMEG-002": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Atún 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
+  },
+  "GAT-OMEG-003": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Pollo 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
   }
  },
  "agregados": [
@@ -1794,6 +1809,42 @@
    "imagen": "assets/productos/NUEVO-MX8K8QBI8Z.webp",
    "imagenTipo": "exacta",
    "skuRevision": "NUEVO-MX8K8QBI8Z"
+  },
+  {
+   "codigo": null,
+   "disponibilidad": "con-stock",
+   "subcategoria": "Snacks y premios",
+   "nombre": "Snack Bravery Creamy Gato Sabor Atún y Espinaca, 4 Unidades",
+   "marca": "Bravery",
+   "categoria": "gatos",
+   "precio": 3250
+  },
+  {
+   "codigo": null,
+   "disponibilidad": "con-stock",
+   "subcategoria": "Snacks y premios",
+   "nombre": "Snack Bravery Creamy Gato Sabor Pollo y Zanahoria, 4 Unidades",
+   "marca": "Bravery",
+   "categoria": "gatos",
+   "precio": 3250
+  },
+  {
+   "codigo": null,
+   "disponibilidad": "con-stock",
+   "subcategoria": "Snacks y premios",
+   "nombre": "Snack Fit Formula Dental Stick Cuidado Dental, 7 Unidades 115 Gr",
+   "marca": "Fit Formula",
+   "categoria": "perros",
+   "precio": 1900
+  },
+  {
+   "codigo": null,
+   "disponibilidad": "con-stock",
+   "subcategoria": "Snacks y premios",
+   "nombre": "Snack Fit Formula Dental Mix Cuidado Dental con Menta 200 Gr",
+   "marca": "Fit Formula",
+   "categoria": "perros",
+   "precio": 5300
   }
  ]
 }

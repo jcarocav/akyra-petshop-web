@@ -60,7 +60,7 @@ const estado = {
   cambios: {}, pila: {}, version: 0,
   originales: new Map(), vista: [], porSku: new Map(),
   pestana: 'catalogo', mostrados: 48, editando: null, tallas: new Map(), // editando: SKU|campo del precio abierto; tallas: talla elegida en cada card
-  dialogoSku: null, subidas: new Set(), presencia: { PC: false, Celular: false }
+  dialogoSku: null, subidas: new Set(), presencia: { PC: false, Celular: false }, confirmar: []
 }
 const POR_PAGINA = 48
 const nombreCategoria = id => estado.categorias.find(c => c.id === id)?.nombre || id
@@ -465,6 +465,10 @@ function imagenesPendientes() {
 
 function filaPendiente(p) {
   const fila = filaFoto(p)
+  const propuesta = estado.confirmar?.find(f => f.sku === p.sku)
+  if (propuesta && propuesta.decision !== 'no-calza') {
+    fila.querySelector('.rev-foto-pendiente__datos').append(h('p', { class: 'rev-confirmar__aviso', text: propuesta.decision === 'usar' ? 'Foto de tienda confirmada: se publica en la próxima actualización.' : 'Hay una foto de tienda para confirmar en “Confirmar fotos”.' }))
+  }
   const google = `https://www.google.com/search?udm=2&hl=es-419&gl=cl&q=${encodeURIComponent(p.nombre)}`
   fila.querySelector('.rev-foto-pendiente__acciones').append(
     h('a', { class: 'boton boton--secundario', href: google, target: '_blank', rel: 'noopener', text: 'Buscar en Google' }))
@@ -472,7 +476,7 @@ function filaPendiente(p) {
 }
 
 function pintarPendientes() {
-  const palabras = normalizar($('#pendientes-buscar').value).split(/s+/).filter(Boolean)
+  const palabras = normalizar($('#pendientes-buscar').value).split(/\s+/).filter(Boolean)
   const marca = $('#pendientes-marca').value
   const todas = imagenesPendientes()
   const lista = todas.filter(p => (!marca || p.marca === marca) && (!palabras.length || palabras.every(w => textoBusqueda(p).includes(w))))
@@ -485,9 +489,60 @@ function pintarPendientes() {
   $('#pendientes-listas').replaceChildren(...grupos)
 }
 
+// ---------- Confirmar fotos (encontradas en tiendas; el dueño decide si van a la web) ----------
+const NOMBRE_DECISION = { usar: 'Sí, usar en la web', 'no-calza': 'No calza, la busco yo' }
+async function cargarConfirmar() {
+  try { estado.confirmar = (await api('/api/confirmar-fotos')).fotos } catch { estado.confirmar = [] }
+}
+
+function pintarContadorConfirmar() {
+  const sinDecidir = estado.confirmar.filter(f => !f.decision).length
+  $('#pestana-confirmar-n').textContent = `(${sinDecidir})`
+  const usar = estado.confirmar.filter(f => f.decision === 'usar').length
+  const noCalza = estado.confirmar.filter(f => f.decision === 'no-calza').length
+  $('#confirmar-contador').textContent = estado.confirmar.length
+    ? `${estado.confirmar.length} fotos · ${usar} para usar · ${noCalza} no calzan · ${sinDecidir} sin decidir`
+    : 'No hay fotos por confirmar.'
+}
+
+function tarjetaConfirmar(f) {
+  const botones = Object.entries(NOMBRE_DECISION).map(([decision, texto]) => h('button', {
+    type: 'button', class: `boton boton--secundario boton--chico rev-confirmar__${decision}`,
+    'aria-pressed': String(f.decision === decision), dataset: { decision },
+    onclick: () => decidirFoto(f.sku, f.decision === decision ? null : decision)
+  }, texto))
+  return h('li', { class: `rev-confirmar__item${f.decision ? ` rev-confirmar__item--${f.decision}` : ''}`, dataset: { sku: f.sku } },
+    h('img', { src: `/confirmar/${f.archivo}`, alt: `Foto encontrada para ${f.nombre}`, width: 220, height: 220, loading: 'lazy', class: 'rev-confirmar__foto' }),
+    h('p', { class: 'rev-confirmar__nombre', text: f.nombre }),
+    h('p', { class: 'rev-confirmar__sku', text: `${f.sku} · ${f.marca || 'sin marca'}` }),
+    h('p', { class: 'rev-confirmar__fuente' }, 'En la tienda: ', f.enlace ? h('a', { href: f.enlace, target: '_blank', rel: 'noopener noreferrer', text: f.titulo || f.fuente }) : h('span', { text: f.titulo || f.fuente })),
+    f.confirmaCodigo ? h('p', { class: 'rev-confirmar__ok', text: 'Calza el código de barras' }) : null,
+    f.duda ? h('p', { class: 'rev-confirmar__duda' }, h('strong', { text: 'Duda: ' }), f.duda) : null,
+    h('div', { class: 'rev-confirmar__acciones', role: 'group', 'aria-label': `¿Usar esta foto para ${f.nombre}?` }, ...botones))
+}
+
+function pintarConfirmar() {
+  pintarContadorConfirmar()
+  const filtro = $('#confirmar-filtro').value
+  const lista = estado.confirmar.filter(f => !filtro || (filtro === 'sin-decidir' ? !f.decision : filtro === 'duda' ? f.duda : f.decision === filtro))
+  $('#confirmar-lista').replaceChildren(...lista.map(tarjetaConfirmar))
+}
+
+async function decidirFoto(sku, decision) {
+  try {
+    await api('/api/confirmar-fotos', { metodo: 'POST', datos: { sku, decision } })
+    const f = estado.confirmar.find(x => x.sku === sku)
+    if (f) f.decision = decision
+    avisar(decision ? `Guardado: ${NOMBRE_DECISION[decision]}` : 'Decisión borrada')
+    pintarConfirmar()
+    if (estado.pestana === 'confirmar') $(`#confirmar-lista li[data-sku="${CSS.escape(sku)}"] button[data-decision="${decision || 'usar'}"]`)?.focus()
+  } catch (e) { avisar(e.message, { error: true }) }
+}
+
 function pintarPestana() {
   if (estado.pestana === 'catalogo') pintarLista()
   else if (estado.pestana === 'pendientes') pintarPendientes()
+  else if (estado.pestana === 'confirmar') pintarConfirmar()
   else pintarFotos()
 }
 
@@ -950,6 +1005,8 @@ function cambiarPestana(nombre) {
   $('#pestana-catalogo').setAttribute('aria-pressed', String(nombre === 'catalogo'))
   $('#pestana-fotos').setAttribute('aria-pressed', String(nombre === 'fotos'))
   $('#pestana-pendientes').setAttribute('aria-pressed', String(nombre === 'pendientes'))
+  $('#pestana-confirmar').setAttribute('aria-pressed', String(nombre === 'confirmar'))
+  $('#vista-confirmar').hidden = nombre !== 'confirmar'
   $('#vista-catalogo').hidden = nombre !== 'catalogo'
   $('#vista-fotos').hidden = nombre !== 'fotos'
   $('#vista-pendientes').hidden = nombre !== 'pendientes'
@@ -960,6 +1017,8 @@ function activarPantalla() {
   $('#pestana-catalogo').addEventListener('click', () => cambiarPestana('catalogo'))
   $('#pestana-fotos').addEventListener('click', () => cambiarPestana('fotos'))
   $('#pestana-pendientes').addEventListener('click', () => cambiarPestana('pendientes'))
+  $('#pestana-confirmar').addEventListener('click', () => cambiarPestana('confirmar'))
+  $('#confirmar-filtro').addEventListener('change', pintarConfirmar)
   $('#boton-conectar').addEventListener('click', dialogoConectar)
   $('#boton-nuevo').addEventListener('click', () => dialogoNuevo())
   $('#boton-exportar').addEventListener('click', exportar)
@@ -1082,6 +1141,11 @@ function conectarEventos() {
     const ev = JSON.parse(e.data)
     if (ev.tipo === 'hola') {
       if (ev.version !== estado.version) { await recargarEstado(); repintar() }
+    } else if (ev.tipo === 'confirmar') {
+      const f = estado.confirmar.find(x => x.sku === ev.sku)
+      if (f) f.decision = ev.decision
+      if (estado.pestana === 'confirmar') pintarConfirmar()
+      else pintarContadorConfirmar()
     } else if (ev.tipo === 'presencia') {
       estado.presencia = { PC: ev.PC, Celular: ev.Celular }
       pintarPresencia()
@@ -1113,7 +1177,7 @@ function conectarEventos() {
 async function iniciar() {
   activarPantalla()
   try {
-    const [catalogo] = await Promise.all([api('/api/catalogo'), recargarEstado()])
+    const [catalogo] = await Promise.all([api('/api/catalogo'), recargarEstado(), cargarConfirmar()])
     estado.base = catalogo.base
     estado.ajustesRepo = catalogo.ajustesRepo
     estado.codigosBaseRosa = catalogo.codigosBaseRosa
@@ -1139,6 +1203,7 @@ async function iniciar() {
   }
   cambiarPestana(MI_DISPOSITIVO === 'Celular' ? 'fotos' : 'catalogo')
   pintarContadores()
+  pintarContadorConfirmar()
   conectarEventos()
   if (MI_DISPOSITIVO === 'PC' && !sessionStorage.getItem('akyra_qr_visto') && !parametros.has('sin-qr')) {
     sessionStorage.setItem('akyra_qr_visto', '1')

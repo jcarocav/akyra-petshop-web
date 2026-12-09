@@ -38,7 +38,24 @@ const TIENDAS = [
   { id: 'petcity.cl', tipo: 'woo', base: 'https://petcity.cl' },
   { id: 'marbenpets.cl', tipo: 'woo', base: 'https://www.marbenpets.cl' },
   { id: 'topk9.cl', tipo: 'shopify', base: 'https://topk9.cl' },
-  { id: 'bpets.cl', tipo: 'shopify', base: 'https://bpets.cl' }
+  { id: 'bpets.cl', tipo: 'shopify', base: 'https://bpets.cl' },
+  // Agregadas el 09-12-2026 (listados públicos; varias son de las marcas que faltaban: Vip Cat, Bioline, Dragpharma, Vet Life)
+  { id: 'amigales.cl', tipo: 'shopify', base: 'https://www.amigales.cl' },
+  { id: 'petplanet.cl', tipo: 'shopify', base: 'https://www.petplanet.cl' },
+  { id: 'petsonline.cl', tipo: 'shopify', base: 'https://www.petsonline.cl' },
+  { id: 'mascotiendas.cl', tipo: 'woo', base: 'https://www.mascotiendas.cl' },
+  { id: 'bioline.cl', tipo: 'woo', base: 'https://www.bioline.cl' },
+  { id: 'biolinechile.cl', tipo: 'shopify', base: 'https://www.biolinechile.cl' },
+  { id: 'dragpharma.cl', tipo: 'woo', base: 'https://www.dragpharma.cl' },
+  { id: 'farmaciaveterinaria.cl', tipo: 'shopify', base: 'https://www.farmaciaveterinaria.cl' },
+  { id: 'huellitas.cl', tipo: 'woo', base: 'https://www.huellitas.cl' },
+  { id: 'mascotasfelices.cl', tipo: 'woo', base: 'https://www.mascotasfelices.cl' },
+  { id: 'petdelivery.cl', tipo: 'woo', base: 'https://www.petdelivery.cl' },
+  { id: 'petgo.cl', tipo: 'shopify', base: 'https://www.petgo.cl' },
+  { id: 'petsur.cl', tipo: 'woo', base: 'https://www.petsur.cl' },
+  { id: 'petvet.cl', tipo: 'shopify', base: 'https://www.petvet.cl' },
+  { id: 'vetlife.cl', tipo: 'shopify', base: 'https://www.vetlife.cl' },
+  { id: 'vipcat.cl', tipo: 'woo', base: 'https://www.vipcat.cl' }
 ]
 
 async function pedirJson(url) {
@@ -72,7 +89,8 @@ async function bajarTienda(t) {
 
 async function comandoBajar() {
   mkdirSync(CARPETA, { recursive: true })
-  for (const t of TIENDAS) {
+  const solo = arg('--solo', '')
+  for (const t of TIENDAS.filter(t => !solo || solo.split(',').includes(t.id))) {
     const filas = await bajarTienda(t)
     writeFileSync(join(CARPETA, `${t.id}.json`), JSON.stringify(filas))
     console.log(`${t.id}: ${filas.length} productos`)
