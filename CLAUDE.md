@@ -219,7 +219,7 @@ Cómo funcionaba (referencia):
   detiene con el mouse o el foco encima, con "reducir movimiento" y al elegir un punto (así cumple la pausa de WCAG 2.2.2).
   El h1 "Maskotería Akyra…" queda oculto a la vista (solo buscadores y lectores de pantalla). Cupón de Navidad: portada 2,
   `data-portada="navidad-cupon"` (sale sola el 26-12), imagen recortada sin fondo (rembg) `assets/hero/portada-navidad-{560,645}.webp`; original y recorte en `assets/originales/`.
-  Van de granel (portada 3): clase `hero__imagen--van` en `styles.css` (340 px de alto en computador, 146 px en celular),
+  Van de granel (portada 3): clase `hero__imagen--van` en `styles.css` (335 px de alto en computador, 146 px en celular),
   pegada al borde derecho del hero; `portada-granel-{640,1100,1600}.webp` (la de 1600 es para pantallas de alta densidad).
 - **Cinta de marcas**: se mueve siempre, sin botón de pausa (pedido del dueño); se detiene con el mouse o el foco encima
   y queda quieta con "reducir movimiento".
