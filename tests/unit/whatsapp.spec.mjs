@@ -12,7 +12,6 @@ const cliente = {
   telefono: '+56 9 1234 5678',
   entrega: 'despacho',
   direccion: 'Av. España 123, depto #4 & 5',
-  zona: { nombre: 'Zona urbana', valor: 2000 },
   pago: 'Transferencia',
   comentarios: 'Tocar el timbre 🐾\nGracias & saludos'
 }
@@ -24,11 +23,10 @@ test('formato chileno de pesos', () => {
   expect(formatoCLP(850)).toBe('$850')
 })
 
-test('totales con despacho', () => {
-  const t = calcularTotales(lineas, cliente.zona)
+test('totales: el despacho no se suma (lo confirma la tienda por WhatsApp)', () => {
+  const t = calcularTotales(lineas)
   expect(t.productos).toBe(850 * 3 + 3400 * 1.5 + 4500)
-  expect(t.despacho).toBe(2000)
-  expect(t.total).toBe(t.productos + 2000)
+  expect(t.total).toBe(t.productos)
 })
 
 test('el mensaje tiene encabezado, cada línea, total y datos del cliente', () => {
@@ -41,8 +39,10 @@ test('el mensaje tiene encabezado, cada línea, total y datos del cliente', () =
   expect(m).toContain('SKU GRA-NOMA-001 · 1,5 kg × $3.400/kg = $5.100')
   expect(m).toContain('3. 1 × Arnés Perro Leon Pet (talla M)')
   expect(m).toContain('Subtotal productos: $12.150')
-  expect(m).toContain('Despacho (zona urbana): $2.000')
-  expect(m).toContain('*Total: $14.150*')
+  expect(m).toContain('Despacho: valor a confirmar por la tienda')
+  expect(m).toContain('*Total (sin despacho): $12.150*')
+  expect(m).toContain('Entrega: Despacho a domicilio\n')
+  expect(m).not.toMatch(/zona|periferia|\$2\.000|\$3\.500/i)
   expect(m).toContain('Nombre: Ñandú Pérez & Cía #1 🐶')
   expect(m).toContain('Teléfono: +56 9 1234 5678')
   expect(m).toContain('Dirección: Av. España 123, depto #4 & 5')
@@ -53,7 +53,7 @@ test('el mensaje tiene encabezado, cada línea, total y datos del cliente', () =
 test('retiro en sucursal: sin despacho', () => {
   const m = construirMensaje({ lineas, fecha, cliente: { ...cliente, entrega: 'retiro', sucursal: { nombre: 'Hornillas', direccion: 'Hornillas 080' } } })
   expect(m).toContain('Entrega: Retiro en sucursal Hornillas (Hornillas 080)')
-  expect(m).not.toContain('Despacho (')
+  expect(m).not.toContain('Despacho:')
   expect(m).toContain('*Total: $12.150*')
 })
 
@@ -83,7 +83,7 @@ test('pedidos largos: formato compacto y nada se corta', () => {
   const decodificado = new URL(enlace).searchParams.get('text')
   expect(decodificado).toBe(texto)
   for (const l of muchas) expect(decodificado).toContain(l.sku)
-  expect(decodificado).toContain('*Total: ')
+  expect(decodificado).toContain('*Total (sin despacho): ')
   expect(decodificado).toContain('Nombre: Ñandú')
   // corto: formato normal; largo: compacto
   expect(enlacePedido({ numero: '56986969111', lineas, cliente, fecha }).enlace.length).toBeLessThan(LARGO_MAXIMO_ENLACE)

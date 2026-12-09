@@ -132,7 +132,7 @@
       <ul id="carrito-lista" class="carrito__lista" aria-label="Productos en el carrito"></ul>
       <div id="carrito-resumen" class="carrito__resumen" hidden>
         <p class="carrito__total"><span>Subtotal</span> <strong id="carrito-subtotal">$0</strong></p>
-        <p class="nota">Precios referenciales: el total final y el stock se confirman por WhatsApp. El despacho se calcula en el paso 2.</p>
+        <p class="nota">Precios referenciales: el total final y el stock se confirman por WhatsApp. El valor del despacho a domicilio te lo confirmamos por WhatsApp.</p>
         <p class="nota nota--destacada">Aceptamos transferencia, pago en sucursal o tarjeta a domicilio.</p>
       </div>
       <div class="carrito__acciones">
@@ -181,12 +181,6 @@
             <input id="pedido-direccion" name="direccion" type="text" autocomplete="address-line1" maxlength="160" aria-describedby="pedido-direccion-error">
             <p id="pedido-direccion-error" class="campo__error" hidden></p>
           </div>
-          <fieldset id="grupo-zona" class="campo grupo-opciones" aria-describedby="grupo-zona-error">
-            <legend>Zona de despacho *</legend>
-            <div class="opcion-radio"><input type="radio" id="zona-urbano" name="zona" value="urbano"><label for="zona-urbano">Zona urbana: $2.000</label></div>
-            <div class="opcion-radio"><input type="radio" id="zona-periferia" name="zona" value="periferia"><label for="zona-periferia">Periferia: $3.500</label></div>
-            <p id="grupo-zona-error" class="campo__error" hidden></p>
-          </fieldset>
         </div>
 
         <fieldset id="grupo-pago" class="campo grupo-opciones grupo-opciones--botones" aria-describedby="grupo-pago-error">
@@ -196,7 +190,7 @@
           <div class="opcion-radio"><input type="radio" id="pago-2" name="pago" value="Efectivo"><label for="pago-2">Efectivo</label></div>
           <p id="grupo-pago-error" class="campo__error" hidden></p>
         </fieldset>
-        <p id="nota-pago-despacho" class="nota nota--destacada" hidden>Para despacho a domicilio, transfiere al menos el valor del despacho (por si prefieres pagar el resto con tarjeta al llegar) o el total de tu pedido.</p>
+        <p id="nota-pago-despacho" class="nota nota--destacada" hidden>El valor del despacho depende de tu dirección: te lo confirmamos por WhatsApp junto con el total de tu pedido.</p>
 
         <div class="campo">
           <label for="pedido-comentarios">Comentarios (opcional)</label>
@@ -293,7 +287,7 @@
     <ul class="atajos__lista">
       <li><a class="atajo" data-whatsapp href="https://wa.me/56986969111" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#message-circle"></use></svg><span><strong>¿Necesitas ayuda?</strong> Escríbenos por WhatsApp<span class="visualmente-oculto"> (se abre en una pestaña nueva)</span></span></a></li>
       <li><a class="atajo" href="#sucursales"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#map-pin"></use></svg><span><strong>2 sucursales</strong> en Punta Arenas, retiro gratis</span></a></li>
-      <li><a class="atajo" href="politica-despacho-retiro.html"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#truck"></use></svg><span><strong>Despacho a domicilio</strong> $2.000 urbano · $3.500 periferia</span></a></li>
+      <li><a class="atajo" href="politica-despacho-retiro.html"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#truck"></use></svg><span><strong>Despacho a domicilio</strong> valor según tu sector, por WhatsApp</span></a></li>
     </ul>
   </section>
 

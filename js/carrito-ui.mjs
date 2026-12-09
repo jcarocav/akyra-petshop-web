@@ -141,15 +141,12 @@ function leerCliente() {
   const form = $('#form-pedido')
   const entrega = form.querySelector('[name="entrega"]:checked')?.value || 'retiro'
   const sucursal = CONFIG.sucursales.find(s => s.id === $('#pedido-sucursal').value) || null
-  const zonaId = form.querySelector('[name="zona"]:checked')?.value || ''
   return {
     nombre: textoSeguro($('#pedido-nombre').value, 80),
     telefono: textoSeguro($('#pedido-telefono').value, 20),
     entrega,
     sucursal,
     direccion: textoSeguro($('#pedido-direccion').value, 160),
-    zonaId,
-    zona: CONFIG.despacho[zonaId] || null,
     pago: form.querySelector('[name="pago"]:checked')?.value || '',
     comentarios: textoSeguro($('#pedido-comentarios').value, 400, { multilinea: true })
   }
@@ -159,7 +156,7 @@ function guardarCliente() {
   const c = leerCliente()
   almacen.guardar(CLAVE_CLIENTE, {
     nombre: c.nombre, telefono: c.telefono, entrega: c.entrega, sucursal: c.sucursal?.id || '',
-    direccion: c.direccion, zona: c.zonaId, pago: c.pago
+    direccion: c.direccion, pago: c.pago
   }, true)
 }
 
@@ -176,7 +173,6 @@ function restaurarCliente() {
     if (r) r.checked = true
   }
   marcar('entrega', c.entrega)
-  marcar('zona', c.zona)
   marcar('pago', c.pago)
 }
 
@@ -190,11 +186,10 @@ function sincronizarEntrega() {
 
 function pintarTotalesPedido() {
   const c = $('#form-pedido') ? leerCliente() : null
-  const despacho = c && c.entrega === 'despacho' ? c.zona : null
-  const t = calcularTotales(carrito.obtenerLineas(), despacho)
+  const t = calcularTotales(carrito.obtenerLineas())
   const poner = (sel, v) => { const el = $(sel); if (el) el.textContent = v }
   poner('#pedido-subtotal', formatoCLP(t.productos))
-  poner('#pedido-despacho', c && c.entrega === 'despacho' ? (despacho ? formatoCLP(despacho.valor) : 'Elige la zona') : 'Gratis (retiro)')
+  poner('#pedido-despacho', c && c.entrega === 'despacho' ? 'Se confirma por WhatsApp' : 'Gratis (retiro)')
   poner('#pedido-total', formatoCLP(t.total))
 }
 
@@ -203,7 +198,6 @@ const REGLAS = [
   { campo: '#pedido-telefono', validar: c => /^\+?[\d\s-]{8,16}$/.test(c.telefono) && c.telefono.replace(/\D/g, '').length >= 8, mensaje: 'Escribe un teléfono válido (por ejemplo +56 9 1234 5678).' },
   { campo: '#pedido-sucursal', si: c => c.entrega === 'retiro', validar: c => !!c.sucursal, mensaje: 'Elige la sucursal de retiro.' },
   { campo: '#pedido-direccion', si: c => c.entrega === 'despacho', validar: c => c.direccion.length >= 5, mensaje: 'Escribe la dirección de despacho.' },
-  { campo: '#zona-urbano', grupo: '#grupo-zona', si: c => c.entrega === 'despacho', validar: c => !!c.zona, mensaje: 'Elige la zona de despacho.' },
   { campo: '#pago-0', grupo: '#grupo-pago', validar: c => !!c.pago, mensaje: 'Elige el método de pago.' }
 ]
 

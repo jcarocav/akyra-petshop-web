@@ -22,7 +22,7 @@ El cliente elige cuántos kilos quiere (escribe los kilos, por ejemplo 1,3, o us
 No hay pago en línea. El cliente arma su pedido en el carrito (cantidad, talla o kilos), completa sus datos y el sitio abre WhatsApp con el pedido escrito; el cliente aprieta "Enviar" y la tienda confirma stock, total y entrega. Pago: transferencia, tarjeta débito/crédito o efectivo.
 
 ## Despacho y retiro
-- Despacho a domicilio en Punta Arenas: $2.000 zona urbana, $3.500 periferia.
+- Despacho a domicilio en Punta Arenas: el valor depende del sector y la tienda lo confirma por WhatsApp junto con el total.
 - Retiro gratis en cualquiera de las 2 sucursales.
 - Detalle: /politica-despacho-retiro.html
 
