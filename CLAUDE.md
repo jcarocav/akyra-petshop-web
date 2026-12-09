@@ -212,8 +212,7 @@ Cómo funcionaba (referencia):
   (los crea `iniciarHero` en `js/app.mjs`, uno por portada vigente; sin flechas ni botón de pausa, pedido del dueño). Se
   detiene con el mouse o el foco encima, con "reducir movimiento" y al elegir un punto (así cumple la pausa de WCAG 2.2.2).
   El h1 "Maskotería Akyra…" queda oculto a la vista (solo buscadores y lectores de pantalla). Cupón de Navidad: portada 2,
-  `data-portada="navidad-cupon"` (sale sola el 26-12), imagen `assets/hero/portada-navidad-{640,1100}.webp` con marco
-  (`hero__imagen--escena`, para fotos con fondo propio); original en `assets/originales/`.
+  `data-portada="navidad-cupon"` (sale sola el 26-12), imagen recortada sin fondo (rembg) `assets/hero/portada-navidad-{560,645}.webp`; original y recorte en `assets/originales/`.
 - **Cinta de marcas**: se mueve siempre, sin botón de pausa (pedido del dueño); se detiene con el mouse o el foco encima
   y queda quieta con "reducir movimiento".
 - Reglas: solo decoración (SVG locales con `aria-hidden`, sin clics: `pointer-events: none`), no cambia los colores

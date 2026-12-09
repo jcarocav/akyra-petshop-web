@@ -620,8 +620,6 @@ main:focus { outline: none; }
 .hero__punto[aria-current="true"]:hover::before { background: var(--blanco); }
 .hero__punto:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 0; }
 @media (prefers-reduced-motion: reduce) { .hero__punto::before { transition: none; } }
-/* Escena con fondo propio (no recorte): esquinas redondeadas y marco blanco suave */
-.hero__imagen--escena { max-height: 160px; border-radius: 16px; border: 3px solid rgba(255, 255, 255, .9); align-self: center; margin-bottom: 40px; }
 @media (min-width: 860px) {
   .hero__contenido { padding-top: 36px; }
   .hero__diapositivas { min-height: 0; }
@@ -630,7 +628,6 @@ main:focus { outline: none; }
   .hero__texto { align-self: center; padding-bottom: 54px; }
   .hero__imagen { max-height: 352px; }
   .hero__imagen--ancha { max-height: 300px; }
-  .hero__imagen--escena { max-height: 290px; margin-bottom: 36px; }
 }
 
 /* Atajos (ayuda rápida) */

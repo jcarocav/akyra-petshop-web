@@ -84,7 +84,7 @@ test('Navidad: la portada 2 es el cupón, sobre el magenta del hero y con su ilu
   await expect(cupon.locator('.hero__resalte')).toHaveText('Navidad!')
   await expect(cupon.getByRole('link', { name: 'Ver nuestras sucursales' })).toHaveAttribute('href', '#sucursales')
   const imagen = cupon.locator('img')
-  await expect(imagen).toHaveAttribute('src', /portada-navidad-640\.webp$/)
+  await expect(imagen).toHaveAttribute('src', /portada-navidad-560\.webp$/)
   await expect.poll(() => imagen.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true)
   const r = await page.evaluate(() => {
     const d = document.querySelector('.hero__diapositiva.activa')
