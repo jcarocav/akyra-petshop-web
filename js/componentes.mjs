@@ -37,7 +37,7 @@ export function imagenProducto(producto, { prioridad = false, tamano = 400 } = {
     })
   }
   return h('div', { class: 'foto-pendiente', role: 'img', 'aria-label': `${alt} (foto no disponible)` },
-    h('img', { src: 'assets/logo/logo-akyra-recortado.svg', alt: '', width: 976, height: 330, class: 'foto-pendiente__logo', loading: 'lazy' }),
+    h('img', { src: 'assets/logo/logo-akyra-2026.svg', alt: '', width: 1703, height: 576, class: 'foto-pendiente__logo', loading: 'lazy' }),
     h('span', { class: 'foto-pendiente__texto', 'aria-hidden': 'true', text: producto.nombre })
   )
 }

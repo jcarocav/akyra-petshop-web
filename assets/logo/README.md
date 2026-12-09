@@ -1,7 +1,8 @@
-# Carpeta del logo
+# Logo de Maskotería Akyra
 
-Pon aquí el logo de Patitas:
-
-- `logo.svg` (preferido) o `logo.png` con fondo transparente.
-
-Se usa en el navbar y en el footer. El footer tiene fondo oscuro (marrón cálido), así que si el logo es de un solo color, que sea una versión clara para que se vea bien ahí. En el navbar el fondo es claro (crema), así que si tienes una versión oscura del logo, úsala ahí — o dime y dejamos dos versiones distintas en el código si hace falta.
+- `logo-akyra-2026.svg`: logo actual (diciembre 2026). Letras "AKYRA" blancas: va sobre fondo turquesa
+  (cabecera, recuadro del pie e imagen de relleno de los productos sin foto).
+- Para cambiarlo: dejar el SVG nuevo aquí con otro nombre, cambiar la ruta en `tools/parciales/cabecera.html`,
+  `tools/parciales/pie.html`, `js/componentes.mjs` y la herramienta de revisión, correr `npm run paginas` y rehacer la
+  imagen para compartir con `node tools/og/construir-og.mjs`. (Nombre nuevo = nadie ve el logo viejo por la caché.)
+- Los logos anteriores y el original del nuevo están en `assets/originales/` (no se publican).

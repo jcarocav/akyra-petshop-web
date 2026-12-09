@@ -240,7 +240,7 @@ function bloqueFoto(p) {
     media.append(h('img', { src: url, alt: p.nombre + (p.imagenTipo === 'referencial' && !f ? ' (imagen referencial)' : ''), loading: 'lazy', decoding: 'async', width: 400, height: 400, class: 'producto-foto' }))
   } else {
     media.append(h('div', { class: 'foto-pendiente', role: 'img', 'aria-label': `${p.nombre} (sin foto)` },
-      h('img', { src: '/repo/assets/logo/logo-akyra-recortado.svg', alt: '', width: 976, height: 330, class: 'foto-pendiente__logo', loading: 'lazy' }),
+      h('img', { src: '/repo/assets/logo/logo-akyra-2026.svg', alt: '', width: 1703, height: 576, class: 'foto-pendiente__logo', loading: 'lazy' }),
       h('span', { class: 'foto-pendiente__texto', 'aria-hidden': 'true', text: p.nombre })))
   }
   if (sinPrecio(p)) media.append(h('span', { class: 'insignia insignia--consultar insignia--flotante', 'aria-hidden': 'true', text: 'Consultar precio' }))
