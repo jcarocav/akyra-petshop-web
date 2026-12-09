@@ -988,6 +988,16 @@ main:focus { outline: none; }
   transform-origin: top center; animation: mecer 6s ease-in-out infinite alternate;
 }
 @keyframes mecer { from { transform: translateY(-1px) rotate(-.25deg); } to { transform: translateY(1px) rotate(.25deg); } }
+/* Luces de Navidad: tres capas de brillo (un tercio de las ampolletas cada una) sobre el cable; titilan a ritmos
+   distintos para que no se prendan todas juntas. Con "reducir movimiento" quedan encendidas, quietas. */
+.tema-guirnalda__luces {
+  position: absolute; inset: 0; background-repeat: repeat-x; background-size: auto 100%; background-position: top center;
+  animation: luces-titilar 1.7s ease-in-out infinite alternate;
+}
+.tema-guirnalda__luces--2 { animation-duration: 2.3s; animation-delay: -.9s; }
+.tema-guirnalda__luces--3 { animation-duration: 2.9s; animation-delay: -1.7s; }
+@keyframes luces-titilar { from { opacity: .1; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tema-guirnalda__luces { animation: none; opacity: .85; } }
 .tema-adorno {
   position: absolute; z-index: 0; pointer-events: none; height: auto;
   animation: flotar 5s ease-in-out infinite alternate;
@@ -1010,6 +1020,17 @@ main:focus { outline: none; }
 .tema-nieve::after { background-image: url("assets/temas/nieve-cerca.svg"); background-position: 140px 60px; }
 @keyframes nieve-caer { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 320px, 0); } }
 @keyframes nieve-viento { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+/* Destellos amarillos entre la nieve (js/temas.mjs los ubica al azar y los cambia de lugar en cada vuelta) */
+.tema-destello {
+  position: absolute; width: var(--tam, 22px); height: var(--tam, 22px); margin: calc(var(--tam, 22px) / -2) 0 0 calc(var(--tam, 22px) / -2);
+  background: url("assets/temas/destello.svg") center / contain no-repeat; opacity: 0;
+  animation: destello 8s ease-in-out infinite;
+}
+@keyframes destello {
+  0%, 72% { opacity: 0; transform: scale(.2) rotate(0deg); }
+  80% { opacity: 1; transform: scale(1) rotate(45deg); }
+  90%, 100% { opacity: 0; transform: scale(.3) rotate(90deg); }
+}
 .con-nieve .seccion--suave { background: rgba(0, 176, 163, .065); }
 @media (prefers-reduced-motion: reduce) { .tema-nieve { display: none; } }
 @media print { .tema-nieve { display: none; } }

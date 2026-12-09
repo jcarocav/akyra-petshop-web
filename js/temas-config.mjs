@@ -43,7 +43,10 @@ export const TEMAS = [
     id: 'navidad', nombre: 'Navidad', prioridad: 50,
     fechas: { desde: '12-01', hasta: '12-25' },
     decoracion: { guirnalda: 'assets/temas/navidad-guirnalda.svg', hero: 'assets/temas/navidad-hero.svg' },
+    // Luces del árbol: brillos que titilan sobre la guirnalda (tools/temas/construir-temas.mjs, styles.css .tema-guirnalda__luces)
+    luces: ['assets/temas/navidad-luces-1.svg', 'assets/temas/navidad-luces-2.svg', 'assets/temas/navidad-luces-3.svg'],
     nieve: true, // copos cayendo detrás del contenido (styles.css .tema-nieve)
+    destellos: true, // destellos amarillos que aparecen de vez en cuando entre la nieve (.tema-destello)
     portada: { id: 'navidad-cupon' } // portada 2 del inicio: "Visítanos y obtén tu cupón…" (todo el tema)
   },
   {

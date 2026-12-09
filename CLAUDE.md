@@ -204,6 +204,12 @@ Cómo funcionaba (referencia):
   `index.html` una `hero__diapositiva` con `data-portada="<id>"` y `hidden`.
 - **Ver un tema sin esperar la fecha**: `?tema=halloween` (o el id que sea) en cualquier página; `?tema=ninguno`
   muestra el sitio sin tema.
+- **Luces de Navidad**: la guirnalda de Navidad es un cable con ampolletas de 6 colores (`navidad-guirnalda.svg`) más tres
+  capas de brillo (`luces` en el tema → `navidad-luces-{1,2,3}.svg`, `.tema-guirnalda__luces`) que titilan a ritmos distintos;
+  se dibujan con `lucesBase`/`lucesBrillo` en `tools/temas/construir-temas.mjs`. Con "reducir movimiento" quedan encendidas, quietas.
+- **Destellos** (`destellos: true`; hoy solo Navidad): estrellitas amarillas (`assets/temas/destello.svg`, de
+  `construir-nieve.mjs`) dentro de la capa de nieve; `js/temas.mjs` las pone al azar solo donde se ve el fondo y las cambia
+  de lugar en cada vuelta. Se ocultan junto con la nieve.
 - **Nieve** (`nieve: true` en el tema; hoy solo Navidad): capa fija `.tema-nieve` con dos mosaicos de copos
   (`assets/temas/nieve-*.svg`, se redibujan con `node tools/temas/construir-nieve.mjs`) que caen detrás del contenido
   (z-index -1); con nieve las secciones `.seccion--suave` pasan a turquesa translúcido para que se vea. Oculta con

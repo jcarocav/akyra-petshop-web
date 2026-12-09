@@ -4,6 +4,7 @@
 //   <tema>-guirnalda.svg : tramo de guirnalda que se repite a lo ancho (banderines y figuras)
 //   <tema>-hero.svg      : detalle para una esquina de la portada
 //   <tema>-pie.svg       : detalle para el pie (solo algunos temas)
+//   navidad-luces-N.svg  : brillos de las luces de Navidad (ver lucesBase / lucesBrillo)
 // La guirnalda de Fiestas Patrias es la original del sitio (no se dibuja aquí).
 // Uso: node tools/temas/construir-temas.mjs
 // Las fechas, prioridades y qué archivo usa cada tema están en js/temas-config.mjs.
@@ -58,6 +59,45 @@ function guirnalda({ colores, figuras = [], colorFigura = [] }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} 36" width="${ancho}" height="36">${piezas.join('')}</svg>\n`
 }
 
+// ---------- Luces de Navidad: cable con ampolletas de colores (como las del árbol) ----------
+// <tema>-guirnalda.svg es el cable con las ampolletas encendidas suave; <tema>-luces-1/2/3.svg son los brillos
+// (halo + ampolleta más clara) de cada tercio de las ampolletas. styles.css los superpone y los hace titilar a
+// ritmos distintos (.tema-guirnalda__luces), así no se prenden todas a la vez.
+const AMPOLLETAS = [
+  { base: '#d92b2b', brillo: '#ff5a4f' }, // rojo
+  { base: '#14a04a', brillo: '#3dff7f' }, // verde
+  { base: '#2563d9', brillo: '#5c9dff' }, // azul
+  { base: '#e0b000', brillo: '#ffe14d' }, // amarillo
+  { base: '#e86f00', brillo: '#ffa53d' }, // naranja
+  { base: '#c42fa8', brillo: '#ff6ee0' } // rosado
+]
+const ANCHO_LUCES = 180
+const CABLE = '#1f3d2b'
+const yCable = x => 7 + 4 * Math.cos((x / ANCHO_LUCES) * Math.PI * 2) // ondula y calza consigo mismo al repetirse
+function posicionesLuces() {
+  return AMPOLLETAS.map((a, i) => {
+    const x = 15 + i * 30
+    return { ...a, i, x, y: yCable(x), giro: i % 2 ? 10 : -10 }
+  })
+}
+const ampolleta = (color, claro) => `<path d="M0 3.2C-2.9 4.6-3.6 8.4-2.4 11.4-1.6 13.4-.6 14.6 0 15.2.6 14.6 1.6 13.4 2.4 11.4 3.6 8.4 2.9 4.6 0 3.2Z" fill="${color}"/>` +
+  `<ellipse cx="-1" cy="8" rx=".9" ry="2.2" fill="#fff" fill-opacity="${claro ? '.75' : '.35'}"/>`
+function lucesBase() {
+  const puntos = []
+  for (let x = 0; x <= ANCHO_LUCES; x += 6) puntos.push(`${x} ${yCable(x).toFixed(2)}`)
+  const cable = `<path d="M${puntos.join('L')}" stroke="${CABLE}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+  const focos = posicionesLuces().map(l => `<g transform="translate(${l.x} ${l.y.toFixed(2)}) rotate(${l.giro})"><rect x="-1.9" y="-.5" width="3.8" height="4" rx=".8" fill="${CABLE}"/>${ampolleta(l.base, false)}</g>`)
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ANCHO_LUCES} 36" width="${ANCHO_LUCES}" height="36">${cable}${focos.join('')}</svg>\n`
+}
+function lucesBrillo(grupo) {
+  const defs = []
+  const focos = posicionesLuces().filter(l => l.i % 3 === grupo).map(l => {
+    defs.push(`<radialGradient id="h${l.i}"><stop offset="0" stop-color="${l.brillo}" stop-opacity=".95"/><stop offset=".45" stop-color="${l.brillo}" stop-opacity=".45"/><stop offset="1" stop-color="${l.brillo}" stop-opacity="0"/></radialGradient>`)
+    return `<g transform="translate(${l.x} ${l.y.toFixed(2)}) rotate(${l.giro})"><circle cy="9.5" r="11" fill="url(#h${l.i})"/>${ampolleta(l.brillo, true)}</g>`
+  })
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ANCHO_LUCES} 36" width="${ANCHO_LUCES}" height="36"><defs>${defs.join('')}</defs>${focos.join('')}</svg>\n`
+}
+
 // ---------- Detalle de la portada: varias figuras en un recuadro de 160 x 120 ----------
 function composicion(elementos, { ancho = 160, alto = 120 } = {}) {
   const cuerpo = elementos.map(([figura, color, x, y, escala, giro]) => usar(figura, color, x, y, escala, giro)).join('')
@@ -77,7 +117,10 @@ const TEMAS = {
     hero: composicion([['patita', '#ffffff', 40, 40, 2, -15], ['corazon', '#ffd35c', 92, 70, 1.6, 8], ['patita', '#ffffff', 135, 96, 1.4, 20]])
   },
   navidad: {
-    guirnalda: guirnalda({ colores: ['#c8102e', '#1e7a46', '#f2c94c'], figuras: ['bola', 'estrella'], colorFigura: ['#c8102e', '#f2c94c'] }),
+    guirnalda: lucesBase(),
+    'luces-1': lucesBrillo(0),
+    'luces-2': lucesBrillo(1),
+    'luces-3': lucesBrillo(2),
     hero: composicion([['estrella', '#ffd35c', 120, 26, 2.2, 0], ['bola', '#1e7a46', 50, 70, 2, -8], ['bola', '#ffffff', 98, 88, 1.6, 10], ['patita', '#ffffff', 150, 92, 0.9, 15]])
   },
   'ano-nuevo': {

@@ -62,11 +62,23 @@ test('Navidad: guirnalda, adorno y nieve detrás del contenido (sin nieve con "r
   await expect(nieve).toHaveAttribute('aria-hidden', 'true')
   await expect(nieve).toHaveCSS('pointer-events', 'none')
   await expect(nieve).toHaveCSS('z-index', '-1')
+  // Luces de colores sobre la guirnalda: tres capas de brillo que titilan a ritmos distintos
+  const luces = page.locator('.tema-guirnalda .tema-guirnalda__luces')
+  await expect(luces).toHaveCount(3)
+  const ritmos = await luces.evaluateAll(capas => capas.map(c => getComputedStyle(c).animationDuration))
+  expect(new Set(ritmos).size).toBe(3)
+  // Destellos amarillos dentro de la capa de nieve (detrás del contenido, sin clics)
+  const destellos = nieve.locator('.tema-destello')
+  expect(await destellos.count()).toBeGreaterThanOrEqual(5)
+  await expect(destellos.first()).toHaveCSS('background-image', /destello\.svg/)
   // No tapa nada: los clics llegan al contenido
   await page.locator('#boton-carrito').click()
   await expect(page.locator('#carrito')).toBeVisible()
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(nieve).toBeHidden()
+  // Con "reducir movimiento" las luces quedan encendidas y quietas
+  await expect(luces.first()).toHaveCSS('animation-name', 'none')
+  await expect(luces.first()).toHaveCSS('opacity', '0.85')
   // Otros temas no traen nieve
   await abrirEn(page, '2026-10-15T12:00:00-03:00')
   await expect(page.locator('.tema-nieve')).toHaveCount(0)

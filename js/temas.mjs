@@ -92,6 +92,41 @@ function adorno(src, clase) {
   return img
 }
 
+// Destellos amarillos: aparecen y se apagan en lugares al azar, solo donde se ve el fondo (los espacios libres entre
+// secciones y cards: la capa está detrás del contenido). Al terminar cada vuelta (ya invisibles) cambian de lugar.
+const TAPA_EL_FONDO = 'a, button, img, input, select, textarea, p, h1, h2, h3, li, header, footer, nav, form, .hero, .atajos, .tarjeta, .categoria, .pie, [class*="mapa"]'
+function lugarLibre() {
+  const azar = (min, max) => min + Math.random() * (max - min)
+  let x = 0, y = 0
+  for (let intento = 0; intento < 8; intento++) {
+    x = azar(3, 97)
+    y = azar(5, 95)
+    const debajo = document.elementFromPoint((x / 100) * window.innerWidth, (y / 100) * window.innerHeight)
+    if (!debajo || !debajo.closest(TAPA_EL_FONDO)) break
+  }
+  return { x, y }
+}
+function agregarDestellos(capa) {
+  const azar = (min, max) => min + Math.random() * (max - min)
+  const ubicar = d => {
+    const { x, y } = lugarLibre()
+    d.style.left = `${x.toFixed(1)}%`
+    d.style.top = `${y.toFixed(1)}%`
+    d.style.setProperty('--tam', `${Math.round(azar(22, 38))}px`)
+  }
+  const cantidad = window.innerWidth < 720 ? 9 : 18
+  for (let i = 0; i < cantidad; i++) {
+    const d = document.createElement('span')
+    d.className = 'tema-destello'
+    ubicar(d)
+    const duracion = azar(5, 11)
+    d.style.animationDuration = `${duracion.toFixed(1)}s`
+    d.style.animationDelay = `-${azar(0, duracion).toFixed(1)}s`
+    d.addEventListener('animationiteration', () => ubicar(d))
+    capa.append(d)
+  }
+}
+
 export function aplicarTemas({ ahora = new Date(), busqueda = location.search } = {}) {
   const resultado = temasDelDia(fechaChile(ahora), { forzado: temaDesdeUrl(busqueda) })
   const { principal, detalles } = resultado
@@ -104,6 +139,13 @@ export function aplicarTemas({ ahora = new Date(), busqueda = location.search } 
     tira.className = 'tema-guirnalda'
     tira.setAttribute('aria-hidden', 'true')
     tira.style.backgroundImage = `url("${guirnalda}")`
+    // Luces (Navidad): una capa de brillo por cada tercio de las ampolletas; titilan a ritmos distintos (CSS)
+    ;(principal.luces || []).forEach((src, n) => {
+      const capa = document.createElement('span')
+      capa.className = `tema-guirnalda__luces tema-guirnalda__luces--${n + 1}`
+      capa.style.backgroundImage = `url("${src}")`
+      tira.append(capa)
+    })
     main.prepend(tira)
     raiz.classList.add('con-guirnalda')
   }
@@ -114,6 +156,7 @@ export function aplicarTemas({ ahora = new Date(), busqueda = location.search } 
     nieve.setAttribute('aria-hidden', 'true')
     document.body.prepend(nieve)
     raiz.classList.add('con-nieve')
+    if (principal.destellos) agregarDestellos(nieve)
   }
   const hero = document.querySelector('.hero')
   if (hero) {

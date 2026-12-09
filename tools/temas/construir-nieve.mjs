@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ============================================================
 // NIEVE DE NAVIDAD — dibuja los dos mosaicos de copos que caen detrás del contenido
-// (assets/temas/nieve-cerca.svg y nieve-lejos.svg). Se repiten en la pantalla y se mueven
+// (assets/temas/nieve-cerca.svg y nieve-lejos.svg) y el destello amarillo (destello.svg). Se repiten en la pantalla y se mueven
 // con CSS (.tema-nieve en styles.css), así que cada mosaico debe calzar consigo mismo:
 // ningún copo toca el borde. Mismo resultado en cada corrida (semilla fija).
 // Uso: node tools/temas/construir-nieve.mjs
@@ -52,4 +52,11 @@ function mosaico({ semilla, cantidad, rMin, rMax, estrellas }) {
 
 writeFileSync(join(DESTINO, 'nieve-cerca.svg'), mosaico({ semilla: 2512, cantidad: 9, rMin: 2.4, rMax: 3.8, estrellas: 3 }))
 writeFileSync(join(DESTINO, 'nieve-lejos.svg'), mosaico({ semilla: 1225, cantidad: 16, rMin: 1.2, rMax: 2.2, estrellas: 0 }))
-console.log('nieve-cerca.svg y nieve-lejos.svg listos en assets/temas/')
+// Destello amarillo (estrella de 4 puntas con halo): aparece de vez en cuando entre la nieve (.tema-destello)
+const DESTELLO = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-20 -20 40 40">' +
+  '<defs><radialGradient id="h"><stop offset="0" stop-color="#ffe680" stop-opacity=".9"/><stop offset=".35" stop-color="#ffc21a" stop-opacity=".4"/><stop offset="1" stop-color="#ffc21a" stop-opacity="0"/></radialGradient></defs>' +
+  '<circle r="20" fill="url(#h)"/>' +
+  '<path d="M0-17C1.2-4 4-1.2 17 0 4 1.2 1.2 4 0 17-1.2 4-4 1.2-17 0-4-1.2-1.2-4 0-17Z" fill="#ffd21f"/>' +
+  '<path d="M0-8C.5-2 2-.5 8 0 2 .5.5 2 0 8-.5 2-2 .5-8 0-2-.5-.5-2 0-8Z" fill="#fffbe6"/></svg>\n'
+writeFileSync(join(DESTINO, 'destello.svg'), DESTELLO)
+console.log('nieve-cerca.svg, nieve-lejos.svg y destello.svg listos en assets/temas/')
