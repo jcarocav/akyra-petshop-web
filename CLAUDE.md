@@ -4,7 +4,8 @@ Sitio estático (HTML/CSS/JS puro, sin framework) de la tienda de mascotas Masko
 2 sucursales: Casa Matriz (Av. José Martínez de Aldunate 1431, Local A) y Hornillas (Hornillas 080, Local A).
 Las Lengas cerró en diciembre 2026 (sus productos se repartieron entre las otras dos; siguen en el Excel). Dueña: Rosa. WhatsApp de pedidos: +56 9 8696 9111 (`config.js`).
 Publicado en **https://maskoteriaakyra.cl** (Cloudflare Pages, desde diciembre 2026; ver "Publicación"). Repo público
-`jcarocav/akyra-petshop-web`. GitHub Pages (https://jcarocav.github.io/akyra-petshop-web/) queda solo como redirección al dominio.
+`jcarocav/akyra-petshop-web`. GitHub Pages (https://jcarocav.github.io/akyra-petshop-web/) queda solo como redirección al dominio:
+se publica desde la rama `github-pages-redireccion` (index.html + 404.html + redirigir.js; no mezclar con main).
 
 ## Forma de trabajo (pedido del dueño)
 1. **Todo en español de Chile**: informes, commits, comentarios y textos del sitio.
