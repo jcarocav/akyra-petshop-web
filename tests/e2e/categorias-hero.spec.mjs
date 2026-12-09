@@ -130,19 +130,45 @@ test.describe('portada (hero) más baja', () => {
       await page.goto('/index.html?tema=ninguno')
       await page.waitForLoadState('networkidle')
       for (let i = 0; i < 2; i++) {
-        const r = await page.evaluate(() => {
+        const r = await page.evaluate(async () => {
           const d = document.querySelector('.hero__diapositiva.activa')
           const im = d.querySelector('.hero__imagen').getBoundingClientRect()
           const cajas = [...d.querySelectorAll('.hero__titulo, .hero__bajada, .boton')].map(e => e.getBoundingClientRect())
           const cruza = cajas.some(c => c.left < im.right - 4 && c.right > im.left + 4 && c.top < im.bottom - 4 && c.bottom > im.top + 4)
           const el = d.querySelector('.hero__imagen')
-          return { cruza, escala: el.naturalWidth / el.getBoundingClientRect().width }
+          // Píxeles reales del archivo elegido (sin la corrección de densidad del srcset, que WebKit calcula distinto)
+          const archivo = new Image()
+          archivo.src = el.currentSrc
+          await archivo.decode()
+          // Ancho realmente dibujado (la van usa object-fit: contain dentro de una caja más ancha), en píxeles de
+          // pantalla hasta 2x (más que eso no se nota)
+          const dibujado = Math.min(im.width, im.height * archivo.naturalWidth / archivo.naturalHeight) * Math.min(devicePixelRatio, 2)
+          return { cruza, escala: archivo.naturalWidth / dibujado }
         })
         expect(r.cruza, `portada ${i + 1} a ${w}px`).toBe(false)
         expect(r.escala, 'foto con resolución suficiente').toBeGreaterThanOrEqual(0.99)
         await page.locator('.hero__punto').nth((i + 1) % 2).click()
         await page.waitForTimeout(700)
       }
+    }
+  })
+
+  test('la van de granel llega al borde derecho del hero sin tocar el borde de arriba', async ({ page, isMobile }) => {
+    for (const [w, h] of isMobile ? [[390, 844]] : [[1366, 768], [1920, 1080]]) {
+      await page.setViewportSize({ width: w, height: h })
+      await page.goto('/index.html?tema=ninguno')
+      await page.locator('.hero__punto').nth(1).click()
+      const van = page.locator('.hero__imagen--van')
+      await expect(van).toBeVisible()
+      await expect.poll(() => van.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true)
+      const r = await van.evaluate(el => {
+        const im = el.getBoundingClientRect()
+        const hero = el.closest('.hero').getBoundingClientRect()
+        const alto = Math.min(im.height, im.width * el.naturalHeight / el.naturalWidth)
+        return { derecha: im.right - hero.right, arriba: im.bottom - alto - hero.top }
+      })
+      expect(r.derecha, `borde derecho a ${w}px`).toBeGreaterThanOrEqual(-1)
+      expect(r.arriba, `espacio arriba a ${w}px`).toBeGreaterThanOrEqual(40)
     }
   })
 

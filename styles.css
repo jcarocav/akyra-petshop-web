@@ -629,6 +629,15 @@ main:focus { outline: none; }
   .hero__imagen { max-height: 352px; }
   .hero__imagen--ancha { max-height: 300px; }
 }
+/* Van de granel (portada 3): más grande (340 px de alto en computador, sin tocar la guirnalda) y pegada al borde derecho del hero. Sale del ancho del contenido
+   (--salida = el margen lateral más lo que sobra a cada lado de los 1200 px); el hero corta lo que pase (overflow). */
+.hero__imagen--van {
+  --salida: var(--margen); width: calc(100% + var(--salida)); max-width: none; height: auto; max-height: 146px;
+  margin-right: calc(-1 * var(--salida)); object-fit: contain; object-position: right bottom;
+}
+@media (min-width: 860px) {
+  .hero__imagen--van { --salida: calc(max(0px, (100vw - var(--ancho)) / 2) + var(--margen)); max-height: 340px; }
+}
 
 /* Atajos (ayuda rápida) */
 .atajos { background: #cdeee8; border-bottom: 1px solid #b4dcd5; } /* un turquesa un poco más intenso que las secciones de abajo (#e6f7f4): resalta la franja; el texto sigue con contraste AA */
