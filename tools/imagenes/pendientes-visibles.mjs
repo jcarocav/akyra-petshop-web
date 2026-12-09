@@ -201,10 +201,12 @@ function comandoAplicar() {
   const candidatos = leerJson(join(CARPETA, 'candidatos.json'), {})
   const progreso = leerJson(PROGRESO, {})
   const simples = new Set((opcion('--simple') || '').split(',').filter(Boolean))
+  // Solo las que el dueño marcó "Sí, usar en la web" en la pestaña "Confirmar fotos" de REVISAR-CATALOGO.bat
+  const confirmadas = leerJson(join(CARPETA, 'confirmadas.json'), {})
   let n = 0
   for (const p of lista) {
     const c = candidatos[p.sku]
-    if (!c?.archivo) continue
+    if (!c?.archivo || confirmadas[p.sku]?.decision !== 'usar') continue
     const origen = join(CARPETA, simples.has(p.sku) ? `${p.sku}-simple.webp` : c.archivo)
     if (!existsSync(origen)) continue
     copyFileSync(origen, join(RAIZ, 'assets', 'productos', `${p.sku}.webp`))
