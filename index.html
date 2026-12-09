@@ -246,7 +246,7 @@
   <section class="hero" aria-labelledby="hero-marca" data-carrusel>
     <div class="deco" aria-hidden="true"><span class="deco__puntos deco--arriba-izq"></span><span class="deco__punto deco__punto--amarillo deco--abajo-izq"></span></div>
     <div class="hero__contenido">
-      <h1 id="hero-marca" class="hero__marca">Maskotería Akyra<span class="visualmente-oculto">: tienda de mascotas y alimento a granel en Punta Arenas</span></h1>
+      <h1 id="hero-marca" class="visualmente-oculto">Maskotería Akyra: tienda de mascotas y alimento a granel en Punta Arenas</h1>
       <div class="hero__diapositivas">
         <div class="hero__diapositiva activa" role="group" aria-label="Inauguramos nuestro sitio web">
           <div class="hero__texto">
@@ -256,13 +256,13 @@
           </div>
           <img class="hero__imagen" src="assets/hero/portada-lanzamiento-560.webp" srcset="assets/hero/portada-lanzamiento-560.webp 560w, assets/hero/portada-lanzamiento-1000.webp 671w" sizes="(max-width: 720px) 80vw, 560px" width="671" height="821" alt="Un perro y un gato sentados, dando la bienvenida" fetchpriority="high">
         </div>
-        <!-- Portada de arte completo (fondo blanco con la ilustración: styles.css, "Portadas de arte completo"). Solo en Navidad: js/temas-config.mjs -->
-        <div class="hero__diapositiva hero__diapositiva--arte" role="group" aria-label="Cupón de Navidad" data-portada="navidad-cupon" data-arte="navidad" hidden>
+        <!-- Solo en Navidad (1 al 25 de diciembre): js/temas-config.mjs -->
+        <div class="hero__diapositiva" role="group" aria-label="Cupón de Navidad" data-portada="navidad-cupon" hidden>
           <div class="hero__texto">
-            <p class="hero__titulo hero__titulo--magenta">¡Visítanos y obtén tu cupón para ganar grandes premios para esta Navidad!</p>
-            <p class="visualmente-oculto">Ilustración: un perro con cuernos de reno y un gato con gorro de duende entre regalos de Navidad.</p>
-            <a class="boton boton--primario" href="#sucursales">Ver nuestras sucursales</a>
+            <p class="hero__titulo">¡Visítanos y obtén tu cupón para ganar grandes premios para esta <span class="hero__resalte">Navidad!</span></p>
+            <a class="boton boton--claro" href="#sucursales">Ver nuestras sucursales</a>
           </div>
+          <img class="hero__imagen hero__imagen--escena" src="assets/hero/portada-navidad-640.webp" srcset="assets/hero/portada-navidad-640.webp 640w, assets/hero/portada-navidad-1100.webp 1100w" sizes="(max-width: 720px) 80vw, 560px" width="1100" height="619" alt="Un perro con cuernos de reno y un gato con gorro de duende junto a regalos de Navidad; por la ventana pasa el trineo del Viejito Pascuero" loading="lazy">
         </div>
         <div class="hero__diapositiva" role="group" aria-label="Alimento a granel" hidden>
           <div class="hero__texto">
@@ -281,12 +281,8 @@
           <img class="hero__imagen hero__imagen--ancha" src="assets/hero/portada-fiestas-patrias-560.webp" srcset="assets/hero/portada-fiestas-patrias-560.webp 560w, assets/hero/portada-fiestas-patrias-1000.webp 1000w" sizes="(max-width: 720px) 92vw, 560px" width="1000" height="558" alt="Un perrito y una gatita vestidos para Fiestas Patrias con la bandera de Chile" loading="lazy">
         </div>
       </div>
-      <div class="hero__controles">
-        <button id="hero-anterior" type="button" class="boton-icono boton-icono--claro" aria-label="Portada anterior"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#chevron-left"></use></svg></button>
-        <span id="hero-contador" class="hero__contador">1 de 2</span>
-        <button id="hero-siguiente" type="button" class="boton-icono boton-icono--claro" aria-label="Portada siguiente"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#chevron-right"></use></svg></button>
-        <button id="hero-pausa" type="button" class="boton-icono boton-icono--claro" aria-pressed="false" aria-label="Pausar el carrusel de portada" hidden><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#pause"></use></svg></button>
-      </div>
+      <!-- Puntos para elegir portada: los crea js/app.mjs (uno por portada vigente) -->
+      <div id="hero-puntos" class="hero__puntos" role="group" aria-label="Elegir portada" hidden></div>
     </div>
   </section>
 
@@ -461,7 +457,6 @@
       <h2 id="marcas-titulo" class="seccion__titulo">Marcas que encontrarás en la tienda</h2>
     </div>
     <div class="cinta cinta--marcas" data-cinta>
-      <button type="button" class="boton-icono cinta__pausa" data-nombre="las marcas en movimiento" aria-pressed="false" aria-label="Pausar las marcas en movimiento"><svg class="icono" aria-hidden="true" focusable="false"><use href="assets/iconos.svg#pause"></use></svg></button>
       <div class="cinta__ventana">
         <ul class="cinta__pista">
           <li class="marca"><span class="marca__logo"><img src="assets/marcas/royal-canin.svg" alt="Royal Canin" width="275" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/fit-formula.webp" alt="Fit Formula" width="157" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/wanpy.svg" alt="Wanpy" width="126" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/bravery.webp" alt="Bravery" width="420" height="60" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/fancy-feast.webp" alt="Purina Fancy Feast" width="160" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo marca__logo--oscuro"><img src="assets/marcas/champion.webp" alt="Champion" width="195" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/top-k9.webp" alt="Top K9" width="270" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/cat-chow.webp" alt="Purina Cat Chow" width="81" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo marca__logo--oscuro"><img src="assets/marcas/bioline.webp" alt="Bioline" width="304" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/leonardo.webp" alt="Leonardo" width="146" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/master-dog.webp" alt="Master Dog" width="119" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/felix.webp" alt="Felix" width="122" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/pedigree.webp" alt="Pedigree" width="94" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo marca__logo--oscuro"><img src="assets/marcas/whiskas.webp" alt="Whiskas" width="117" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/alfa-dog.webp" alt="Alfa Dog" width="139" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/pro-plan.webp" alt="Purina Pro Plan" width="171" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/dog-chow.webp" alt="Dog Chow" width="136" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/inaba.webp" alt="Inaba" width="268" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/master-cat.webp" alt="Master Cat" width="119" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/nomade.webp" alt="Nomade" width="179" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/nd.webp" alt="N&amp;D" width="106" height="96" loading="lazy" decoding="async"></span></li><li class="marca"><span class="marca__logo"><img src="assets/marcas/vet-life.webp" alt="Vet Life" width="220" height="96" loading="lazy" decoding="async"></span></li>

@@ -72,35 +72,31 @@ test('Navidad: guirnalda, adorno y nieve detrás del contenido (sin nieve con "r
   await expect(page.locator('.tema-nieve')).toHaveCount(0)
 })
 
-test('Navidad: la portada 2 es el cupón, con la ilustración de fondo y el texto sin tapar a los animales', async ({ page }) => {
+test('Navidad: la portada 2 es el cupón, sobre el magenta del hero y con su ilustración sin tapar el texto', async ({ page }) => {
   await abrirEn(page, '2026-12-09T12:00:00-03:00')
-  await expect(page.locator('#hero-contador')).toHaveText('1 de 3')
-  await page.locator('#hero-siguiente').click()
-  const arte = page.locator('[data-portada="navidad-cupon"]')
-  await expect(arte).toBeVisible()
-  await expect(page.locator('#hero-contador')).toHaveText('2 de 3')
-  await expect(arte.locator('.hero__titulo')).toHaveText('¡Visítanos y obtén tu cupón para ganar grandes premios para esta Navidad!')
-  await expect(arte.getByRole('link', { name: 'Ver nuestras sucursales' })).toHaveAttribute('href', '#sucursales')
+  const puntos = page.locator('.hero__punto')
+  await expect(puntos).toHaveCount(3)
+  await expect(puntos.nth(1)).toHaveAccessibleName('Portada 2 de 3: Cupón de Navidad')
+  await puntos.nth(1).click()
+  const cupon = page.locator('[data-portada="navidad-cupon"]')
+  await expect(cupon).toBeVisible()
+  await expect(cupon.locator('.hero__titulo')).toHaveText('¡Visítanos y obtén tu cupón para ganar grandes premios para esta Navidad!')
+  await expect(cupon.locator('.hero__resalte')).toHaveText('Navidad!')
+  await expect(cupon.getByRole('link', { name: 'Ver nuestras sucursales' })).toHaveAttribute('href', '#sucursales')
+  const imagen = cupon.locator('img')
+  await expect(imagen).toHaveAttribute('src', /portada-navidad-640\.webp$/)
+  await expect.poll(() => imagen.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true)
   const r = await page.evaluate(() => {
-    const hero = document.querySelector('.hero')
-    const caja = hero.getBoundingClientRect()
-    const estilo = getComputedStyle(hero)
-    // La ilustración (1344×756) se dibuja completa abajo a la derecha; los animales están en su 35 % derecho
-    const escala = Math.min(caja.width / 1344, caja.height / 756)
-    const animalesIzq = caja.right - 1344 * escala * 0.35
-    const animalesArriba = caja.bottom - 756 * escala * 0.65
-    const cajas = [...hero.querySelectorAll('.hero__diapositiva.activa .hero__titulo, .hero__diapositiva.activa .boton')].map(e => e.getBoundingClientRect())
+    const d = document.querySelector('.hero__diapositiva.activa')
+    const im = d.querySelector('.hero__imagen').getBoundingClientRect()
+    const cajas = [...d.querySelectorAll('.hero__titulo, .boton')].map(e => e.getBoundingClientRect())
     return {
-      fondo: estilo.backgroundImage, color: getComputedStyle(document.querySelector('.hero__titulo--magenta')).color,
-      tapa: cajas.some(c => c.right > animalesIzq && c.bottom > animalesArriba)
+      fondo: getComputedStyle(document.querySelector('.hero')).backgroundColor,
+      cruza: cajas.some(c => c.left < im.right - 4 && c.right > im.left + 4 && c.top < im.bottom - 4 && c.bottom > im.top + 4)
     }
   })
-  expect(r.fondo).toContain('portada-navidad-')
-  expect(r.color).toBe('rgb(217, 26, 91)') // magenta de la marca
-  expect(r.tapa).toBe(false)
-  // Al pasar a la portada siguiente vuelve el fondo magenta normal
-  await page.locator('#hero-siguiente').click()
-  await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('.hero')).backgroundImage)).toBe('none')
+  expect(r.fondo).toBe('rgb(217, 26, 91)') // magenta de la marca
+  expect(r.cruza).toBe(false)
   // Después de Navidad ya no está
   await abrirEn(page, '2026-12-26T12:00:00-03:00')
   await expect(page.locator('[data-portada="navidad-cupon"]')).toHaveCount(0)

@@ -199,10 +199,12 @@ test.describe('carrusel de marcas con logos', () => {
     expect(enfocables).toBe(0)
   })
 
-  test('pausa con botón y queda quieto con movimiento reducido', async ({ browser, page }) => {
+  test('se mueve siempre (sin botón de pausa) y queda quieto con movimiento reducido', async ({ browser, page }) => {
     await page.goto('/index.html?tema=ninguno')
-    await page.locator('#marcas .cinta__pausa').click()
-    await expect(page.locator('.cinta--marcas')).toHaveClass(/cinta--pausada/)
+    await expect(page.locator('#marcas .cinta__pausa, #marcas button')).toHaveCount(0)
+    const pista = page.locator('#marcas .cinta__pista').first()
+    expect(await pista.evaluate(e => getComputedStyle(e).animationName)).toBe('desfilar')
+    expect(await pista.evaluate(e => getComputedStyle(e).animationPlayState)).toBe('running')
     const contexto = await browser.newContext({ reducedMotion: 'reduce' })
     const p2 = await contexto.newPage()
     await p2.addInitScript(() => localStorage.setItem('akyra_privacidad_aceptada', 'true'))

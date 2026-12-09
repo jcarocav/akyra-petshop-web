@@ -208,10 +208,14 @@ Cómo funcionaba (referencia):
   (`assets/temas/nieve-*.svg`, se redibujan con `node tools/temas/construir-nieve.mjs`) que caen detrás del contenido
   (z-index -1); con nieve las secciones `.seccion--suave` pasan a turquesa translúcido para que se vea. Oculta con
   "reducir movimiento" y al imprimir.
-- **Portadas de arte completo** (`hero__diapositiva--arte` + `data-arte`): la ilustración es el fondo blanco de todo el
-  hero (CSS en styles.css, "Portadas de arte completo"; `contain` abajo a la derecha; solo se descarga al mostrarse), con
-  título magenta con borde y sombra (`hero__titulo--magenta`). Hoy: cupón de Navidad, portada 2, `data-portada="navidad-cupon"`
-  (sale sola el 26-12). Imagen: `assets/hero/portada-navidad-{800,1344}.webp` (original en `assets/originales/`).
+- **Portada del inicio (hero)**: carrusel que avanza solo cada 7 s, con **puntos** al centro del borde de abajo
+  (los crea `iniciarHero` en `js/app.mjs`, uno por portada vigente; sin flechas ni botón de pausa, pedido del dueño). Se
+  detiene con el mouse o el foco encima, con "reducir movimiento" y al elegir un punto (así cumple la pausa de WCAG 2.2.2).
+  El h1 "Maskotería Akyra…" queda oculto a la vista (solo buscadores y lectores de pantalla). Cupón de Navidad: portada 2,
+  `data-portada="navidad-cupon"` (sale sola el 26-12), imagen `assets/hero/portada-navidad-{640,1100}.webp` con marco
+  (`hero__imagen--escena`, para fotos con fondo propio); original en `assets/originales/`.
+- **Cinta de marcas**: se mueve siempre, sin botón de pausa (pedido del dueño); se detiene con el mouse o el foco encima
+  y queda quieta con "reducir movimiento".
 - Reglas: solo decoración (SVG locales con `aria-hidden`, sin clics: `pointer-events: none`), no cambia los colores
   de la marca, no tapa contenido ni el carrito, animación suave apagada con "reducir movimiento".
 

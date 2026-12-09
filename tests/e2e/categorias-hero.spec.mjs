@@ -104,19 +104,23 @@ test.describe('portada (hero) más baja', () => {
     }
   })
 
-  test('los controles están dentro del hero, abajo a la izquierda y alineados con el texto; no hay franja extra', async ({ page, isMobile }) => {
+  test('los puntos están dentro del hero, al centro del borde de abajo; sin flechas, pausa ni título visible', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Escritorio')
     await page.setViewportSize({ width: 1366, height: 768 })
     await page.goto('/index.html?tema=ninguno')
     const hero = await page.locator('.hero').boundingBox()
-    const ctrl = await page.locator('.hero__controles').boundingBox()
-    const texto = await page.locator('.hero__diapositiva.activa .hero__texto').boundingBox()
-    expect(ctrl.y).toBeGreaterThanOrEqual(hero.y)
-    expect(ctrl.y + ctrl.height).toBeLessThanOrEqual(hero.y + hero.height + 1)
-    expect(Math.abs(ctrl.x - texto.x)).toBeLessThanOrEqual(2) // alineados a la izquierda con el texto
-    expect(hero.y + hero.height - (ctrl.y + ctrl.height)).toBeLessThanOrEqual(24) // pegados abajo, sin franja propia
+    const puntos = await page.locator('.hero__puntos').boundingBox()
+    expect(puntos.y).toBeGreaterThanOrEqual(hero.y)
+    expect(puntos.y + puntos.height).toBeLessThanOrEqual(hero.y + hero.height + 1)
+    expect(hero.y + hero.height - (puntos.y + puntos.height)).toBeLessThanOrEqual(16) // pegados abajo
+    expect(Math.abs(puntos.x + puntos.width / 2 - (hero.x + hero.width / 2))).toBeLessThanOrEqual(2) // al centro
     const botonCta = await page.locator('.hero__diapositiva.activa .boton').boundingBox()
-    expect(ctrl.y).toBeGreaterThanOrEqual(botonCta.y + botonCta.height) // no tapan el botón del hero
+    expect(puntos.y).toBeGreaterThanOrEqual(botonCta.y + botonCta.height) // no tapan el botón del hero
+    await expect(page.locator('#hero-anterior, #hero-siguiente, #hero-pausa, .hero__controles')).toHaveCount(0)
+    // "Maskotería Akyra" ya no se ve en la portada (el h1 queda para buscadores y lectores de pantalla)
+    const h1 = page.locator('h1#hero-marca')
+    await expect(h1).toHaveClass(/visualmente-oculto/)
+    expect((await h1.boundingBox()).width).toBeLessThanOrEqual(1)
   })
 
   test('las fotos del hero no tapan el texto ni el botón en ninguna portada, y no se pixelan', async ({ page, isMobile }) => {
@@ -136,7 +140,7 @@ test.describe('portada (hero) más baja', () => {
         })
         expect(r.cruza, `portada ${i + 1} a ${w}px`).toBe(false)
         expect(r.escala, 'foto con resolución suficiente').toBeGreaterThanOrEqual(0.99)
-        await page.locator('#hero-siguiente').click()
+        await page.locator('.hero__punto').nth((i + 1) % 2).click()
         await page.waitForTimeout(700)
       }
     }
@@ -149,22 +153,33 @@ test.describe('portada (hero) más baja', () => {
     await page.waitForLoadState('networkidle')
     const hero = await page.locator('.hero').boundingBox()
     expect(hero.height).toBeLessThanOrEqual(460)
-    const ctrl = await page.locator('.hero__controles').boundingBox()
-    expect(ctrl.y + ctrl.height).toBeLessThanOrEqual(hero.y + hero.height + 1)
+    const puntos = await page.locator('.hero__puntos').boundingBox()
+    expect(puntos.y + puntos.height).toBeLessThanOrEqual(hero.y + hero.height + 1)
     await sinDesborde()
   })
 
-  test('los controles siguen siendo accesibles: botones con nombre y pausa que funciona', async ({ page }) => {
+  test('los puntos son accesibles: uno por portada, con nombre, marcan la actual y elegir uno detiene el avance', async ({ page }) => {
+    await page.clock.install()
     await page.goto('/index.html?tema=ninguno')
-    await expect(page.getByRole('button', { name: 'Portada anterior' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Portada siguiente' })).toBeVisible()
-    const pausa = page.getByRole('button', { name: /carrusel de portada/ })
-    await pausa.click()
-    await expect(pausa).toHaveAttribute('aria-pressed', 'true')
-    for (const id of ['#hero-anterior', '#hero-siguiente', '#hero-pausa']) {
-      const caja = await page.locator(id).boundingBox()
+    const puntos = page.locator('.hero__punto')
+    await expect(puntos).toHaveCount(2)
+    await expect(puntos.nth(0)).toHaveAccessibleName('Portada 1 de 2: Inauguramos nuestro sitio web')
+    await expect(puntos.nth(0)).toHaveAttribute('aria-current', 'true')
+    for (const caja of [await puntos.nth(0).boundingBox(), await puntos.nth(1).boundingBox()]) {
       expect(caja.width).toBeGreaterThanOrEqual(24)
       expect(caja.height).toBeGreaterThanOrEqual(24)
     }
+    // Avanza sola cada 7 s
+    await page.mouse.move(0, 700)
+    await page.clock.runFor(7_500)
+    await expect(puntos.nth(1)).toHaveAttribute('aria-current', 'true')
+    await expect(page.locator('.hero__diapositiva.activa')).toHaveAttribute('aria-label', 'Alimento a granel')
+    // Elegir un punto muestra esa portada y la deja quieta
+    await puntos.nth(0).click()
+    await expect(puntos.nth(0)).toHaveAttribute('aria-current', 'true')
+    await expect(puntos.nth(1)).not.toHaveAttribute('aria-current', 'true')
+    await page.mouse.move(0, 700)
+    await page.clock.runFor(20_000)
+    await expect(puntos.nth(0)).toHaveAttribute('aria-current', 'true')
   })
 })
