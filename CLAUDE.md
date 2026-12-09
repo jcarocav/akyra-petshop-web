@@ -101,6 +101,8 @@ se publica desde la rama `github-pages-redireccion` (index.html + 404.html + red
   se muestra en la ficha y en la card.
 - Partes comunes de las páginas en `tools/parciales/` (se copian con `npm run paginas`). JS en `js/*.mjs` (módulos).
 - Íconos locales (`assets/iconos.svg`, Lucide) y fuentes locales (`assets/fuentes/`). Sin CDNs.
+- Logo: `assets/logo/logo-akyra-2026.svg` (cómo cambiarlo en `assets/logo/README.md`). Imagen para compartir el link
+  (`assets/og/og-image.jpg`, 1200 x 630): `node tools/og/construir-og.mjs` (logo, textos y foto de la portada 1).
 
 ## Ajustes del catálogo (`tools/catalogo/ajustes-catalogo.json`) — fuente de precios y disponibilidad corregidos
 Reemplaza a Gesnex como fuente de la disponibilidad y de los precios corregidos. **Ganan siempre sobre el Excel**: un
