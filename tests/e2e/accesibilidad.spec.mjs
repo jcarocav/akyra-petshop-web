@@ -136,3 +136,12 @@ test('botones − y + de al menos 44×44 px', async ({ page }) => {
   expect(caja.width).toBeGreaterThanOrEqual(43.5) // 44 px CSS (WebKit informa 43,99…)
   expect(caja.height).toBeGreaterThanOrEqual(43.5)
 })
+
+test('axe: portada de Navidad (fondo blanco con texto magenta)', async ({ page }) => {
+  await page.goto('/index.html?tema=navidad')
+  await page.waitForLoadState('networkidle')
+  await page.locator('#hero-pausa').click()
+  await page.locator('#hero-siguiente').click()
+  await expect(page.locator('[data-portada="navidad-cupon"]')).toBeVisible()
+  await sinViolaciones(page, 'portada de Navidad')
+})

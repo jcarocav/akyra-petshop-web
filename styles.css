@@ -621,6 +621,27 @@ main:focus { outline: none; }
   .hero__imagen--ancha { max-height: 300px; }
 }
 
+/* Portadas de arte completo (data-arte): la ilustración es el fondo de todo el hero, sobre blanco.
+   Se apoya abajo a la derecha y se ve completa ("contain"): en celular ocupa el ancho de abajo; en
+   escritorio, el alto a la derecha, con el texto en el blanco de la izquierda. Solo se descarga al mostrarse. */
+.hero:has(.hero__diapositiva--arte.activa) { background: var(--blanco) no-repeat right bottom / contain; --foco: var(--magenta-oscuro); }
+.hero:has([data-arte="navidad"].activa) { background-image: url("assets/hero/portada-navidad-800.webp"); }
+.hero:has(.hero__diapositiva--arte.activa) .hero__marca { color: var(--magenta-oscuro); }
+.hero:has(.hero__diapositiva--arte.activa) .hero__controles { padding: 4px 8px 4px 4px; border-radius: 999px; background: var(--magenta); }
+.hero:has(.hero__diapositiva--arte.activa) .deco { display: none; } /* el adorno del tema taparía la ilustración */
+.hero__diapositiva--arte { align-items: start; }
+.hero__diapositiva--arte .hero__texto { max-width: 34ch; }
+/* Texto magenta con borde y sombra suaves, para que se lea sobre el blanco */
+.hero__titulo--magenta {
+  color: var(--magenta); -webkit-text-stroke: 1px var(--magenta-oscuro); paint-order: stroke fill;
+  text-shadow: 0 2px 0 var(--blanco), 0 6px 16px rgba(156, 18, 65, .28);
+}
+@media (min-width: 860px) {
+  .hero:has([data-arte="navidad"].activa) { background-image: url("assets/hero/portada-navidad-1344.webp"); }
+  .hero__diapositiva--arte { grid-template-columns: 1fr; }
+  .hero__diapositiva--arte .hero__texto { max-width: 46%; }
+}
+
 /* Atajos (ayuda rápida) */
 .atajos { background: #cdeee8; border-bottom: 1px solid #b4dcd5; } /* un turquesa un poco más intenso que las secciones de abajo (#e6f7f4): resalta la franja; el texto sigue con contraste AA */
 .atajos__lista { max-width: var(--ancho); margin-inline: auto; padding: 8px var(--margen); display: grid; gap: 0; }

@@ -208,6 +208,10 @@ Cómo funcionaba (referencia):
   (`assets/temas/nieve-*.svg`, se redibujan con `node tools/temas/construir-nieve.mjs`) que caen detrás del contenido
   (z-index -1); con nieve las secciones `.seccion--suave` pasan a turquesa translúcido para que se vea. Oculta con
   "reducir movimiento" y al imprimir.
+- **Portadas de arte completo** (`hero__diapositiva--arte` + `data-arte`): la ilustración es el fondo blanco de todo el
+  hero (CSS en styles.css, "Portadas de arte completo"; `contain` abajo a la derecha; solo se descarga al mostrarse), con
+  título magenta con borde y sombra (`hero__titulo--magenta`). Hoy: cupón de Navidad, portada 2, `data-portada="navidad-cupon"`
+  (sale sola el 26-12). Imagen: `assets/hero/portada-navidad-{800,1344}.webp` (original en `assets/originales/`).
 - Reglas: solo decoración (SVG locales con `aria-hidden`, sin clics: `pointer-events: none`), no cambia los colores
   de la marca, no tapa contenido ni el carrito, animación suave apagada con "reducir movimiento".
 
