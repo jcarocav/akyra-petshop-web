@@ -7,4 +7,4 @@ Disallow: /apps-script/
 Disallow: /vendor/
 Disallow: /assets/originales/
 
-Sitemap: https://jcarocav.github.io/akyra-petshop-web/sitemap.xml
+Sitemap: https://maskoteriaakyra.cl/sitemap.xml

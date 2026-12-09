@@ -165,7 +165,8 @@ test('ficha de producto: título, descripción y datos estructurados propios', a
   expect(ld.offers.priceCurrency).toBe('CLP')
   expect(ld.offers.availability).toBe('https://schema.org/InStock')
   expect(JSON.stringify(ld)).not.toMatch(/costo|tope|unidades|proveedor/i)
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`producto\\.html\\?id=${p.id}$`))
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`^https://maskoteriaakyra\\.cl/producto\\?id=${p.id}$`))
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', new RegExp(`^https://maskoteriaakyra\\.cl/producto\\?id=${p.id}$`))
   // Producto inexistente
   await page.goto('/producto.html?id=no-existe')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Este producto no está disponible')

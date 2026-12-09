@@ -108,11 +108,12 @@ test('SEO: título y descripción únicos, un solo h1, lang es-CL', async ({ pag
 
 test('sitemap, robots, security.txt y llms.txt al día', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
-  expect(sitemap).toContain('accesibilidad.html')
-  expect(sitemap).toContain('producto.html?id=')
+  // Direcciones sin .html: así las sirve Cloudflare Pages
+  expect(sitemap).toContain('https://maskoteriaakyra.cl/accesibilidad<')
+  expect(sitemap).toContain('https://maskoteriaakyra.cl/producto?id=')
   // Todos los productos publicados (productos.json) están en el sitemap, y nada más
   const publicados = JSON.parse(readFileSync(join(RAIZ, 'productos.json'), 'utf8')).productos
-  expect(sitemap.split('producto.html?id=').length - 1).toBe(publicados.length)
+  expect(sitemap.split('/producto?id=').length - 1).toBe(publicados.length)
   for (const p of publicados.slice(0, 50)) expect(sitemap).toContain(`id=${encodeURIComponent(p.id)}<`)
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:')
   expect((await request.get('/.well-known/security.txt')).ok()).toBe(true)

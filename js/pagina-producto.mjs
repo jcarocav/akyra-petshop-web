@@ -4,10 +4,15 @@
 // solo precio y disponibilidad) y productos relacionados.
 // ============================================================
 import { avisoReferencial, estadoDe, filaCompra, imagenProducto, tarjetaProducto } from './componentes.mjs'
-import { categoriaPorId, preciosDe, productoPorId, productos, sinPrecio, textoAlternativo, urlProducto } from './datos.mjs'
+import { categoriaPorId, preciosDe, productoPorId, productos, sinPrecio, textoAlternativo } from './datos.mjs'
 import { $, formatoCLP, h } from './utilidades.mjs'
 
-const SITIO = document.querySelector('link[rel="canonical"]')?.href.replace(/producto\.html.*$/, '') || location.href.replace(/producto\.html.*$/, '')
+// Raíz del sitio (para fotos absolutas) y dirección pública de la ficha, tomadas del canonical de la página:
+// en Cloudflare Pages la ficha es "/producto" (sin .html); sin canonical se usa la dirección actual.
+const CANONICO = new URL(document.querySelector('link[rel="canonical"]')?.href || location.href)
+const SITIO = new URL('./', CANONICO).href
+const FICHA = CANONICO.origin + CANONICO.pathname
+const urlPublica = p => `${FICHA}?id=${encodeURIComponent(p.id)}`
 
 function meta(selector, atributo, valor) {
   const el = document.querySelector(selector)
@@ -29,7 +34,7 @@ function datosEstructurados(p) {
     const oferta = {
       '@type': precios.length > 1 ? 'AggregateOffer' : 'Offer',
       priceCurrency: 'CLP',
-      url: SITIO + urlProducto(p)
+      url: urlPublica(p)
     }
     // Solo se declara "en stock" cuando se sabe; sin stock conocido no se afirma nada (nunca unidades)
     if (p.disponibilidad === 'con-stock') oferta.availability = 'https://schema.org/InStock'
@@ -52,8 +57,8 @@ function pintar(p) {
   meta('meta[name="description"]', 'content', descripcion)
   meta('meta[property="og:title"]', 'content', titulo)
   meta('meta[property="og:description"]', 'content', descripcion)
-  meta('link[rel="canonical"]', 'href', SITIO + urlProducto(p))
-  meta('meta[property="og:url"]', 'content', SITIO + urlProducto(p))
+  meta('link[rel="canonical"]', 'href', urlPublica(p))
+  meta('meta[property="og:url"]', 'content', urlPublica(p))
   if (p.imagen) meta('meta[property="og:image"]', 'content', SITIO + p.imagen)
   datosEstructurados(p)
 

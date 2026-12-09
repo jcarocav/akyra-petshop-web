@@ -3,7 +3,8 @@
 Sitio estático (HTML/CSS/JS puro, sin framework) de la tienda de mascotas Maskotería Akyra, Punta Arenas.
 2 sucursales: Casa Matriz (Av. José Martínez de Aldunate 1431, Local A) y Hornillas (Hornillas 080, Local A).
 Las Lengas cerró en diciembre 2026 (sus productos se repartieron entre las otras dos; siguen en el Excel). Dueña: Rosa. WhatsApp de pedidos: +56 9 8696 9111 (`config.js`).
-Publicado en GitHub Pages: https://jcarocav.github.io/akyra-petshop-web/ (repo público `jcarocav/akyra-petshop-web`).
+Publicado en **https://maskoteriaakyra.cl** (Cloudflare Pages, desde diciembre 2026; ver "Publicación"). Repo público
+`jcarocav/akyra-petshop-web`. GitHub Pages (https://jcarocav.github.io/akyra-petshop-web/) queda solo como redirección al dominio.
 
 ## Forma de trabajo (pedido del dueño)
 1. **Todo en español de Chile**: informes, commits, comentarios y textos del sitio.
@@ -11,7 +12,7 @@ Publicado en GitHub Pages: https://jcarocav.github.io/akyra-petshop-web/ (repo p
    decide con buen criterio y anótalas en el informe. Detente solo para pedir una credencial o inicio de
    sesión que no puedas hacer, y al final para que el dueño pruebe antes de publicar.
 3. **Ramas**: el trabajo va en ramas; **nunca merge a `main` sin el "aprobado" del dueño**. Respaldo previo:
-   rama `respaldo-2026-09-02` y tags `respaldo-antes-catalogo-real` … `respaldo-6-antes-sin-gesnex` (para volver atrás si algo sale mal).
+   rama `respaldo-2026-09-02` y tags `respaldo-antes-catalogo-real` … `respaldo-7-antes-lanzamiento` (para volver atrás si algo sale mal).
 4. **Nunca publicar datos internos**: costo neto, proveedor ni unidades por sucursal. El Excel de inventario
    **no se sube** al repositorio (`.gitignore`). `productos.json` y `stock.json` solo llevan campos públicos
    (lo verifican `tools/catalogo/escritura.mjs` y `tests/unit/datos-publicos.spec.mjs`).
@@ -28,6 +29,25 @@ Publicado en GitHub Pages: https://jcarocav.github.io/akyra-petshop-web/ (repo p
    con datos; todo texto del usuario se limpia antes de ir al carrito o a WhatsApp.
 8. **Pruebas en verde antes de entregar**: `npm run verificar` (lint, HTML, Playwright en Chrome/Firefox/WebKit
    escritorio y celular, enlaces rotos y Lighthouse). Una prueba en rojo se arregla con código, no bajando la exigencia.
+
+## Publicación (Cloudflare Pages + dominio maskoteriaakyra.cl)
+- **Hosting**: Cloudflare Pages (plan gratuito), conectado al repo; rama de producción `main` (cada merge a main se publica
+  solo en 1–2 min; las otras ramas quedan como vista previa en `<rama>.<proyecto>.pages.dev`, con `noindex`).
+  Compilación: `node tools/publicar-cloudflare.mjs` → carpeta `publicar/` (solo el sitio: sin tools, tests, docs ni
+  CLAUDE.md), variable `SKIP_DEPENDENCY_INSTALL=1`. Motivo: las condiciones de GitHub Pages no permiten un sitio cuyo fin
+  principal es vender. Dominio comprado en nic.cl (titular Mascoteria Rosa Velasquez Velasquez EIRL); DNS en Cloudflare.
+- **Direcciones**: Cloudflare Pages sirve `catalogo.html` como `/catalogo` (redirige la versión con .html). Por eso
+  canonical, og:url y sitemap van sin ".html" (`urlPublica` en `tools/construir-paginas.mjs`); los enlaces internos
+  siguen con .html. El dominio está en `SITIO_ACTUAL` de ese archivo.
+- **Cabeceras** (`_headers`, lo genera `npm run paginas`; no editar a mano): HSTS, nosniff, Referrer-Policy,
+  Permissions-Policy, X-Frame-Options y la CSP de cada página (la misma del `<meta>`, más `frame-ancestors`). Solo una
+  regla con CSP por dirección (Cloudflare junta con coma las repetidas). Lo prueba `tests/unit/cloudflare.spec.mjs`.
+- **Correo con el dominio (pendiente, no configurado)**: Cloudflare → el dominio → Email → Email Routing → activar →
+  "Custom address" (por ejemplo `hola@maskoteriaakyra.cl`) → destino `maskoteria.akyra@gmail.com` (confirmar el correo de
+  verificación) → Cloudflare agrega solo los registros MX y SPF. Gratis; solo recibe y reenvía. Después, cambiar el correo
+  en el pie, las políticas, `llms.txt` y `.well-known/security.txt`.
+- **Si hay un ataque**: Cloudflare → el dominio → Overview → "Under Attack Mode" (o Security → Settings) → On. Apagarlo
+  cuando pase (pide un desafío a cada visita).
 
 ## Comandos
 | Qué | Comando |

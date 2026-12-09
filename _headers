@@ -1,0 +1,79 @@
+# Generado por tools/construir-paginas.mjs (npm run paginas). No editar a mano.
+# Formato: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Las direcciones *.pages.dev no deben aparecer en Google (el sitio es el dominio propio)
+https://:proyecto.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:proyecto.pages.dev/*
+  X-Robots-Tag: noindex
+
+# CSP de cada página (la 404 responde en cualquier dirección: usa la de su <meta>)
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://elfsightcdn.com https://universe-static.elfsightcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.cdninstagram.com https://*.fbcdn.net https://*.elfsightcdn.com; font-src 'self' data:; media-src 'self' https://phosphor.utils.elfsightcdn.com https://*.cdninstagram.com https://*.fbcdn.net; connect-src 'self' https://core.service.elfsight.com https://universe-static.elfsightcdn.com https://static.elfsight.com https://widget-data.service.elfsight.com; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/index.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://elfsightcdn.com https://universe-static.elfsightcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.cdninstagram.com https://*.fbcdn.net https://*.elfsightcdn.com; font-src 'self' data:; media-src 'self' https://phosphor.utils.elfsightcdn.com https://*.cdninstagram.com https://*.fbcdn.net; connect-src 'self' https://core.service.elfsight.com https://universe-static.elfsightcdn.com https://static.elfsight.com https://widget-data.service.elfsight.com; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/catalogo
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/catalogo.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/producto
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/producto.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/contactenos
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/contactenos.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/politica-privacidad
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/politica-privacidad.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/politica-despacho-retiro
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/politica-despacho-retiro.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/politica-cambios-devoluciones
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/politica-cambios-devoluciones.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/accesibilidad
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+/accesibilidad.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Caché en el navegador: fotos, logos e íconos 1 día; fuentes 1 año; JS y CSS 10 minutos (como GitHub Pages).
+# Páginas, productos.json y stock.json se revisan siempre (Cloudflare igual los sirve desde su red).
+/assets/productos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/marcas/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/hero/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/temas/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/logo/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/favicon/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/iconos.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/assets/fuentes/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=600
+/styles.css
+  Cache-Control: public, max-age=600
+/config.js
+  Cache-Control: public, max-age=600

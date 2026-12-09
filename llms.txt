@@ -1,6 +1,6 @@
 # Maskotería Akyra
 
-> Tienda de mascotas (pet store) en Punta Arenas, Chile, con 2 sucursales. Vende alimento para perros y gatos (también **alimento a granel por kilo**, desde 100 gramos), arena sanitaria y productos de salud e higiene. El catálogo del sitio muestra el stock real de las tiendas y los pedidos se envían por WhatsApp.
+> Tienda de mascotas (pet store) en Punta Arenas, Chile, con 2 sucursales. Vende alimento para perros y gatos (también **alimento a granel por kilo**, desde 100 gramos), arena sanitaria y productos de salud e higiene. El catálogo del sitio muestra precios y disponibilidad, y los pedidos se envían por WhatsApp.
 
 ## Alimento a granel
 El cliente elige cuántos kilos quiere (escribe los kilos, por ejemplo 1,3, o usa − y + de a 0,1 kg; mínimo 0,1 kg), ve el precio por kilo y el subtotal al instante, y retira en tienda o pide despacho. Categoría "Granel" del catálogo: /catalogo.html?categoria=granel
@@ -32,7 +32,7 @@ No hay pago en línea. El cliente arma su pedido en el carrito (cantidad, talla 
 
 ## Páginas
 - / — inicio (categorías, granel, destacados, sucursales)
-- /catalogo.html — catálogo con stock real: categorías Perros, Gatos, Otras mascotas, Granel, Accesorios, Arena, Ropa y Salud/Higiene; buscador por producto, marca o código
+- /catalogo.html — catálogo con precios y disponibilidad: categorías Perros, Gatos, Otras mascotas, Granel, Arena y Salud/Higiene; buscador por producto, marca o código
 - /producto.html?id=… — ficha de cada producto (precio, disponibilidad, tallas)
 - /contactenos.html — formulario de contacto
 - /politica-privacidad.html — privacidad
