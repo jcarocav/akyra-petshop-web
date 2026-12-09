@@ -31,8 +31,8 @@ Publicado en **https://maskoteriaakyra.cl** (Cloudflare Pages, desde diciembre 2
    escritorio y celular, enlaces rotos y Lighthouse). Una prueba en rojo se arregla con código, no bajando la exigencia.
 
 ## Publicación (Cloudflare Pages + dominio maskoteriaakyra.cl)
-- **Hosting**: Cloudflare Pages (plan gratuito), conectado al repo; rama de producción `main` (cada merge a main se publica
-  solo en 1–2 min; las otras ramas quedan como vista previa en `<rama>.<proyecto>.pages.dev`, con `noindex`).
+- **Hosting**: Cloudflare Pages (plan gratuito), proyecto `maskoteriaakyra` (cuenta webakyra@gmail.com; https://maskoteriaakyra.pages.dev), conectado al repo; rama de producción `main` (cada merge a main se publica
+  solo en 1–2 min; las otras ramas quedan como vista previa en `<rama>.maskoteriaakyra.pages.dev`, con `noindex`).
   Compilación: `node tools/publicar-cloudflare.mjs` → carpeta `publicar/` (solo el sitio: sin tools, tests, docs ni
   CLAUDE.md), variable `SKIP_DEPENDENCY_INSTALL=1`. Motivo: las condiciones de GitHub Pages no permiten un sitio cuyo fin
   principal es vender. Dominio comprado en nic.cl (titular Mascoteria Rosa Velasquez Velasquez EIRL); DNS en Cloudflare.
