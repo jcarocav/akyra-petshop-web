@@ -1464,6 +1464,21 @@
   },
   "SAL-TOPK-002": {
    "precio": 850
+  },
+  "GAT-OMEG-001": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Salmón 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
+  },
+  "GAT-OMEG-002": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Atún 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
+  },
+  "GAT-OMEG-003": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Pollo 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
   }
  },
  "agregados": [
@@ -1476,7 +1491,9 @@
    "disponibilidad": "consultar",
    "granel": true,
    "precio": 3400,
-   "skuRevision": "NUEVO-PROP-DOGC-CACH"
+   "skuRevision": "NUEVO-PROP-DOGC-CACH",
+   "imagen": "assets/productos/GRA-DOGC-004.webp",
+   "imagenTipo": "exacta"
   },
   {
    "codigo": null,
@@ -1487,7 +1504,9 @@
    "disponibilidad": "consultar",
    "granel": true,
    "precio": 2950,
-   "skuRevision": "NUEVO-PROP-GATI-GATITOS"
+   "skuRevision": "NUEVO-PROP-GATI-GATITOS",
+   "imagen": "assets/productos/GRA-GATI-001.webp",
+   "imagenTipo": "exacta"
   },
   {
    "codigo": null,
@@ -1499,7 +1518,9 @@
    "disponibilidad": "consultar",
    "granel": true,
    "precio": 2300,
-   "skuRevision": "NUEVO-PROP-SUPE-GATO"
+   "skuRevision": "NUEVO-PROP-SUPE-GATO",
+   "imagen": "assets/productos/GRA-SUPE-003.webp",
+   "imagenTipo": "exacta"
   },
   {
    "nombre": "Arena Sanitaria Cool & Clean 17,2 Kg",
@@ -1507,7 +1528,9 @@
    "categoria": "arena",
    "subcategoria": "Aglutinante",
    "precio": 26000,
-   "disponibilidad": "con-stock"
+   "disponibilidad": "con-stock",
+   "imagen": "assets/productos/ACC-COOL-001.webp",
+   "imagenTipo": "exacta"
   },
   {
    "nombre": "Arena Sanitaria Turkat 8,6 Kg",
@@ -1524,7 +1547,9 @@
    "subcategoria": "Alimento seco",
    "precio": null,
    "disponibilidad": "consultar",
-   "nota": "Monto a confirmar por la dueña"
+   "nota": "Monto a confirmar por la dueña",
+   "imagen": "assets/productos/PER-BRAV-011.webp",
+   "imagenTipo": "exacta"
   },
   {
    "nombre": "Snack Fit Formula Tiritas de Pollo 100 Gr",
@@ -1564,7 +1589,9 @@
    "categoria": "gatos",
    "subcategoria": "Alimento húmedo",
    "precio": 870,
-   "disponibilidad": "consultar"
+   "disponibilidad": "consultar",
+   "imagen": "assets/productos/GAT-FITF-005.webp",
+   "imagenTipo": "exacta"
   },
   {
    "nombre": "Sobre Churu Stew, Receta Pollo y Atún 40 Gr",
@@ -1572,7 +1599,9 @@
    "categoria": "gatos",
    "subcategoria": "Snacks y premios",
    "precio": 1300,
-   "disponibilidad": "consultar"
+   "disponibilidad": "consultar",
+   "imagen": "assets/productos/GAT-CHUR-048.webp",
+   "imagenTipo": "exacta"
   },
   {
    "codigo": null,
@@ -1794,6 +1823,48 @@
    "imagen": "assets/productos/NUEVO-MX8K8QBI8Z.webp",
    "imagenTipo": "exacta",
    "skuRevision": "NUEVO-MX8K8QBI8Z"
+  },
+  {
+   "codigo": null,
+   "disponibilidad": "con-stock",
+   "subcategoria": "Snacks y premios",
+   "nombre": "Snack Bravery Creamy Gato Sabor Atún y Espinaca, 4 Unidades",
+   "marca": "Bravery",
+   "categoria": "gatos",
+   "precio": 3250,
+   "imagen": "assets/productos/GAT-BRAV-020.webp",
+   "imagenTipo": "exacta"
+  },
+  {
+   "codigo": null,
+   "disponibilidad": "con-stock",
+   "subcategoria": "Snacks y premios",
+   "nombre": "Snack Bravery Creamy Gato Sabor Pollo y Zanahoria, 4 Unidades",
+   "marca": "Bravery",
+   "categoria": "gatos",
+   "precio": 3250,
+   "imagen": "assets/productos/GAT-BRAV-021.webp",
+   "imagenTipo": "exacta"
+  },
+  {
+   "codigo": null,
+   "disponibilidad": "con-stock",
+   "subcategoria": "Snacks y premios",
+   "nombre": "Snack Fit Formula Dental Stick Cuidado Dental, 7 Unidades 115 Gr",
+   "marca": "Fit Formula",
+   "categoria": "perros",
+   "precio": 1900
+  },
+  {
+   "codigo": null,
+   "disponibilidad": "con-stock",
+   "subcategoria": "Snacks y premios",
+   "nombre": "Snack Fit Formula Dental Mix Cuidado Dental con Menta 200 Gr",
+   "marca": "Fit Formula",
+   "categoria": "perros",
+   "precio": 5300,
+   "imagen": "assets/productos/PER-FITF-037.webp",
+   "imagenTipo": "exacta"
   }
  ]
 }

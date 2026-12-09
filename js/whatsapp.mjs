@@ -44,10 +44,10 @@ export function subtotalLinea(linea) {
   return Math.round(linea.precio * linea.cantidad)
 }
 
-export function calcularTotales(lineas, despacho) {
+// El despacho no se suma: la tienda confirma su valor por WhatsApp según la dirección.
+export function calcularTotales(lineas) {
   const productos = lineas.reduce((s, l) => s + subtotalLinea(l), 0)
-  const costoDespacho = despacho ? despacho.valor : 0
-  return { productos, despacho: costoDespacho, total: productos + costoDespacho }
+  return { productos, total: productos }
 }
 
 function describirCantidad(linea) {
@@ -59,10 +59,10 @@ export const MARCA_CONSULTAR = ' (consultar disponibilidad)'
 
 // lineas: [{ nombre, sku, talla, precio, cantidad, granel, disponibilidad }]
 // cliente: { nombre, telefono, entrega: 'retiro'|'despacho', sucursal:{nombre,direccion},
-//            direccion, zona:{nombre,valor}, pago, comentarios }
+//            direccion, pago, comentarios }
 export function construirMensaje({ lineas, cliente, tienda = 'Maskotería Akyra', fecha = new Date(), compacto = false }) {
-  const despacho = cliente.entrega === 'despacho' ? cliente.zona : null
-  const totales = calcularTotales(lineas, despacho)
+  const despacho = cliente.entrega === 'despacho'
+  const totales = calcularTotales(lineas)
   const partes = []
   partes.push(`*Nuevo pedido web — ${tienda}*`)
   partes.push(`Fecha: ${fechaHora(fecha)}`)
@@ -89,14 +89,14 @@ export function construirMensaje({ lineas, cliente, tienda = 'Maskotería Akyra'
   })
   partes.push('')
   partes.push(`Subtotal productos: ${formatoCLP(totales.productos)}`)
-  if (despacho) partes.push(`Despacho (${despacho.nombre.toLowerCase()}): ${formatoCLP(despacho.valor)}`)
-  partes.push(`*Total: ${formatoCLP(totales.total)}*`)
+  if (despacho) partes.push('Despacho: valor a confirmar por la tienda')
+  partes.push(despacho ? `*Total (sin despacho): ${formatoCLP(totales.total)}*` : `*Total: ${formatoCLP(totales.total)}*`)
   partes.push('')
   partes.push('*Datos del cliente*')
   partes.push(`Nombre: ${limpiarCampo(cliente.nombre, { max: 80 })}`)
   partes.push(`Teléfono: ${limpiarCampo(cliente.telefono, { max: 20 })}`)
-  if (cliente.entrega === 'despacho') {
-    partes.push(`Entrega: Despacho a domicilio (${despacho.nombre.toLowerCase()})`)
+  if (despacho) {
+    partes.push('Entrega: Despacho a domicilio')
     partes.push(`Dirección: ${limpiarCampo(cliente.direccion, { max: 160 })}`)
   } else {
     partes.push(`Entrega: Retiro en sucursal ${cliente.sucursal.nombre} (${cliente.sucursal.direccion})`)

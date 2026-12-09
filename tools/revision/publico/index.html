@@ -31,6 +31,7 @@
     <button type="button" class="rev-pestana" id="pestana-catalogo" aria-pressed="true">Catálogo</button>
     <button type="button" class="rev-pestana" id="pestana-fotos" aria-pressed="false">Fotos por sacar <span id="pestana-fotos-n"></span></button>
     <button type="button" class="rev-pestana" id="pestana-pendientes" aria-pressed="false">Imágenes pendientes <span id="pestana-pendientes-n"></span></button>
+    <button type="button" class="rev-pestana" id="pestana-confirmar" aria-pressed="false">Confirmar fotos <span id="pestana-confirmar-n"></span></button>
   </nav>
 
   <main id="contenido" tabindex="-1">
@@ -122,6 +123,24 @@
         </label>
       </div>
       <div id="pendientes-listas"></div>
+    </section>
+
+    <section id="vista-confirmar" aria-labelledby="titulo-confirmar" hidden>
+      <h2 id="titulo-confirmar">Confirmar fotos</h2>
+      <p>Fotos que encontré en tiendas chilenas para productos que <strong>se ven en la web sin imagen</strong>. Mira cada una y compárala con el nombre: si es exactamente el mismo producto (marca, sabor y tamaño), elige <strong>“Sí, usar en la web”</strong>. Si no calza, elige <strong>“No calza, la busco yo”</strong> y el producto queda en “Imágenes pendientes”. Puedes cambiar de opinión cuando quieras: nada se publica hasta que me lo digas.</p>
+      <p id="confirmar-contador" class="fotos-contador" aria-live="polite"></p>
+      <div class="rev-filtros">
+        <label class="rev-campo">Mostrar
+          <select id="confirmar-filtro">
+            <option value="">Todas</option>
+            <option value="sin-decidir">Sin decidir</option>
+            <option value="usar">Para usar en la web</option>
+            <option value="no-calza">No calzan</option>
+            <option value="duda">Con duda</option>
+          </select>
+        </label>
+      </div>
+      <ul id="confirmar-lista" class="rev-confirmar"></ul>
     </section>
   </main>
 

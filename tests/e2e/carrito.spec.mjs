@@ -85,13 +85,15 @@ test('pedido por WhatsApp: enlace al número de la tienda con todas las líneas,
   await page.getByLabel('Teléfono *').fill('+56 9 1234 5678')
   await page.locator('label[for="entrega-despacho"]').click()
   await page.getByLabel('Dirección de despacho *').fill('Av. España 123, depto #4 & 5')
-  await page.locator('label[for="zona-periferia"]').click()
   await page.locator('label[for="pago-0"]').click()
   await expect(page.locator('#pago-0')).toBeChecked()
   await page.getByLabel('Comentarios (opcional)').fill('Tocar el timbre 🐾\nGracias & saludos')
   const productos = a.precio * 2 + g.precio * 1.5
-  await expect(page.locator('#pedido-despacho')).toHaveText('$3.500')
-  await expect(page.locator('#pedido-total')).toHaveText(formatoCLP(productos + 3500))
+  await expect(page.locator('#pedido-despacho')).toHaveText('Se confirma por WhatsApp')
+  await expect(page.locator('#pedido-total')).toHaveText(formatoCLP(productos))
+  // Sin valores ni zonas de despacho: la tienda confirma el valor por WhatsApp
+  await expect(page.locator('#carrito')).not.toContainText(/\$2\.000|\$3\.500|periferia|zona urbana/i)
+  await expect(page.locator('#nota-pago-despacho')).toBeVisible()
 
   const nuevaPagina = context.waitForEvent('page')
   await page.getByRole('button', { name: 'Enviar pedido por WhatsApp' }).click()
@@ -107,8 +109,8 @@ test('pedido por WhatsApp: enlace al número de la tienda con todas las líneas,
   expect(texto).toContain(`2. ${g.nombre}`)
   expect(texto).toContain(`1,5 kg × ${formatoCLP(g.precio)}/kg = ${formatoCLP(g.precio * 1.5)}`)
   expect(texto).toContain(`Subtotal productos: ${formatoCLP(productos)}`)
-  expect(texto).toContain('Despacho (periferia): $3.500')
-  expect(texto).toContain(`*Total: ${formatoCLP(productos + 3500)}*`)
+  expect(texto).toContain('Despacho: valor a confirmar por la tienda')
+  expect(texto).toContain(`*Total (sin despacho): ${formatoCLP(productos)}*`)
   expect(texto).toContain('Nombre: Ñandú Pérez & Cía #1 🐶')
   expect(texto).toContain('Teléfono: +56 9 1234 5678')
   expect(texto).toContain('Dirección: Av. España 123, depto #4 & 5')
@@ -138,7 +140,7 @@ test('retiro en sucursal: sin costo de despacho', async ({ page, context }) => {
   const texto = new URL((await nuevaPagina).url()).searchParams.get('text')
   expect(texto).toContain('Entrega: Retiro en sucursal Hornillas (Hornillas 080, Local A)')
   expect(texto).toContain(`*Total: ${formatoCLP(a.precio * 2 + g.precio * 1.5)}*`)
-  expect(texto).not.toContain('Despacho (')
+  expect(texto).not.toContain('Despacho:')
 })
 
 test('lo guardado en el navegador se valida: datos falsos o productos inexistentes se descartan', async ({ page }) => {

@@ -1,6 +1,6 @@
 // ============================================================
 // APP — lo común a todas las páginas: menú, buscador, aviso de
-// privacidad, carrito, botones de compra, carruseles con pausa,
+// privacidad, carrito, botones de compra, carruseles (portada y cinta),
 // mapas de las sucursales y enlaces de WhatsApp.
 // ============================================================
 import { iniciarCarrito, mostrarAviso } from './carrito-ui.mjs'
@@ -68,43 +68,43 @@ function iniciarHero(portada) {
     if (!vigente) d.remove()
     return vigente
   })
-  const boton = $('#hero-pausa')
-  if (diapositivas.length < 2) { if (boton) boton.hidden = true; return }
+  const puntos = $('#hero-puntos')
+  if (diapositivas.length < 2) return
   let actual = 0
-  let pausado = reducirMovimiento()
+  // Avanza sola cada 7 s. Se detiene: con "reducir movimiento", mientras el mouse o el foco están en la
+  // portada, y para siempre cuando la persona elige una portada con los puntos (así puede leerla tranquila).
+  let detenido = reducirMovimiento()
   let temporizador = null
+  const botones = diapositivas.map((d, i) => {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'hero__punto'
+    b.setAttribute('aria-label', `Portada ${i + 1} de ${diapositivas.length}: ${d.getAttribute('aria-label') || ''}`.trim())
+    b.addEventListener('click', () => { detenido = true; clearInterval(temporizador); actual = i; mostrar(i) })
+    return b
+  })
+  puntos.replaceChildren(...botones)
+  puntos.hidden = false
   const mostrar = i => {
     diapositivas.forEach((d, j) => {
       d.hidden = j !== i
       d.classList.toggle('activa', j === i)
     })
-    const contador = $('#hero-contador')
-    if (contador) contador.textContent = `${i + 1} de ${diapositivas.length}`
+    botones.forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') })
   }
   const programar = () => {
     clearInterval(temporizador)
-    if (!pausado) temporizador = setInterval(() => { actual = (actual + 1) % diapositivas.length; mostrar(actual) }, 7000)
+    if (!detenido) temporizador = setInterval(() => { actual = (actual + 1) % diapositivas.length; mostrar(actual) }, 7000)
   }
-  const pintarBoton = () => {
-    boton.setAttribute('aria-pressed', String(pausado))
-    boton.setAttribute('aria-label', pausado ? 'Reanudar el carrusel de portada' : 'Pausar el carrusel de portada')
-    boton.querySelector('use').setAttribute('href', `assets/iconos.svg#${pausado ? 'play' : 'pause'}`)
-  }
-  boton.hidden = false
-  boton.addEventListener('click', () => { pausado = !pausado; pintarBoton(); programar() })
-  $('#hero-anterior')?.addEventListener('click', () => { actual = (actual - 1 + diapositivas.length) % diapositivas.length; mostrar(actual); programar() })
-  $('#hero-siguiente')?.addEventListener('click', () => { actual = (actual + 1) % diapositivas.length; mostrar(actual); programar() })
-  // Pausa mientras el mouse o el foco del teclado están en el carrusel
   hero.addEventListener('mouseenter', () => clearInterval(temporizador))
   hero.addEventListener('mouseleave', programar)
   hero.addEventListener('focusin', () => clearInterval(temporizador))
   hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) programar() })
   mostrar(0)
-  pintarBoton()
   programar()
 }
 
-// ---------- Cintas en movimiento (reseñas y marcas) ----------
+// ---------- Cintas en movimiento (marcas) ----------
 function iniciarCintas() {
   for (const cinta of $$('[data-cinta]')) {
     const pista = $('.cinta__pista', cinta)

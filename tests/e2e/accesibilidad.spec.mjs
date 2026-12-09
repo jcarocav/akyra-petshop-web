@@ -110,13 +110,16 @@ test('teclado: "Saltar al contenido" es lo primero y lleva al contenido', async 
   await expect(page).toHaveURL(/#contenido$/)
 })
 
-test('movimiento reducido: el carrusel queda en pausa', async ({ browser }) => {
+test('movimiento reducido: la portada no avanza sola y la cinta de marcas queda quieta', async ({ browser }) => {
   const contexto = await browser.newContext({ reducedMotion: 'reduce' })
   const page = await contexto.newPage()
   await page.addInitScript(() => localStorage.setItem('akyra_privacidad_aceptada', 'true'))
+  await page.clock.install()
   await page.goto('http://localhost:4173/index.html')
-  await expect(page.locator('#hero-pausa')).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.cinta').first()).toHaveClass(/cinta--pausada/)
+  await expect(page.locator('.hero__punto').first()).toHaveAttribute('aria-current', 'true')
+  await page.clock.runFor(16_000)
+  await expect(page.locator('.hero__punto').first()).toHaveAttribute('aria-current', 'true')
+  expect(await page.locator('.cinta__pista').first().evaluate(e => getComputedStyle(e).animationName)).toBe('none')
   await contexto.close()
 })
 
@@ -135,4 +138,12 @@ test('botones − y + de al menos 44×44 px', async ({ page }) => {
   const caja = await page.locator('.cantidad__boton').first().boundingBox()
   expect(caja.width).toBeGreaterThanOrEqual(43.5) // 44 px CSS (WebKit informa 43,99…)
   expect(caja.height).toBeGreaterThanOrEqual(43.5)
+})
+
+test('axe: portada de Navidad (cupón)', async ({ page }) => {
+  await page.goto('/index.html?tema=navidad')
+  await page.waitForLoadState('networkidle')
+  await page.getByRole('button', { name: /Cupón de Navidad/ }).click()
+  await expect(page.locator('[data-portada="navidad-cupon"]')).toBeVisible()
+  await sinViolaciones(page, 'portada de Navidad')
 })

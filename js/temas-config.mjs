@@ -43,7 +43,8 @@ export const TEMAS = [
     id: 'navidad', nombre: 'Navidad', prioridad: 50,
     fechas: { desde: '12-01', hasta: '12-25' },
     decoracion: { guirnalda: 'assets/temas/navidad-guirnalda.svg', hero: 'assets/temas/navidad-hero.svg' },
-    nieve: true // copos cayendo detrás del contenido (styles.css .tema-nieve)
+    nieve: true, // copos cayendo detrás del contenido (styles.css .tema-nieve)
+    portada: { id: 'navidad-cupon' } // portada 2 del inicio: "Visítanos y obtén tu cupón…" (todo el tema)
   },
   {
     id: 'ano-nuevo', nombre: 'Año Nuevo', prioridad: 50,

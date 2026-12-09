@@ -589,10 +589,6 @@ main:focus { outline: none; }
    ============================================================ */
 .hero { position: relative; background: var(--magenta); color: var(--blanco); overflow: hidden; --foco: var(--blanco); }
 .hero__contenido { position: relative; z-index: 1; max-width: var(--ancho); margin-inline: auto; padding: 28px var(--margen) 0; } /* el alto de arriba ya deja lugar a la guirnalda de temporada (sin mover nada cuando aparece) */
-.hero__marca {
-  font-family: var(--fuente-titulos); font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--blanco); margin: 0 0 6px;
-}
 .hero__diapositivas { min-height: 362px; } /* reserva el alto (celular) para que el cambio de tipografía no mueva la página */
 .hero__diapositiva { display: grid; gap: 4px; align-items: end; }
 .hero__diapositiva.activa { animation: aparecer .6s ease; }
@@ -606,11 +602,24 @@ main:focus { outline: none; }
 /* Las fotos son recortes: se apoyan en el borde de abajo del hero y llenan su alto */
 .hero__imagen { display: block; width: auto; max-width: 100%; height: auto; max-height: 170px; justify-self: end; align-self: end; filter: drop-shadow(0 14px 22px rgba(34, 29, 61, .3)); }
 .hero__imagen--ancha { max-height: 130px; max-width: 84%; }
-/* Controles DENTRO del hero, abajo a la izquierda (sin franja propia) */
-.hero__controles { position: absolute; left: var(--margen); bottom: 10px; z-index: 2; display: flex; align-items: center; gap: 8px; }
-/* En celular los controles pueden quedar sobre la foto: llevan un fondo oscuro translúcido para que se lean siempre */
-@media (max-width: 859px) { .hero__controles { padding: 4px 8px 4px 4px; border-radius: 999px; background: rgba(35, 31, 32, .38); } }
-.hero__contador { min-width: 3.5em; text-align: center; font-weight: 700; }
+/* Puntos para elegir portada, al centro del borde de abajo. Cada botón mide 24 px (área táctil); el punto se
+   dibuja adentro: borde blanco = otra portada, relleno blanco y más ancho = la que se ve. Fondo oscuro
+   translúcido para que se vean también sobre las fotos. */
+.hero__puntos {
+  position: absolute; left: 50%; bottom: 8px; z-index: 2; transform: translateX(-50%); display: flex; gap: 2px;
+  padding: 2px 6px; border-radius: 999px; background: rgba(35, 31, 32, .32);
+}
+.hero__puntos[hidden] { display: none; }
+.hero__punto { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 999px; }
+.hero__punto::before {
+  content: ""; width: 10px; height: 10px; border-radius: 999px; border: 2px solid var(--blanco); box-sizing: border-box;
+  transition: width .25s ease, background-color .25s ease;
+}
+.hero__punto[aria-current="true"]::before { width: 20px; background: var(--blanco); }
+.hero__punto:hover::before { background: rgba(255, 255, 255, .6); }
+.hero__punto[aria-current="true"]:hover::before { background: var(--blanco); }
+.hero__punto:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 0; }
+@media (prefers-reduced-motion: reduce) { .hero__punto::before { transition: none; } }
 @media (min-width: 860px) {
   .hero__contenido { padding-top: 36px; }
   .hero__diapositivas { min-height: 0; }
@@ -743,10 +752,9 @@ main:focus { outline: none; }
 
 /* Cintas en movimiento (reseñas, marcas) */
 .cinta { position: relative; margin-top: 24px; --duracion: 45s; }
-.cinta__pausa { position: absolute; right: var(--margen); top: -64px; z-index: 2; }
 .cinta__ventana { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .cinta__pista { display: flex; gap: 18px; padding: 4px 9px 8px; flex-shrink: 0; animation: desfilar var(--duracion) linear infinite; }
-.cinta--pausada .cinta__pista, .cinta:hover .cinta__pista, .cinta:focus-within .cinta__pista { animation-play-state: paused; }
+.cinta:hover .cinta__pista, .cinta:focus-within .cinta__pista { animation-play-state: paused; }
 @keyframes desfilar { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .resena {
   height: 100%; display: flex; flex-direction: column; background: var(--turquesa-suave); border: 1px solid var(--borde);
@@ -779,7 +787,6 @@ main:focus { outline: none; }
   .cinta__pista { animation: none; }
   .cinta__pista--copia { display: none; }
   .cinta__ventana { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .cinta__pausa { display: none; }
 }
 
 /* ============================================================

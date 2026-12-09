@@ -151,8 +151,10 @@ async function main() {
   console.log(`Índice: ${indice.length} páginas`)
   const i = process.argv.indexOf('--solo')
   const solo = i >= 0 ? new Set(process.argv[i + 1].split(',')) : null
-  const pendientes = internos.filter(p => p.visible && p.categoria !== 'granel' && (!fuentes[p.sku] || fuentes[p.sku].noEncontrada || fuentes[p.sku].error))
-    .filter(p => !solo || solo.has(p.sku))
+  // Con --solo se buscan exactamente esos SKU (por ejemplo los visibles sin foto de pendientes-visibles.mjs)
+  const pendientes = solo
+    ? internos.filter(p => solo.has(p.sku) && p.categoria !== 'granel')
+    : internos.filter(p => p.visible && p.categoria !== 'granel' && (!fuentes[p.sku] || fuentes[p.sku].noEncontrada || fuentes[p.sku].error))
   console.log(`Productos sin foto: ${pendientes.length}`)
   let encontrados = 0
   for (const [i, p] of pendientes.entries()) {

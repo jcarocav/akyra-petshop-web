@@ -12,7 +12,7 @@
 // ============================================================
 import { execFile } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
-import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { networkInterfaces } from 'node:os'
 import { basename, dirname, extname, join, normalize, resolve, sep } from 'node:path'
@@ -32,6 +32,23 @@ const DATOS = resolve(process.env.AKYRA_REVISION_DIR || join(RAIZ, '..', 'revisi
 const FOTOS = join(DATOS, 'fotos')
 const MAX_FOTO = 30 * 1024 * 1024
 const SIN_NAVEGADOR = process.argv.includes('--sin-navegador')
+// Fotos encontradas en tiendas (tools/imagenes/pendientes-visibles.mjs) que el dueño confirma en la pestaña "Confirmar fotos"
+const CONFIRMAR = join(DATOS, 'fotos-pendientes')
+const DECISIONES = ['usar', 'no-calza']
+const leerArchivoJson = (ruta, porDefecto) => { try { return JSON.parse(readFileSync(ruta, 'utf8')) } catch { return porDefecto } }
+
+export function fotosPorConfirmar(carpeta = CONFIRMAR) {
+  const lista = leerArchivoJson(join(carpeta, 'lista.json'), [])
+  const candidatos = leerArchivoJson(join(carpeta, 'candidatos.json'), {})
+  const dudas = leerArchivoJson(join(carpeta, 'dudas.json'), {})
+  const confirmadas = leerArchivoJson(join(carpeta, 'confirmadas.json'), {})
+  return lista.filter(p => candidatos[p.sku]?.archivo && existsSync(join(carpeta, candidatos[p.sku].archivo))).map(p => {
+    const c = candidatos[p.sku]
+    let enlace = null
+    try { enlace = /^https?:$/.test(new URL(c.enlace).protocol) ? c.enlace : null } catch { /* sin enlace */ }
+    return { sku: p.sku, nombre: p.nombre, marca: p.marca, categoria: p.categoria, fuente: c.fuente, titulo: c.titulo, enlace, confirmaCodigo: Boolean(c.confirmaCodigo), archivo: c.archivo, duda: dudas[p.sku] || null, decision: confirmadas[p.sku]?.decision || null }
+  })
+}
 
 // ---------- Red local ----------
 export function esRedLocal(direccion = '') {
@@ -242,7 +259,26 @@ export async function iniciar() {
         return archivo ? enviarArchivo(res, archivo) : enviarJson(res, 404, { error: 'No encontrado' })
       }
 
+      if (req.method === 'GET' && /^\/confirmar\/[A-Za-z0-9-]+-procesada\.webp$/.test(ruta)) {
+        return enviarArchivo(res, join(CONFIRMAR, ruta.slice('/confirmar/'.length)))
+      }
       // ---- API ----
+      if (req.method === 'GET' && ruta === '/api/confirmar-fotos') return enviarJson(res, 200, { fotos: fotosPorConfirmar() })
+      if (req.method === 'POST' && ruta === '/api/confirmar-fotos') {
+        const { sku, decision } = await leerJson(req)
+        const foto = fotosPorConfirmar().find(f => f.sku === sku)
+        if (!foto) return enviarJson(res, 404, { ok: false, error: 'Esa foto ya no está en la lista.' })
+        if (decision !== null && !DECISIONES.includes(decision)) return enviarJson(res, 400, { ok: false, error: 'Decisión no válida.' })
+        const rutaConfirmadas = join(CONFIRMAR, 'confirmadas.json')
+        const confirmadas = leerArchivoJson(rutaConfirmadas, {})
+        if (decision) confirmadas[sku] = { decision, fecha: new Date().toISOString(), dispositivo }
+        else delete confirmadas[sku]
+        writeFileSync(rutaConfirmadas + '.tmp', JSON.stringify(confirmadas, null, 2))
+        renameSync(rutaConfirmadas + '.tmp', rutaConfirmadas)
+        revision.registrar(`${dispositivo} · Confirmar fotos: ${sku} (${foto.nombre}) → ${decision === 'usar' ? 'usar en la web' : decision === 'no-calza' ? 'no calza' : 'sin decidir'}`)
+        emitir({ tipo: 'confirmar', sku, decision, dispositivo })
+        return enviarJson(res, 200, { ok: true })
+      }
       if (req.method === 'GET' && ruta === '/api/catalogo') {
         // ronda.json (opcional): { "titulo": "...", "foco": "arena", "texto": "..." } → la pantalla abre en esa categoría
         const rutaRonda = join(DATOS, 'ronda.json')

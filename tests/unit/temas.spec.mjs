@@ -79,3 +79,10 @@ test('vista previa por URL y fecha en hora de Chile', () => {
   // 1-nov 02:00 UTC todavía es 31-oct en Punta Arenas (UTC-3)
   expect(fechaChile(new Date('2026-11-01T02:00:00Z'))).toEqual({ anio: 2026, mes: 10, dia: 31 })
 })
+
+test('portada del cupón de Navidad solo del 1 al 25 de diciembre', () => {
+  expect(temasDelDia(f('2026-12-01')).portada).toBe('navidad-cupon')
+  expect(temasDelDia(f('2026-12-25')).portada).toBe('navidad-cupon')
+  expect(temasDelDia(f('2026-12-26')).portada).toBe(null)
+  expect(temasDelDia(f('2026-11-30')).portada).toBe(null)
+})

@@ -1,6 +1,6 @@
 # Maskotería Akyra
 
-> Tienda de mascotas (pet store) en Punta Arenas, Chile, con 2 sucursales. Vende alimento para perros y gatos (también **alimento a granel por kilo**, desde 100 gramos), arena sanitaria y productos de salud e higiene. El catálogo del sitio muestra el stock real de las tiendas y los pedidos se envían por WhatsApp.
+> Tienda de mascotas (pet store) en Punta Arenas, Chile, con 2 sucursales. Vende alimento para perros y gatos (también **alimento a granel por kilo**, desde 100 gramos), arena sanitaria y productos de salud e higiene. El catálogo del sitio muestra precios y disponibilidad, y los pedidos se envían por WhatsApp.
 
 ## Alimento a granel
 El cliente elige cuántos kilos quiere (escribe los kilos, por ejemplo 1,3, o usa − y + de a 0,1 kg; mínimo 0,1 kg), ve el precio por kilo y el subtotal al instante, y retira en tienda o pide despacho. Categoría "Granel" del catálogo: /catalogo.html?categoria=granel
@@ -15,14 +15,15 @@ El cliente elige cuántos kilos quiere (escribe los kilos, por ejemplo 1,3, o us
 - Facebook: https://www.facebook.com/p/Maskoter%C3%ADa-Akyra-100042138145142/
 
 ## Sucursales y horarios
-- Casa Matriz: Av. José Martínez de Aldunate 1431, Local A, Punta Arenas. Lunes a sábado, 10:00–13:00 y 15:00–20:00.
-- Hornillas: Hornillas 080, Local A, Punta Arenas. Lunes a sábado, 10:10–13:00 y 15:00–19:30. Domingos y feriados, cerrado.
+- Casa Matriz: Av. José Martínez de Aldunate 1431, Local A, Punta Arenas. Lunes a sábado y festivos, 10:00–13:00 y 15:00–19:40; domingo, 10:30–13:00 y 15:30–19:30. Feriados irrenunciables, cerrado.
+- Hornillas: Hornillas 080, Local A, Punta Arenas. Lunes a sábado, 10:00–13:00 y 15:00–19:40. Domingos y festivos, cerrado.
 
 ## Cómo comprar
 No hay pago en línea. El cliente arma su pedido en el carrito (cantidad, talla o kilos), completa sus datos y el sitio abre WhatsApp con el pedido escrito; el cliente aprieta "Enviar" y la tienda confirma stock, total y entrega. Pago: transferencia, tarjeta débito/crédito o efectivo.
 
 ## Despacho y retiro
-- Despacho a domicilio en Punta Arenas: $2.000 zona urbana, $3.500 periferia.
+- Despacho a domicilio en Punta Arenas: el valor depende del sector y la tienda lo confirma por WhatsApp junto con el total.
+- Dos repartos al día: 12:30 y 18:30 hrs.
 - Retiro gratis en cualquiera de las 2 sucursales.
 - Detalle: /politica-despacho-retiro.html
 
@@ -32,7 +33,7 @@ No hay pago en línea. El cliente arma su pedido en el carrito (cantidad, talla 
 
 ## Páginas
 - / — inicio (categorías, granel, destacados, sucursales)
-- /catalogo.html — catálogo con stock real: categorías Perros, Gatos, Otras mascotas, Granel, Accesorios, Arena, Ropa y Salud/Higiene; buscador por producto, marca o código
+- /catalogo.html — catálogo con precios y disponibilidad: categorías Perros, Gatos, Otras mascotas, Granel, Arena y Salud/Higiene; buscador por producto, marca o código
 - /producto.html?id=… — ficha de cada producto (precio, disponibilidad, tallas)
 - /contactenos.html — formulario de contacto
 - /politica-privacidad.html — privacidad
