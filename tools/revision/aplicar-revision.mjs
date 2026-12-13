@@ -53,8 +53,9 @@ for (const [sku, c] of Object.entries(cambios)) {
     fotos.push({ sku, origen: 'oficial' })
   } else {
     copyFileSync(join(DATOS, foto.archivo), destino)
-    progreso[sku] = { ...progreso[sku], grupo: 'A', archivo: `assets/productos/${sku}.webp`, fuente: 'foto propia sacada en la tienda (revisión con la dueña)', fecha: new Date().toISOString().slice(0, 10) }
-    fotos.push({ sku, origen: 'celular' })
+    const deEnlace = foto.tipo === 'enlace' && foto.fuente
+    progreso[sku] = { ...progreso[sku], grupo: 'A', archivo: `assets/productos/${sku}.webp`, fuente: deEnlace ? 'imagen de la web elegida en la revisión (Pegar link)' : 'foto propia sacada en la tienda (revisión con la dueña)', ...(deEnlace ? { origen: foto.fuente } : {}), fecha: new Date().toISOString().slice(0, 10) }
+    fotos.push({ sku, origen: deEnlace ? 'enlace' : 'celular' })
   }
   // la foto ya está en assets: el ajuste la apunta ahí como exacta
   const destinoAjuste = ajustes.agregados.find(a => a.sku === sku) || (ajustes.modificados[sku] ||= {})
@@ -90,4 +91,4 @@ if (!process.argv.includes('--sin-archivar')) {
   writeFileSync(join(DATOS, 'revision.json'), JSON.stringify({ version: 0, creado: new Date().toISOString(), actualizado: new Date().toISOString(), cambios: {}, pila: {}, resumen: null, rondaAnterior: `rondas/${nombreRonda}` }, null, 1))
 }
 console.log(`Ajustes escritos: ${Object.keys(salida.excluidos).length} ocultos, ${Object.keys(salida.modificados).length} modificados, ${salida.agregados.length} agregados, categorías ocultas: ${salida.categoriasOcultas.join(', ') || 'ninguna'}`)
-console.log(`Fotos: ${fotos.filter(f => f.origen === 'oficial').length} oficiales, ${fotos.filter(f => f.origen === 'celular').length} del celular`)
+console.log(`Fotos: ${fotos.filter(f => f.origen === 'oficial').length} oficiales, ${fotos.filter(f => f.origen === 'enlace').length} de links, ${fotos.filter(f => f.origen === 'celular').length} del celular o pantallazos`)
