@@ -23,6 +23,7 @@ import { CATEGORIAS } from '../catalogo/reglas.mjs'
 import { Revision } from './estado.mjs'
 import { ColaFotos, cerrarTrabajadores, leerCodigoBarras, procesarFoto, rembgDisponible } from './fotos.mjs'
 import { exportarTodo } from './exportar.mjs'
+import { ErrorEnlace, imagenDesdeEnlace } from './imagen-enlace.mjs'
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 const RAIZ = resolve(AQUI, '..', '..')
@@ -215,12 +216,12 @@ export async function iniciar() {
     return r
   })
 
-  async function recibirFoto({ sku, buffer, extension, dispositivo }) {
+  async function recibirFoto({ sku, buffer, extension, dispositivo, fuente = null }) {
     const id = randomBytes(4).toString('hex')
     const nombre = nombreArchivoFoto(sku)
     const original = `fotos/originales/${nombre}-${fechaArchivo()}-${id}.${extension}`
     writeFileSync(join(DATOS, original), buffer)
-    const r = revision.cambiar({ sku, campo: 'foto', dispositivo, nombre: nombreDe(sku), valor: { id, estado: 'procesando', original, tipo: 'propia', fecha: new Date().toISOString() } })
+    const r = revision.cambiar({ sku, campo: 'foto', dispositivo, nombre: nombreDe(sku), valor: { id, estado: 'procesando', original, tipo: fuente ? 'enlace' : 'propia', ...(fuente ? { fuente } : {}), fecha: new Date().toISOString() } })
     cola.agregar({ sku, original, buffer, dispositivo, id }).catch(e => {
       console.error('Foto:', e.message)
       const actual = revision.valor(sku, 'foto')
@@ -334,18 +335,15 @@ export async function iniciar() {
         return enviarJson(res, 200, await recibirFoto({ sku, buffer, extension, dispositivo }))
       }
       if (req.method === 'POST' && ruta === '/api/foto-enlace') {
+        // Enlace directo a una imagen, página de una tienda o enlace de Google Imágenes (tools/revision/imagen-enlace.mjs)
         const { sku, enlace } = await leerJson(req)
         if (!existe(sku)) return enviarJson(res, 404, { ok: false, error: 'Producto no encontrado' })
-        let destino
-        try { destino = new URL(enlace) } catch { return enviarJson(res, 400, { ok: false, error: 'El enlace no es válido.' }) }
-        if (!/^https?:$/.test(destino.protocol)) return enviarJson(res, 400, { ok: false, error: 'El enlace debe empezar con http:// o https://' })
-        let respuesta
-        try { respuesta = await fetch(destino, { redirect: 'follow', signal: AbortSignal.timeout(20000) }) } catch { return enviarJson(res, 502, { ok: false, error: 'No se pudo descargar la imagen (¿hay internet?).' }) }
-        const extension = extensionDe(respuesta.headers.get('content-type'))
-        if (!respuesta.ok || !extension) return enviarJson(res, 400, { ok: false, error: 'Ese enlace no es una imagen.' })
-        const buffer = Buffer.from(await respuesta.arrayBuffer())
-        if (buffer.length > MAX_FOTO) return enviarJson(res, 400, { ok: false, error: 'La imagen es demasiado grande.' })
-        return enviarJson(res, 200, await recibirFoto({ sku, buffer, extension, dispositivo }))
+        let img
+        try { img = await imagenDesdeEnlace(enlace, { permitirInternas: process.env.AKYRA_ENLACES_LOCALES === '1' }) } catch (e) {
+          if (e instanceof ErrorEnlace) return enviarJson(res, 400, { ok: false, error: e.message })
+          throw e
+        }
+        return enviarJson(res, 200, await recibirFoto({ sku, buffer: img.buffer, extension: img.extension, dispositivo, fuente: img.url }))
       }
       if (req.method === 'POST' && ruta === '/api/foto/elegir') {
         const { sku, eleccion } = await leerJson(req)

@@ -471,8 +471,84 @@ function filaPendiente(p) {
   }
   const google = `https://www.google.com/search?udm=2&hl=es-419&gl=cl&q=${encodeURIComponent(p.nombre)}`
   fila.querySelector('.rev-foto-pendiente__acciones').append(
-    h('a', { class: 'boton boton--secundario', href: google, target: '_blank', rel: 'noopener', text: 'Buscar en Google' }))
+    h('a', { class: 'boton boton--secundario', href: google, target: '_blank', rel: 'noopener', text: 'Buscar en Google' }),
+    h('button', { type: 'button', class: 'boton boton--secundario', dataset: { accion: 'pegar-pantallazo' }, 'aria-label': `Pegar pantallazo de ${p.nombre}`, text: 'Pegar pantallazo' }),
+    h('button', { type: 'button', class: 'boton boton--secundario', dataset: { accion: 'pegar-link' }, 'aria-label': `Pegar link de la imagen de ${p.nombre}`, text: 'Pegar link de la imagen' }),
+    h('button', { type: 'button', class: 'boton boton--secundario rev-peligro', dataset: { accion: 'eliminar' }, 'aria-label': `Quitar de la web: ${p.nombre}`, text: 'Quitar de la web' }))
   return fila
+}
+
+// "Pegar pantallazo": Ctrl+V (o el botón, si el navegador deja leer el portapapeles) con una imagen copiada
+// (Win+Shift+S, Impr Pant o "Copiar imagen" en el navegador). La foto sigue el camino de "Subir foto".
+function dialogoPantallazo(p) {
+  const estadoPegado = h('p', { class: 'rev-pegar__estado', role: 'status', text: '' })
+  const usar = async archivo => {
+    if (!archivo) { estadoPegado.textContent = 'Lo que copiaste no es una imagen. Copia el pantallazo y vuelve a pegarlo.'; return }
+    cerrarDialogo()
+    await subirFoto(p.sku, archivo)
+  }
+  const alPegar = e => {
+    const item = [...(e.clipboardData?.items || [])].find(i => i.kind === 'file' && i.type.startsWith('image/'))
+    if (!item && e.clipboardData?.getData('text')?.trim().match(/^https?:\/\//)) {
+      e.preventDefault(); cerrarDialogo(); dialogoLink(p, e.clipboardData.getData('text').trim()); return
+    }
+    e.preventDefault()
+    usar(item?.getAsFile())
+  }
+  const zona = h('div', { class: 'rev-pegar', tabindex: '0', role: 'region', 'aria-label': 'Zona para pegar el pantallazo' },
+    h('p', { class: 'rev-pegar__titulo', text: 'Presiona Ctrl+V para pegar' }),
+    h('p', { text: 'Primero copia la imagen: Windows + Shift + S para recortar un pantallazo, o clic derecho sobre la foto en el navegador → "Copiar imagen".' }))
+  const leerPortapapeles = navigator.clipboard?.read ? h('button', {
+    type: 'button', class: 'boton boton--secundario', text: 'Pegar lo que copié',
+    onclick: async () => {
+      try {
+        for (const item of await navigator.clipboard.read()) {
+          const tipo = item.types.find(t => t.startsWith('image/'))
+          if (tipo) { const blob = await item.getType(tipo); await usar(new File([blob], 'pantallazo.png', { type: tipo })); return }
+        }
+        estadoPegado.textContent = 'No hay ninguna imagen copiada. Copia el pantallazo y vuelve a intentarlo.'
+      } catch { estadoPegado.textContent = 'El navegador no dejó leer lo copiado: haz clic en el recuadro y presiona Ctrl+V.' }
+    }
+  }) : null
+  document.addEventListener('paste', alPegar)
+  abrirDialogo(`Pegar pantallazo: ${p.nombre}`, [zona, leerPortapapeles ? h('div', { class: 'fila-botones' }, leerPortapapeles) : null, estadoPegado].filter(Boolean),
+    { sku: p.sku, alCerrar: () => document.removeEventListener('paste', alPegar) })
+  zona.focus()
+}
+
+// "Pegar link de la imagen": enlace directo a la foto, página de la tienda o enlace de Google Imágenes. El PC busca la
+// foto del producto en esa página y la deja lista (sin fondo, cuadrada, 800 px) como cualquier foto subida.
+function dialogoLink(p, inicial = '') {
+  const entrada = h('input', { id: 'link-imagen', type: 'url', inputmode: 'url', autocomplete: 'off', placeholder: 'https://…', value: inicial })
+  const aviso = h('p', { class: 'rev-pegar__estado', role: 'status', text: '' })
+  const boton = h('button', { type: 'submit', class: 'boton boton--primario', text: 'Buscar la imagen' })
+  const formulario = h('form', {
+    class: 'rev-link',
+    onsubmit: async e => {
+      e.preventDefault()
+      const enlace = entrada.value.trim()
+      if (!/^https?:\/\//i.test(enlace)) { aviso.textContent = 'Pega el link completo, empezando con https://'; entrada.focus(); return }
+      boton.disabled = true
+      aviso.textContent = 'Buscando la imagen en ese link… (unos segundos)'
+      estado.subidas.add(p.sku)
+      try {
+        await api('/api/foto-enlace', { metodo: 'POST', datos: { sku: p.sku, enlace } })
+        avisar('Imagen encontrada: quitando el fondo…')
+        cerrarDialogo()
+      } catch (err) {
+        estado.subidas.delete(p.sku)
+        boton.disabled = false
+        aviso.textContent = err.message
+        entrada.focus()
+      }
+    }
+  },
+    h('p', { text: 'Pega el link de la página donde está la foto (por ejemplo la tienda que aparece en Google Imágenes) o el link directo de la imagen. Yo busco la foto del producto, le quito el fondo y la dejo cuadrada.' }),
+    h('label', { class: 'rev-campo', for: 'link-imagen' }, 'Link de la imagen', entrada),
+    aviso,
+    h('div', { class: 'fila-botones' }, boton, h('button', { type: 'button', class: 'boton boton--secundario', text: 'Cancelar', onclick: cerrarDialogo })))
+  abrirDialogo(`Pegar link de la imagen: ${p.nombre}`, formulario, { sku: p.sku })
+  entrada.focus()
 }
 
 function pintarPendientes() {
@@ -1081,6 +1157,8 @@ function activarPantalla() {
       } else await cambiar(sku, 'disponibilidad', !esNuevo(p) && nuevo === original ? null : nuevo)
     } else if (accion === 'modificar') dialogoModificar(p)
     else if (accion === 'eliminar') dialogoEliminar(p)
+    else if (accion === 'pegar-pantallazo') dialogoPantallazo(p)
+    else if (accion === 'pegar-link') dialogoLink(p)
     else if (accion === 'no-eliminar') await cambiar(sku, 'eliminar', null)
     else if (accion === 'revisado') await cambiar(sku, 'revisado', valor(p, 'revisado') ? null : true)
     else if (accion === 'deshacer') {

@@ -34,10 +34,10 @@ export async function crearInventario(ruta) {
 }
 
 // Levanta la herramienta. Devuelve { url, origen, clave, carpeta, detener() }.
-export async function iniciarHerramienta({ carpeta = mkdtempSync(join(tmpdir(), 'akyra-revision-')), excel = null, clave = randomBytes(8).toString('hex') } = {}) {
+export async function iniciarHerramienta({ carpeta = mkdtempSync(join(tmpdir(), 'akyra-revision-')), excel = null, clave = randomBytes(8).toString('hex'), entorno = {} } = {}) {
   if (!excel) { excel = join(carpeta, 'Inventario_Prueba_v1.xlsx'); await crearInventario(excel) }
   const proceso = spawn(process.execPath, [join(RAIZ, 'tools', 'revision', 'servidor.mjs'), '--sin-navegador'], {
-    env: { ...process.env, PORT: '0', AKYRA_CLAVE: clave, AKYRA_REVISION_DIR: join(carpeta, 'revision-catalogo'), AKYRA_BASE: BASE, AKYRA_EXCEL: excel, AKYRA_AJUSTES: join(RAIZ, 'tests', 'fixtures', 'revision', 'ajustes-vacios.json') },
+    env: { ...process.env, PORT: '0', AKYRA_CLAVE: clave, AKYRA_REVISION_DIR: join(carpeta, 'revision-catalogo'), AKYRA_BASE: BASE, AKYRA_EXCEL: excel, AKYRA_AJUSTES: join(RAIZ, 'tests', 'fixtures', 'revision', 'ajustes-vacios.json'), ...entorno },
     stdio: ['ignore', 'pipe', 'pipe']
   })
   let salida = ''

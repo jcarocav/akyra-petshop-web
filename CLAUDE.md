@@ -154,8 +154,14 @@ cada ronda de revisión. Después de `npm run catalogo` o `node tools/catalogo/a
   fechado (`tools/revision/cargar-lista-duena-2026-12-05.mjs`), sin tocar revision.json.
 - Lista de productos sin imagen para sacar fotos (`node tools/revision/lista-sin-imagen.mjs`): `revision-catalogo/productos-sin-imagen.xlsx` (y la pestaña
   "Fotos por sacar", que ya no incluye eliminados, categorías ocultas ni códigos inventados).
-- Pestaña "Imágenes pendientes": solo lo que **se ve en la web** con la imagen de relleno (`p.publicado && !imagen`),
-  con "Subir foto" y "Buscar en Google" (nombre tal como sale en la web). Es la lista de imágenes que falta conseguir.
+- Pestaña "Imágenes pendientes": solo lo que **se ve en la web** con la imagen de relleno (`p.publicado && !imagen`).
+  Es la lista de imágenes que falta conseguir. Cada producto tiene "Sacar foto", "Subir foto", "Buscar en Google" (nombre tal
+  como sale en la web), **"Pegar pantallazo"** (Ctrl+V o "Pegar lo que copié"; si lo copiado es un link, abre "Pegar link"),
+  **"Pegar link de la imagen"** y **"Quitar de la web"** (lo mismo que "Eliminar de la web" de la card). El link puede ser la
+  imagen directa, la página de una tienda o un enlace de Google Imágenes (`imgres?imgurl=`): `tools/revision/imagen-enlace.mjs`
+  busca la foto del producto (JSON-LD del producto, og:image, fotos de producto; descarta logos e íconos; mínimo 200 px) y
+  no va a direcciones de la red local (`AKYRA_ENLACES_LOCALES=1` solo en pruebas). Todas las fotos siguen la cola de siempre
+  (sin fondo, fondo blanco, cuadrada, 800 px) y quedan con `tipo: "enlace"` + `fuente` o `tipo: "propia"`.
 - La herramienta usa el SKU publicado de los productos agregados en rondas anteriores (`tools/catalogo/skus-generados.json`,
   solo lectura); sin eso no aparecían y los conteos no calzaban con la web.
 - Pruebas: `npx playwright test --project=revision` (catálogo de prueba `tests/fixtures/revision/`) y

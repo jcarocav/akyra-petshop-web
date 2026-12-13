@@ -199,3 +199,10 @@ main { padding: 16px var(--margen) 40px; background: var(--blanco); min-height: 
 .rev-ronda p { margin: 0; }
 .rev-ronda__titulo { font-family: var(--fuente-titulos); font-size: 1.2rem; color: var(--turquesa-texto); }
 .rev-confirmar__no-calza[aria-pressed="true"] { background: var(--magenta-suave); border-color: var(--magenta-oscuro); color: var(--magenta-oscuro); }
+/* Pegar pantallazo / link (pestaña "Imágenes pendientes") */
+.rev-pegar { border: 2px dashed var(--borde-control); border-radius: var(--radio); padding: 22px 18px; text-align: center; background: var(--crema); margin-bottom: 12px; }
+.rev-pegar:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; border-color: var(--turquesa-texto); }
+.rev-pegar p { margin: 0 0 6px; }
+.rev-pegar__titulo { font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.2rem; }
+.rev-pegar__estado { min-height: 1.4em; font-weight: 700; color: var(--rev-amarillo-texto); }
+.rev-link { display: grid; gap: 10px; }
