@@ -340,6 +340,9 @@
   "OTR-MONC-001": {
    "motivo": "card repetida"
   },
+  "OTR-PETS-001": {
+   "motivo": "mantener oculto"
+  },
   "PER-ALFA-003": {
    "motivo": "card editada con la imagen oficial"
   },
@@ -445,6 +448,9 @@
   "PER-NATU-011": {
    "motivo": "ya no se vende"
   },
+  "PER-PETS-001": {
+   "motivo": "ocultar"
+  },
   "PER-PROP-001": {
    "motivo": "no más"
   },
@@ -465,6 +471,9 @@
   },
   "PER-TAST-009": {
    "motivo": "ya no hay"
+  },
+  "PER-TOPK-002": {
+   "motivo": "ocultar, es un accesorio"
   },
   "PER-VETL-004": {
    "motivo": "ya se corrigió la card que tiene la imagen oficial"
@@ -543,7 +552,9 @@
    "precio": 14500
   },
   "ACC-BENG-001": {
-   "precio": 5100
+   "precio": 5100,
+   "imagen": "assets/productos/ACC-BENG-001.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-BENG-002": {
    "precio": 22500
@@ -566,16 +577,24 @@
    "precio": 5200
   },
   "ACC-CLEA-001": {
-   "precio": 4900
+   "precio": 4900,
+   "imagen": "assets/productos/ACC-CLEA-001.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-CLEA-002": {
-   "precio": 4900
+   "precio": 4900,
+   "imagen": "assets/productos/ACC-CLEA-002.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-CLEA-003": {
-   "precio": 4900
+   "precio": 4900,
+   "imagen": "assets/productos/ACC-CLEA-003.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-CLEA-004": {
-   "precio": 4900
+   "precio": 4900,
+   "imagen": "assets/productos/ACC-CLEA-004.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-CRYS-001": {
    "precio": 9500
@@ -590,16 +609,26 @@
    "precio": 6400
   },
   "ACC-EASY-004": {
-   "precio": 6400
+   "precio": 6400,
+   "imagen": "assets/productos/ACC-EASY-004.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-EASY-006": {
    "precio": 6400
   },
   "ACC-EASY-007": {
-   "precio": 6400
+   "precio": 6400,
+   "imagen": "assets/productos/ACC-EASY-007.webp",
+   "imagenTipo": "exacta"
+  },
+  "ACC-EASY-008": {
+   "imagen": "assets/productos/ACC-EASY-008.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-FIT-001": {
-   "precio": 2950
+   "precio": 2950,
+   "imagen": "assets/productos/ACC-FIT-001.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-FIT-002": {
    "precio": 15000
@@ -616,7 +645,9 @@
    "precio": 12500
   },
   "ACC-GEN-013": {
-   "precio": 4400
+   "precio": 4400,
+   "imagen": "assets/productos/ACC-GEN-013.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-MOND-064": {
    "precio": 4200
@@ -628,7 +659,13 @@
    "imagenTipo": "exacta"
   },
   "ACC-NEOC-001": {
-   "precio": 22500
+   "precio": 22500,
+   "imagen": "assets/productos/ACC-NEOC-001.webp",
+   "imagenTipo": "exacta"
+  },
+  "ACC-PETB-001": {
+   "imagen": "assets/productos/ACC-PETB-001.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-PETB-003": {
    "precio": 3400
@@ -641,6 +678,10 @@
   },
   "ACC-PETB-009": {
    "precio": 3500
+  },
+  "ACC-PREM-001": {
+   "imagen": "assets/productos/ACC-PREM-001.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-THXP-003": {
    "tallas": {
@@ -663,7 +704,9 @@
   },
   "ACC-TOPK-006": {
    "nombre": "Arena Sanitaria Top-K9 Cristal Fresh 1,6 Kg",
-   "precio": 5400
+   "precio": 5400,
+   "imagen": "assets/productos/ACC-TOPK-006.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-TOPK-007": {
    "precio": 11900
@@ -672,10 +715,14 @@
    "precio": 2700
   },
   "ACC-TOPK-010": {
-   "precio": 6100
+   "precio": 6100,
+   "imagen": "assets/productos/ACC-TOPK-010.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-TOPK-014": {
-   "precio": 2700
+   "precio": 2700,
+   "imagen": "assets/productos/ACC-TOPK-014.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-TOPK-016": {
    "nombre": "Sabanillas Entrenamiento Perros 30und 60x60"
@@ -688,6 +735,10 @@
   },
   "ACC-TURB-005": {
    "precio": 13400
+  },
+  "ACC-TURK-001": {
+   "imagen": "assets/productos/ACC-TURK-001.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-ULTR-001": {
    "precio": 7500
@@ -702,13 +753,19 @@
    "precio": 12500
   },
   "ACC-VIPC-004": {
-   "precio": 4400
+   "precio": 4400,
+   "imagen": "assets/productos/ACC-VIPC-004.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-VIPC-005": {
-   "precio": 6700
+   "precio": 6700,
+   "imagen": "assets/productos/ACC-VIPC-005.webp",
+   "imagenTipo": "exacta"
   },
   "ACC-VIPC-006": {
-   "precio": 4400
+   "precio": 4400,
+   "imagen": "assets/productos/ACC-VIPC-006.webp",
+   "imagenTipo": "exacta"
   },
   "GAT-AGIL-003": {
    "precio": 10300
@@ -727,6 +784,10 @@
   "GAT-AMLI-001": {
    "precio": 13900
   },
+  "GAT-ANIM-001": {
+   "imagen": "assets/productos/GAT-ANIM-001.webp",
+   "imagenTipo": "exacta"
+  },
   "GAT-APPE-001": {
    "nombre": "Alimento Appetit Gato Carne y Avena, 10 Kg"
   },
@@ -735,6 +796,14 @@
   },
   "GAT-APPL-002": {
    "precio": 1900
+  },
+  "GAT-BEST-001": {
+   "imagen": "assets/productos/GAT-BEST-001.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-BEST-002": {
+   "imagen": "assets/productos/GAT-BEST-002.webp",
+   "imagenTipo": "exacta"
   },
   "GAT-BEST-003": {
    "precio": 1950
@@ -747,6 +816,10 @@
   "GAT-BEST-005": {
    "precio": 1950,
    "imagen": "assets/productos/GAT-BEST-005.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-BEST-008": {
+   "imagen": "assets/productos/GAT-BEST-008.webp",
    "imagenTipo": "exacta"
   },
   "GAT-BIOF-006": {
@@ -878,6 +951,14 @@
   "GAT-FELI-011": {
    "nombre": "Snack Felix Travesuras Bocaditos de Salmón 40 Gr",
    "precio": 890
+  },
+  "GAT-FELI-015": {
+   "imagen": "assets/productos/GAT-FELI-015.webp",
+   "imagenTipo": "exacta"
+  },
+  "GAT-FELI-016": {
+   "imagen": "assets/productos/GAT-FELI-016.webp",
+   "imagenTipo": "exacta"
   },
   "GAT-FELN-001": {
    "precio": 49000
@@ -1015,6 +1096,21 @@
   "GAT-NYD-011": {
    "precio": 21900
   },
+  "GAT-OMEG-001": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Salmón 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
+  },
+  "GAT-OMEG-002": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Atún 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
+  },
+  "GAT-OMEG-003": {
+   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Pollo 60 Gr",
+   "marca": "Dentalight",
+   "precio": 1700
+  },
   "GAT-PROP-005": {
    "precio": 51900
   },
@@ -1101,6 +1197,10 @@
   },
   "GAT-WHIS-014": {
    "disponibilidad": "con-stock"
+  },
+  "GRA-AGRO-001": {
+   "imagen": "assets/productos/GRA-AGRO-001.webp",
+   "imagenTipo": "exacta"
   },
   "GRA-APPE-001": {
    "nombre": "Appetit Gato Adulto Mix Proteínas a granel",
@@ -1189,19 +1289,33 @@
    "precio": 5900
   },
   "PER-BEST-001": {
-   "precio": 1950
+   "precio": 1950,
+   "imagen": "assets/productos/PER-BEST-001.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-BEST-002": {
+   "imagen": "assets/productos/PER-BEST-002.webp",
+   "imagenTipo": "exacta"
   },
   "PER-BEST-003": {
-   "precio": 1950
+   "precio": 1950,
+   "imagen": "assets/productos/PER-BEST-003.webp",
+   "imagenTipo": "exacta"
   },
   "PER-BEST-004": {
-   "precio": 1950
+   "precio": 1950,
+   "imagen": "assets/productos/PER-BEST-004.webp",
+   "imagenTipo": "exacta"
   },
   "PER-CACH-002": {
    "precio": 36000
   },
   "PER-CHAM-007": {
    "precio": 37900
+  },
+  "PER-CHAM-008": {
+   "imagen": "assets/productos/PER-CHAM-008.webp",
+   "imagenTipo": "exacta"
   },
   "PER-DENT-001": {
    "nombre": "Dentastix Perro Adulto Cuidado Diario, Razas Grande 270Gr"
@@ -1211,6 +1325,10 @@
   },
   "PER-DENT-003": {
    "nombre": "Dentastix Perro Adulto Cuidado Diario, Razas Pequeñas 110Gr"
+  },
+  "PER-FITF-002": {
+   "imagen": "assets/productos/PER-FITF-002.webp",
+   "imagenTipo": "exacta"
   },
   "PER-FITF-006": {
    "precio": 25500
@@ -1248,6 +1366,18 @@
   "PER-FITF-031": {
    "nombre": "Snack Fit Formula Costillitas Cordero 100 Gr",
    "imagen": "assets/productos/PER-FITF-031.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-FITF-034": {
+   "imagen": "assets/productos/PER-FITF-034.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-FITF-035": {
+   "imagen": "assets/productos/PER-FITF-035.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-FITF-036": {
+   "imagen": "assets/productos/PER-FITF-036.webp",
    "imagenTipo": "exacta"
   },
   "PER-FORA-001": {
@@ -1302,7 +1432,9 @@
    "precio": 36900
   },
   "PER-MUNC-001": {
-   "precio": 2600
+   "precio": 2600,
+   "imagen": "assets/productos/PER-MUNC-001.webp",
+   "imagenTipo": "exacta"
   },
   "PER-NATU-003": {
    "nombre": "Snack Naturalistic, Sabor Cordero 100gr",
@@ -1349,6 +1481,10 @@
   "PER-PEDI-012": {
    "precio": 54000
   },
+  "PER-PEDI-013": {
+   "imagen": "assets/productos/PER-PEDI-013.webp",
+   "imagenTipo": "exacta"
+  },
   "PER-ROYA-002": {
    "precio": 5100
   },
@@ -1363,6 +1499,10 @@
   },
   "PER-TAST-006": {
    "imagen": "assets/productos/PER-TAST-006.webp",
+   "imagenTipo": "exacta"
+  },
+  "PER-TAST-007": {
+   "imagen": "assets/productos/PER-TAST-007.webp",
    "imagenTipo": "exacta"
   },
   "PER-VETL-001": {
@@ -1401,10 +1541,18 @@
    "precio": 4900
   },
   "SAL-BIOL-005": {
-   "precio": 3700
+   "precio": 3700,
+   "imagen": "assets/productos/SAL-BIOL-005.webp",
+   "imagenTipo": "exacta"
+  },
+  "SAL-BIOL-006": {
+   "imagen": "assets/productos/SAL-BIOL-006.webp",
+   "imagenTipo": "exacta"
   },
   "SAL-BIOL-010": {
-   "nombre": "Hierba Gatera Bioline Tubito 15 ml"
+   "nombre": "Hierba Gatera Bioline Tubito 15 ml",
+   "imagen": "assets/productos/SAL-BIOL-010.webp",
+   "imagenTipo": "exacta"
   },
   "SAL-BIOL-011": {
    "precio": 2300
@@ -1464,21 +1612,6 @@
   },
   "SAL-TOPK-002": {
    "precio": 850
-  },
-  "GAT-OMEG-001": {
-   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Salmón 60 Gr",
-   "marca": "Dentalight",
-   "precio": 1700
-  },
-  "GAT-OMEG-002": {
-   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Atún 60 Gr",
-   "marca": "Dentalight",
-   "precio": 1700
-  },
-  "GAT-OMEG-003": {
-   "nombre": "Snack Dentalight Omegas+ Crunchy Gato Sabor Pollo 60 Gr",
-   "marca": "Dentalight",
-   "precio": 1700
   }
  },
  "agregados": [

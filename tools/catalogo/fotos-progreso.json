@@ -40,9 +40,9 @@
   "fecha": "2026-11-01"
  },
  "ACC-BENG-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria bengala aroma lavanda kg (0)",
@@ -64,7 +64,9 @@
    "petcity.cl: arena sanitaria bengala 4 KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-BENG-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-BENG-002": {
   "grupo": "A",
@@ -608,9 +610,9 @@
   "fecha": "2026-10-29"
  },
  "ACC-CLEA-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria clean cat aglutinante aroma (0)",
@@ -632,12 +634,14 @@
    "petcity.cl: arena sanitaria clean 4KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-CLEA-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-CLEA-002": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria clean cat aglutinante aroma (0)",
@@ -659,12 +663,14 @@
    "petcity.cl: arena sanitaria clean 4KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-CLEA-002.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-CLEA-003": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria clean cat aglutinante aroma (0)",
@@ -686,12 +692,14 @@
    "petcity.cl: arena sanitaria clean 4KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-CLEA-003.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-CLEA-004": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria clean cat aglutinante aroma (0)",
@@ -713,7 +721,21 @@
    "petcity.cl: arena sanitaria clean 4KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-CLEA-004.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
+ },
+ "ACC-COOL-001": {
+  "grupo": "A",
+  "metodo": "catálogo de petvet.cl",
+  "confirmaCodigo": false,
+  "titulo": "Arena Sanitaria Cool & Clean 17.2 kg",
+  "pagina": "https://www.petvet.cl/products/arena-cool-clean-17-2-kg",
+  "origen": "https://cdn.shopify.com/s/files/1/0556/8898/6785/files/arena-cool-clean-17-2-kg.png?v=1774972588",
+  "archivo": "assets/productos/ACC-COOL-001.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
  },
  "ACC-CRYS-001": {
   "grupo": "A",
@@ -785,9 +807,9 @@
   "fecha": "2026-10-29"
  },
  "ACC-EASY-004": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria easy clean aroma talco (0)",
@@ -809,7 +831,9 @@
    "petcity.cl: arena sanitaria easy 5 L (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-EASY-004.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-EASY-006": {
   "grupo": "A",
@@ -822,7 +846,7 @@
   "fecha": "2026-11-01"
  },
  "ACC-EASY-007": {
-  "grupo": "C",
+  "grupo": "A",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria easy clean aroma cafe (0)",
@@ -845,11 +869,13 @@
    "petcity.cl: arena sanitaria (12)"
   ],
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
-  "catalogosTiendas": true
+  "fecha": "2026-12-14",
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-EASY-007.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-EASY-008": {
-  "grupo": "C",
+  "grupo": "A",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria easy clean aroma cafe (0)",
@@ -872,8 +898,10 @@
    "petcity.cl: arena sanitaria (12)"
   ],
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
-  "catalogosTiendas": true
+  "fecha": "2026-12-14",
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-EASY-008.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-FELI-002": {
   "grupo": "B",
@@ -898,9 +926,9 @@
   "fecha": "2026-12-09"
  },
  "ACC-FIT-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria aglomerante fit form lavanda (0)",
@@ -922,7 +950,9 @@
    "petcity.cl: arena sanitaria aglomerante 2 KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-FIT-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-FIT-002": {
   "grupo": "A",
@@ -1070,9 +1100,9 @@
   "referencialCatalogos": true
  },
  "ACC-GEN-013": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria vip kg (0)",
@@ -1094,7 +1124,9 @@
    "petcity.cl: arena sanitaria vip 3 KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-GEN-013.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-GEN-014": {
   "grupo": "C",
@@ -7603,9 +7635,9 @@
   "referencialCatalogos": true
  },
  "ACC-NEOC-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria neo clean lavanda 20 (0)",
@@ -7627,7 +7659,9 @@
    "petcity.cl: arena sanitaria neo 20 KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-NEOC-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-OUSH-001": {
   "grupo": "C",
@@ -7654,9 +7688,9 @@
   "referencialCatalogos": true
  },
  "ACC-PETB-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: shampoo petbrilho camomilla 500 ml (0)",
@@ -7678,7 +7712,9 @@
    "petcity.cl: shampoo petbrilho camomilla 500 ML (0)",
    "petcity.cl: shampoo petbrilho (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-PETB-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-PETB-002": {
   "grupo": "A",
@@ -7929,7 +7965,7 @@
   "referencialCatalogos": true
  },
  "ACC-PREM-001": {
-  "grupo": "C",
+  "grupo": "A",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria premium black 20 kg (0)",
@@ -7952,8 +7988,10 @@
    "petcity.cl: arena sanitaria (12)"
   ],
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
-  "catalogosTiendas": true
+  "fecha": "2026-12-14",
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-PREM-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-THXP-003": {
   "grupo": "A",
@@ -8018,9 +8056,9 @@
   "fecha": "2026-12-09"
  },
  "ACC-TOPK-006": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria topk9 cristal fino 1.6 (0)",
@@ -8042,7 +8080,9 @@
    "petcity.cl: arena sanitaria topk9 1.6 KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-TOPK-006.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-TOPK-007": {
   "grupo": "A",
@@ -8096,9 +8136,9 @@
   "catalogosTiendas": true
  },
  "ACC-TOPK-010": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria ecologica topk9.4 kg (0)",
@@ -8120,7 +8160,9 @@
    "petcity.cl: arena sanitaria ecologica 4 KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-TOPK-010.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-TOPK-011": {
   "grupo": "B",
@@ -8176,9 +8218,9 @@
   "referencialCatalogos": true
  },
  "ACC-TOPK-014": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria aglutinante topk9 aroma natural (0)",
@@ -8200,7 +8242,9 @@
    "petcity.cl: arena sanitaria aglutinante 2 KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-TOPK-014.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-TOPK-015": {
   "grupo": "A",
@@ -8371,6 +8415,12 @@
   "archivo": "assets/productos/ACC-TURB-007.webp",
   "fecha": "2026-11-01"
  },
+ "ACC-TURK-001": {
+  "grupo": "A",
+  "archivo": "assets/productos/ACC-TURK-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)",
+  "fecha": "2026-12-14"
+ },
  "ACC-VIPC-001": {
   "grupo": "A",
   "metodo": "nombre",
@@ -8402,9 +8452,9 @@
   "fecha": "2026-10-29"
  },
  "ACC-VIPC-004": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria vip cat aroma lavanda (0)",
@@ -8426,12 +8476,14 @@
    "petcity.cl: arena sanitaria vip 3KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-VIPC-004.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-VIPC-005": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria vip cat aroma rosas (0)",
@@ -8453,10 +8505,12 @@
    "petcity.cl: arena sanitaria vip 5KG (0)",
    "petcity.cl: arena sanitaria (12)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-VIPC-005.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-VIPC-006": {
-  "grupo": "C",
+  "grupo": "A",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: arena sanitaria aglutinante vip aroma talco (0)",
@@ -8479,8 +8533,10 @@
    "petcity.cl: arena sanitaria (12)"
   ],
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
-  "catalogosTiendas": true
+  "fecha": "2026-12-14",
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/ACC-VIPC-006.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "ACC-WOND-001": {
   "grupo": "B",
@@ -8818,9 +8874,9 @@
   "fecha": "2026-10-30"
  },
  "GAT-ANIM-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: animalplanet cat pechuga pollo (0)",
@@ -8842,7 +8898,9 @@
    "petcity.cl: animalplanet cat pechuga (0)",
    "petcity.cl: animalplanet cat (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/GAT-ANIM-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "GAT-ANIM-002": {
   "grupo": "A",
@@ -8867,9 +8925,9 @@
   "fecha": "2026-12-09"
  },
  "GAT-BEST-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: bestpet adulto cat carne (0)",
@@ -8891,15 +8949,17 @@
    "petcity.cl: bestpet adulto cat (0)",
    "petcity.cl: bestpet adulto (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/GAT-BEST-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "GAT-BEST-002": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "foto descartada en la revisión: otra variante o sabor que el producto",
   "descartadas": [
    "https://invet.ge/files/uploads/1.jpg"
   ],
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: bestpet gato adulto salmon (0)",
@@ -8921,7 +8981,9 @@
    "petcity.cl: bestpet gato adulto (0)",
    "petcity.cl: bestpet gato (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/GAT-BEST-002.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "GAT-BEST-003": {
   "grupo": "A",
@@ -9028,7 +9090,7 @@
   "catalogosTiendas": true
  },
  "GAT-BEST-008": {
-  "grupo": "C",
+  "grupo": "A",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: bestpet adulto cat pollo (0)",
@@ -9051,8 +9113,10 @@
    "petcity.cl: bestpet adulto (0)"
   ],
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
-  "catalogosTiendas": true
+  "fecha": "2026-12-14",
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/GAT-BEST-008.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "GAT-BIOF-002": {
   "grupo": "A",
@@ -9226,6 +9290,30 @@
   "origen": "https://www.tusmascotas.cl/wp-content/uploads/2024/05/8436600821066-1.png",
   "archivo": "assets/productos/GAT-BRAV-017.webp",
   "fecha": "2026-11-01"
+ },
+ "GAT-BRAV-020": {
+  "grupo": "A",
+  "metodo": "catálogo de amigales.cl",
+  "confirmaCodigo": false,
+  "titulo": "Bravery Snack Creamy de Atún y Espinaca para Gatos 56 g",
+  "pagina": "https://www.amigales.cl/products/bravery-snack-creamy-atun-espinaca-gatos-56-g",
+  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/bravery_creamy_tuna_espinaca_1.webp?v=1795094285",
+  "archivo": "assets/productos/GAT-BRAV-020.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
+ },
+ "GAT-BRAV-021": {
+  "grupo": "A",
+  "metodo": "catálogo de amigales.cl",
+  "confirmaCodigo": false,
+  "titulo": "Bravery Snack Creamy de Pollo y Zanahoria para Gatos 56 g",
+  "pagina": "https://www.amigales.cl/products/bravery-snack-creamy-pollo-zanahoria-gatos-56-g",
+  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/bravery_creamy_pollo_zanahoria_1.webp?v=1795094698",
+  "archivo": "assets/productos/GAT-BRAV-021.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
  },
  "GAT-CATC-001": {
   "grupo": "A",
@@ -10017,6 +10105,18 @@
   "archivo": "assets/productos/GAT-CHUR-047.webp",
   "fecha": "2026-10-30"
  },
+ "GAT-CHUR-048": {
+  "grupo": "A",
+  "metodo": "catálogo de amigales.cl",
+  "confirmaCodigo": false,
+  "titulo": "Churu Stew Guiso de Pollo y Atún 40 g",
+  "pagina": "https://www.amigales.cl/products/churu-stew-pollo-atun-gatos",
+  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/stew_chicken_tuna_pouch_1.webp?v=1781621150",
+  "archivo": "assets/productos/GAT-CHUR-048.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
+ },
  "GAT-CREM-003": {
   "grupo": "A",
   "metodo": "tienda tusmascotas.cl (búsqueda pública)",
@@ -10382,6 +10482,18 @@
   "fecha": "2026-11-01",
   "catalogosTiendas": true
  },
+ "GAT-FELI-015": {
+  "grupo": "A",
+  "archivo": "assets/productos/GAT-FELI-015.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)",
+  "fecha": "2026-12-14"
+ },
+ "GAT-FELI-016": {
+  "grupo": "A",
+  "archivo": "assets/productos/GAT-FELI-016.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)",
+  "fecha": "2026-12-14"
+ },
  "GAT-FELN-001": {
   "grupo": "A",
   "metodo": "catálogo de mascoteriagonzalito.cl",
@@ -10467,6 +10579,18 @@
   "origen": "https://santafemascotas.cl/wp-content/uploads/2026/03/MKP-Pouch-gato-salmon-1186x1536-1.png",
   "archivo": "assets/productos/GAT-FITF-004.webp",
   "fecha": "2026-10-29"
+ },
+ "GAT-FITF-005": {
+  "grupo": "A",
+  "metodo": "catálogo de amigales.cl",
+  "confirmaCodigo": false,
+  "titulo": "Fit Formula Pouch Pollo para Gatos 85 g",
+  "pagina": "https://www.amigales.cl/products/fit-formula-pouch-pollo-gatos-85g",
+  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/fit_formula_gato_pollo_pouch_ad8b645a-af03-4aa1-a48f-fc3a3184d0e4.jpg?v=1771885429",
+  "archivo": "assets/productos/GAT-FITF-005.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
  },
  "GAT-FITG-001": {
   "grupo": "A",
@@ -11739,9 +11863,9 @@
   "fecha": "2026-11-01"
  },
  "GRA-AGRO-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: conejos agro (0)",
@@ -11751,7 +11875,9 @@
    "mascoteriagonzalito.cl: conejos agro (0)",
    "petcity.cl: conejos agro (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/GRA-AGRO-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "GRA-ALFA-001": {
   "grupo": "C",
@@ -11894,6 +12020,18 @@
   "revisadaPor": "Joaquín",
   "fecha": "2026-12-09"
  },
+ "GRA-DOGC-004": {
+  "grupo": "A",
+  "metodo": "catálogo de amigales.cl",
+  "confirmaCodigo": false,
+  "titulo": "Dog Chow Carne y Pollo para Cachorros Razas Medianas y Grandes",
+  "pagina": "https://www.amigales.cl/products/dog-chow-carne-pollo-cachorros-razas-medianas-grandes",
+  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/dogchow_cachorros_mg_carne_pollo_3_e0bd7eba-1902-4f79-8380-be8243ab2e4a.jpg?v=1771878755",
+  "archivo": "assets/productos/GRA-DOGC-004.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
+ },
  "GRA-FELI-001": {
   "grupo": "C",
   "motivo": "sin coincidencia segura por código ni por nombre",
@@ -11917,6 +12055,18 @@
   "pagina": "https://petdelivery.shop/perros/forastero/forastero-alimento-para-perros-adulto/",
   "origen": "https://petdelivery.shop/wp-content/uploads/2023/11/1000021474.jpg",
   "archivo": "assets/productos/GRA-FORA-001.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
+ },
+ "GRA-GATI-001": {
+  "grupo": "A",
+  "metodo": "catálogo de distribuidoralira.cl",
+  "confirmaCodigo": false,
+  "titulo": "Purina Gati Gatito 15 KG",
+  "pagina": "https://www.distribuidoralira.cl/product/purina-gati-gatito-15-kg-2/",
+  "origen": "https://www.distribuidoralira.cl/wp-content/uploads/2025/07/20P241-20P242.jpg",
+  "archivo": "assets/productos/GRA-GATI-001.webp",
   "sinFondo": true,
   "revisadaPor": "Joaquín",
   "fecha": "2026-12-09"
@@ -12060,6 +12210,18 @@
   "pagina": "https://www.distribuidoralira.cl/product/alimento-perro-super-pet-cachorro-18-kg/",
   "origen": "https://www.distribuidoralira.cl/wp-content/uploads/2025/07/15P475.jpg",
   "archivo": "assets/productos/GRA-SUPE-002.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
+ },
+ "GRA-SUPE-003": {
+  "grupo": "A",
+  "metodo": "catálogo de distribuidoralira.cl",
+  "confirmaCodigo": false,
+  "titulo": "Superpet Gato Adulto 10 kg",
+  "pagina": "https://www.distribuidoralira.cl/product/superpet-gato-adulto-10-kg/",
+  "origen": "https://www.distribuidoralira.cl/wp-content/uploads/2026/10/X_superpet-gato-adulto-10-kg4626.jpg",
+  "archivo": "assets/productos/GRA-SUPE-003.webp",
   "sinFondo": true,
   "revisadaPor": "Joaquín",
   "fecha": "2026-12-09"
@@ -12792,9 +12954,9 @@
   "fecha": "2026-11-01"
  },
  "PER-BEST-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: bestpet perro adulto cordero (0)",
@@ -12816,12 +12978,14 @@
    "petcity.cl: bestpet perro adulto (0)",
    "petcity.cl: bestpet perro (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-BEST-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-BEST-002": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: bestpet perro adulto cordero (0)",
@@ -12843,10 +13007,12 @@
    "petcity.cl: bestpet perro adulto (0)",
    "petcity.cl: bestpet perro (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-BEST-002.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-BEST-003": {
-  "grupo": "C",
+  "grupo": "A",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: bestpet perro adulto carne (0)",
@@ -12869,11 +13035,13 @@
    "petcity.cl: bestpet perro (0)"
   ],
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
-  "catalogosTiendas": true
+  "fecha": "2026-12-14",
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-BEST-003.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-BEST-004": {
-  "grupo": "C",
+  "grupo": "A",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: bestpet perro adulto salmon (0)",
@@ -12896,8 +13064,10 @@
    "petcity.cl: bestpet perro (0)"
   ],
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
-  "catalogosTiendas": true
+  "fecha": "2026-12-14",
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-BEST-004.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-BEWI-001": {
   "grupo": "A",
@@ -12996,6 +13166,18 @@
   "archivo": "assets/productos/PER-BRAV-010.webp",
   "fecha": "2026-11-01"
  },
+ "PER-BRAV-011": {
+  "grupo": "A",
+  "metodo": "catálogo de bpets.cl",
+  "confirmaCodigo": false,
+  "titulo": "Bravery Salmon Perro Mini Adulto - 2 Kg",
+  "pagina": "https://bpets.cl/products/bravery-salmon-mini-adulto-2-kg",
+  "origen": "https://cdn.shopify.com/s/files/1/0415/8242/8317/files/Bravery-Salmon-Mini-Adulto-2-Kg.jpg?v=1740414003",
+  "archivo": "assets/productos/PER-BRAV-011.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
+ },
  "PER-BUEN-001": {
   "grupo": "B",
   "metodo": "tipo de producto",
@@ -13090,9 +13272,9 @@
   "fecha": "2026-10-30"
  },
  "PER-CHAM-008": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: champion perro raza-pequena pequena cordero (0)",
@@ -13114,7 +13296,9 @@
    "petcity.cl: champion perro raza-pequena (0)",
    "petcity.cl: champion perro (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-CHAM-008.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-CHEF-001": {
   "grupo": "C",
@@ -13350,9 +13534,9 @@
   "catalogosTiendas": true
  },
  "PER-FITF-002": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: fitformula huesos papas fritas 18 (0)",
@@ -13374,7 +13558,9 @@
    "petcity.cl: fitformula huesos papas (0)",
    "petcity.cl: fitformula huesos (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-FITF-002.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-FITF-004": {
   "grupo": "A",
@@ -13595,6 +13781,36 @@
   "origen": "https://www.tusmascotas.cl/wp-content/uploads/2025/01/Fit-Snack-Costillitas-de-Cordero-400g.png",
   "archivo": "assets/productos/PER-FITF-033.webp",
   "fecha": "2026-11-01"
+ },
+ "PER-FITF-034": {
+  "grupo": "A",
+  "archivo": "assets/productos/PER-FITF-034.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)",
+  "fecha": "2026-12-14"
+ },
+ "PER-FITF-035": {
+  "grupo": "A",
+  "archivo": "assets/productos/PER-FITF-035.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)",
+  "fecha": "2026-12-14"
+ },
+ "PER-FITF-036": {
+  "grupo": "A",
+  "archivo": "assets/productos/PER-FITF-036.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)",
+  "fecha": "2026-12-14"
+ },
+ "PER-FITF-037": {
+  "grupo": "A",
+  "metodo": "catálogo de petcity.cl",
+  "confirmaCodigo": false,
+  "titulo": "Fit Formula Snack dental Mix Perros 200 grs",
+  "pagina": "https://petcity.cl/tienda/fit-formula-snack-dental-mix-perros-200-grs/",
+  "origen": "https://petcity.cl/wp-content/uploads/2024/02/fit-formula-snack-dental-mix-perro.jpg",
+  "archivo": "assets/productos/PER-FITF-037.webp",
+  "sinFondo": true,
+  "revisadaPor": "Joaquín",
+  "fecha": "2026-12-09"
  },
  "PER-FORA-001": {
   "grupo": "A",
@@ -14859,9 +15075,9 @@
   "fecha": "2026-11-01"
  },
  "PER-MUNC-001": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: salsa munchpet carne asada 350 gr (0)",
@@ -14883,7 +15099,9 @@
    "petcity.cl: salsa munchpet carne 350 GR (0)",
    "petcity.cl: salsa munchpet (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-MUNC-001.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-NATU-001": {
   "grupo": "A",
@@ -15127,12 +15345,12 @@
   "fecha": "2026-10-29"
  },
  "PER-PEDI-013": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "foto descartada en la revisión: es un banner, un aviso o el reverso del envase, no el producto",
   "descartadas": [
    "https://www.befoods.cl/cdn/shop/files/7797453000642_4Platedfood_1024x.jpg?v=1753707195"
   ],
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: pedigree cachorro 21 kg (0)",
@@ -15155,7 +15373,9 @@
    "petcity.cl: pedigree cachorro (0)"
   ],
   "brave": true,
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-PEDI-013.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-PETS-001": {
   "grupo": "C",
@@ -15327,9 +15547,9 @@
   "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-TAST-007": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: tastyfarm 400gr (0)",
@@ -15339,7 +15559,9 @@
    "mascoteriagonzalito.cl: tastyfarm 400gr (0)",
    "petcity.cl: tastyfarm 400gr (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/PER-TAST-007.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "PER-TAST-008": {
   "grupo": "A",
@@ -15596,9 +15818,9 @@
   "fecha": "2026-11-01"
  },
  "SAL-BIOL-005": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: calming spray perros gatos bioline (0)",
@@ -15620,12 +15842,14 @@
    "petcity.cl: calming spray perros (0)",
    "petcity.cl: calming spray (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/SAL-BIOL-005.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "SAL-BIOL-006": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: spray entrenamiento cachorro bioline 120 ml (0)",
@@ -15647,12 +15871,14 @@
    "petcity.cl: spray entrenamiento cachorro 120 ML (0)",
    "petcity.cl: spray entrenamiento (0)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/SAL-BIOL-006.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "SAL-BIOL-010": {
-  "grupo": "C",
+  "grupo": "A",
   "motivo": "sin coincidencia segura por código ni por nombre",
-  "fecha": "2026-11-01",
+  "fecha": "2026-12-14",
   "tiendas": true,
   "intentos": [
    "tusmascotas.cl: hierba gatera bioline tubito gr (0)",
@@ -15674,7 +15900,9 @@
    "petcity.cl: hierba gatera bioline 5 GR (0)",
    "petcity.cl: hierba gatera (4)"
   ],
-  "catalogosTiendas": true
+  "catalogosTiendas": true,
+  "archivo": "assets/productos/SAL-BIOL-010.webp",
+  "fuente": "foto propia sacada en la tienda (revisión con la dueña)"
  },
  "SAL-BIOL-011": {
   "grupo": "A",
@@ -16187,125 +16415,5 @@
   "motivo": "sin coincidencia segura por código ni por nombre",
   "fecha": "2026-11-01",
   "catalogosTiendas": true
- },
- "GRA-DOGC-004": {
-  "grupo": "A",
-  "metodo": "catálogo de amigales.cl",
-  "confirmaCodigo": false,
-  "titulo": "Dog Chow Carne y Pollo para Cachorros Razas Medianas y Grandes",
-  "pagina": "https://www.amigales.cl/products/dog-chow-carne-pollo-cachorros-razas-medianas-grandes",
-  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/dogchow_cachorros_mg_carne_pollo_3_e0bd7eba-1902-4f79-8380-be8243ab2e4a.jpg?v=1771878755",
-  "archivo": "assets/productos/GRA-DOGC-004.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "GRA-GATI-001": {
-  "grupo": "A",
-  "metodo": "catálogo de distribuidoralira.cl",
-  "confirmaCodigo": false,
-  "titulo": "Purina Gati Gatito 15 KG",
-  "pagina": "https://www.distribuidoralira.cl/product/purina-gati-gatito-15-kg-2/",
-  "origen": "https://www.distribuidoralira.cl/wp-content/uploads/2025/07/20P241-20P242.jpg",
-  "archivo": "assets/productos/GRA-GATI-001.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "GRA-SUPE-003": {
-  "grupo": "A",
-  "metodo": "catálogo de distribuidoralira.cl",
-  "confirmaCodigo": false,
-  "titulo": "Superpet Gato Adulto 10 kg",
-  "pagina": "https://www.distribuidoralira.cl/product/superpet-gato-adulto-10-kg/",
-  "origen": "https://www.distribuidoralira.cl/wp-content/uploads/2026/10/X_superpet-gato-adulto-10-kg4626.jpg",
-  "archivo": "assets/productos/GRA-SUPE-003.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "ACC-COOL-001": {
-  "grupo": "A",
-  "metodo": "catálogo de petvet.cl",
-  "confirmaCodigo": false,
-  "titulo": "Arena Sanitaria Cool & Clean 17.2 kg",
-  "pagina": "https://www.petvet.cl/products/arena-cool-clean-17-2-kg",
-  "origen": "https://cdn.shopify.com/s/files/1/0556/8898/6785/files/arena-cool-clean-17-2-kg.png?v=1774972588",
-  "archivo": "assets/productos/ACC-COOL-001.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "PER-BRAV-011": {
-  "grupo": "A",
-  "metodo": "catálogo de bpets.cl",
-  "confirmaCodigo": false,
-  "titulo": "Bravery Salmon Perro Mini Adulto - 2 Kg",
-  "pagina": "https://bpets.cl/products/bravery-salmon-mini-adulto-2-kg",
-  "origen": "https://cdn.shopify.com/s/files/1/0415/8242/8317/files/Bravery-Salmon-Mini-Adulto-2-Kg.jpg?v=1740414003",
-  "archivo": "assets/productos/PER-BRAV-011.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "GAT-FITF-005": {
-  "grupo": "A",
-  "metodo": "catálogo de amigales.cl",
-  "confirmaCodigo": false,
-  "titulo": "Fit Formula Pouch Pollo para Gatos 85 g",
-  "pagina": "https://www.amigales.cl/products/fit-formula-pouch-pollo-gatos-85g",
-  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/fit_formula_gato_pollo_pouch_ad8b645a-af03-4aa1-a48f-fc3a3184d0e4.jpg?v=1771885429",
-  "archivo": "assets/productos/GAT-FITF-005.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "GAT-CHUR-048": {
-  "grupo": "A",
-  "metodo": "catálogo de amigales.cl",
-  "confirmaCodigo": false,
-  "titulo": "Churu Stew Guiso de Pollo y Atún 40 g",
-  "pagina": "https://www.amigales.cl/products/churu-stew-pollo-atun-gatos",
-  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/stew_chicken_tuna_pouch_1.webp?v=1781621150",
-  "archivo": "assets/productos/GAT-CHUR-048.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "GAT-BRAV-020": {
-  "grupo": "A",
-  "metodo": "catálogo de amigales.cl",
-  "confirmaCodigo": false,
-  "titulo": "Bravery Snack Creamy de Atún y Espinaca para Gatos 56 g",
-  "pagina": "https://www.amigales.cl/products/bravery-snack-creamy-atun-espinaca-gatos-56-g",
-  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/bravery_creamy_tuna_espinaca_1.webp?v=1795094285",
-  "archivo": "assets/productos/GAT-BRAV-020.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "GAT-BRAV-021": {
-  "grupo": "A",
-  "metodo": "catálogo de amigales.cl",
-  "confirmaCodigo": false,
-  "titulo": "Bravery Snack Creamy de Pollo y Zanahoria para Gatos 56 g",
-  "pagina": "https://www.amigales.cl/products/bravery-snack-creamy-pollo-zanahoria-gatos-56-g",
-  "origen": "https://cdn.shopify.com/s/files/1/0735/5498/5193/files/bravery_creamy_pollo_zanahoria_1.webp?v=1795094698",
-  "archivo": "assets/productos/GAT-BRAV-021.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
- },
- "PER-FITF-037": {
-  "grupo": "A",
-  "metodo": "catálogo de petcity.cl",
-  "confirmaCodigo": false,
-  "titulo": "Fit Formula Snack dental Mix Perros 200 grs",
-  "pagina": "https://petcity.cl/tienda/fit-formula-snack-dental-mix-perros-200-grs/",
-  "origen": "https://petcity.cl/wp-content/uploads/2024/02/fit-formula-snack-dental-mix-perro.jpg",
-  "archivo": "assets/productos/PER-FITF-037.webp",
-  "sinFondo": true,
-  "revisadaPor": "Joaquín",
-  "fecha": "2026-12-09"
  }
 }
