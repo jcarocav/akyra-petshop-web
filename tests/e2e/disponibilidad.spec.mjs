@@ -43,10 +43,9 @@ test('"Consultar disponibilidad": amarillo, texto real y contraste AA', async ({
 })
 
 test('un producto de otra marca sin foto sí aparece, con la imagen de relleno', async ({ page }) => {
-  await page.goto('/catalogo.html')
-  const datos = await catalogo(page)
-  const sinFoto = datos.productos.find(p => !p.imagen && !/mondo|marben|wonder|le[oó]n pet/i.test(`${p.marca} ${p.nombre}`))
-  expect(sinFoto).toBeTruthy()
+  // Desde la ronda 3 (dic. 2026) todos los productos publicados tienen foto: se prueba con uno de otra marca sin foto
+  const sinFoto = { id: 'zzz-otra-sin-foto', sku: 'ZZZ-OTRA-SINFOTO', nombre: 'Alimento Prueba Sin Foto 3 Kg', marca: 'Marca Prueba', categoria: 'perros', subcategoria: 'Alimento seco', precio: 9990 }
+  await conDatos(page, { productosExtra: [sinFoto], stockExtra: { [sinFoto.sku]: 'con-stock' } })
   const card = await abrirCard(page, sinFoto)
   await expect(card.locator('.foto-pendiente')).toBeVisible()
 })
